@@ -6,65 +6,8 @@
 \input{dataParallel1} % intro; astronomical bodies simulation
 \input{dataParallel2} % prefix sums
 \input{dataParallel3} % Jacobi iteration
+\input{largestComponent} % largest same-colour component.
 \input{dataParallelBFS} % breadth-first search
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%%%%
-
-%% \begin{slide}
-%% \heading{Communication with neighbours}
-
-%% Several applications work on a rectangular grid, where the state of a cell on
-%% one round depends only on the state of its neighbouring cells at the previous
-%% round.  Examples:
-%% %
-%% \begin{itemize}
-%% \item
-%% Cellular automata;
-
-%% \item
-%% Solutions to differential equations, e.g.~in weather forecasting or fluid
-%% dynamics;
-
-%% \item Image processing, e.g.~smoothing.
-%% \end{itemize}
-
-%% In such cases, it is natural to allocate a horizontal strip of cells to each
-%% thread.  At the end of each round, each thread communicates the state of its
-%% top row to the thread above it, and communicates the state of its bottom row
-%% to the thread below it.  
-%% \end{slide}
-
-%% %%%%%
-
-%% \begin{slide}
-%% \heading{Passing arrays in Scala}
-
-%% Arrays in Scala are reference objects, and so passed by reference.  
-
-%% Suppose a particular thread has a two-dimensional array \SCALA{myA}, and it
-%% is responsible for rows \SCALA{[start..end)}, then it can send its top row to
-%% the thread above it (say on channel \SCALA{up}) by
-%% %
-%% \begin{scala}
-%% up ! myA(start);
-%% \end{scala}
-%% %
-%% The thread above it can receive it (say on channel \SCALA{receiveUp}) as:
-%% %
-%% \begin{scala}
-%% myA(end) = receiveUp?()
-%% \end{scala}
-%% %
-%% However, the two threads now share references to this array, so updates made
-%% by one thread will have an effect on the other thread --- a race!
-
-%% The solution is either for the first thread to re-initialise
-%% \SCALA{myA(start)}, e.g., by \SCALA{myA(start) = new Array[Int](N)}, or to
-%% make a \emph{copy} of the array, e.g., by \SCALA{up ! (myA(start).clone)}.
-%% \end{slide}
 
 
 %%%%%
@@ -107,22 +50,6 @@ synchronisation.  The same is true for communications using a synchronous
 channel.  And for a buffered channel, the receiver is subsequently guaranteed
 to see values written by the sender before the send.
 
-
-
-%% \begin{itemize}
-%% \item 
-%% Synchronous data parallel programming;
-%% % Heart-beat algorithms;
-
-%% \item
-%% Barrier synchronisation; combining barrier synchronisation;
-
-%% \item
-%% Examples, using shared memory or message-passing.
-%% \end{itemize}
-
-
-
 %%%%%%%%%%
 
 \exercises
@@ -139,7 +66,7 @@ to see values written by the sender before the send.
 
 \input{Exercises/smoothing} % Image smoothing.
 
-\input{Exercises/largestComponent} % largest component -- old exam question.
+%\input{Exercises/largestComponent} % largest component -- old exam question.
 
 \input{Exercises/recurrence} % recurrence relation -- old exam question.
 

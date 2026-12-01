@@ -20,7 +20,7 @@ performed.
 
 The results of a timing experiment can be affected by other processes
 running on the same machine, causing the threads of the experiment to be
-de-scheduled.  This will introduce \emph{noise} into the results, so they do
+descheduled.  This will introduce \emph{noise} into the results, so they do
 not reflect the true performance of the program under investigation, and will
 not be reproducible.
 %
@@ -40,8 +40,8 @@ can affect one another for several reasons.
 %
 \begin{itemize}
 \item
-Just-in-time compilation is performed by the Java runtime, while running the
-program, to compile frequently used parts into native machine code.  This
+Just-in-time (JIT) compilation is performed by the Java runtime, while running
+the program, to compile frequently used parts into native machine code.  This
 technique can significantly improve the speed of a program.  However, as it is
 performed while the program is running, it takes a while to have an effect.
 That means that if multiple observations are run on the same instance of the
@@ -62,7 +62,7 @@ slower than later observations.
 If the program uses a large data structure, it can be hard to be sure whether
 that data structure has been correctly reset to its initial state at the end
 of each observation.  I experienced this issue once when profiling a program
-that used a hash table from the Scala Application Programming Interface.  At
+that used a hash table from the Scala API.  At
 the end of each observation, I cleared the hash table.  However, the first
 observation tended to be noticeably faster than later ones, I think because
 the hash table hadn't been returned to its original size.  When I changed the
@@ -94,11 +94,11 @@ observations to match real use cases.
 
 \section{Statistical Analysis}
 
-Given $k$ observations $x_i$ (for $0 \le i < k$), we can calculate their
-mean~$m$:
+Given $k$ observations (e.g.~running times) $x_i$, for $0 \le i < k$, we can
+calculate their mean~$m$:
 %
 \begin{eqnarray*}
-m = \frac{\sum_{i = 0}^{k-1} x_i}{k}.
+m & = & \frac{\sum_{i = 0}^{k-1} x_i}{k} \,.
 \end{eqnarray*}
 %
 We are actually interested in the mean of the underlying probability

@@ -53,12 +53,13 @@ clients-and-servers pattern in Chapter~\ref{chap:clientServer}; and various
 topologies for communication, including rings and trees, in
 Chapter~\ref{chap:interacting-peers}. 
 
-One theme of the book is modularisation\index{modularisation}.  Often, we
-encapsulate design decisions concerning concurrency within an object, which we
-refer to as a \emph{concurrent object}.  Operations on that object should be
-thread-safe, i.e.,~different threads do not interfere with one another.
-Client code can use that object without knowing how the concurrency is
-implemented.
+Throughout this book we consider the related issues of
+modularisation\index{modularisation} and encapsulation\index{encapsulation}.
+Often, we encapsulate design decisions concerning concurrency within an
+object, which we refer to as a \emph{concurrent object}.  Operations on that
+object should be thread-safe, i.e.,~different threads do not interfere with
+one another.  Client code can use that object without knowing how the
+concurrency is implemented.
 
 A common example of a concurrent object is a \emph{concurrent
   datatype}\index{concurrent datatype}: a datatype, such as a stack, queue,

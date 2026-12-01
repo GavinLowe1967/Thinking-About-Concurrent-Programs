@@ -5,15 +5,17 @@ Concurrent Programs: Design, Techniques
 Preface
 ** add  how to teach using the book??
 
-
 Chapter 1: Introduction
 - reasons for concurrency.  
 ** concurrent architectures: TO DO: GPUs
 - correctness properties
 - races
+Exercises: 4+1
 
 Chaper 2: Message passing using channels
-** Add: coordination via message passing -- Summary & exercise
+Add: coordination via message passing -- done
+Exercises: 2+4
+**? Add exercise on coordination?  From Ch 8.
 
 Chapter 3: Example: Numerical Integration
 * Maybe more exercises.
@@ -21,26 +23,35 @@ Chapter 3: Example: Numerical Integration
 * Figure (timeline?) showing times of different tasks, and how smaller tasks
   help (?).
 * Mention map-reduce.
+** Exercises: 2+1
 
 Chapter 4: Alternation
+Exercises: 1+3
 
 Chaper 5: Clients and Servers
 * Maybe another exercise; maybe one-family problem.
+* Exercses: 2+2
 
 Chapter 6: Interacting Peers
+Exercises: 2+3
 
 Chapter 7: Concurrent Datatypes
 ** In resource server example, remind that spec deterministic
-** Cache consistency -- is this the first place with shared variables?   
+Exercises: 3+1 
 
 Chapter 8: Data Parallel
+*** Change Ex 8.7 into an example. 
+Exercises: 4+4
 
 Chapter 9: Locks
 ** Add work stealing example, 2023 exam, workStealing.tex
 * local linearisable queue (array of one-enqueuer, multiple-dequeuer queues)?
 * Exercise, couting letter frequencies in documents, updating letter counts using locks??  Better to just update thread-local counts. 
+Exercises: 2+2
+* Maybe another exercise?
 
 Chapter 10: Conditions: 
+Exercises: 3+3
 * more exercises ?
 * Timed exchanger?
 
@@ -68,24 +79,19 @@ Chapter 13, Conclusions
 
 Appendices
 
-- Scala 
-TODO: 
-- import, equality, hash codes, API documentation "with", Any, AnyRef -- done
--  infix operators?  Only used with max, first in alt4.tex
-- "return" clientServer3, datatypes-graph-search -- done
-- Think about index ?separate for Scala?  -- done
-- Use "Appendix" for references to sections. -- TO DO
+A. Scala 
 
+B. Experiments 
 
-- Experiments -- improve
-
+Indexes:
+- Entries for examples
+- Try to add more entries for key concepts
 
 
 --------------
 
 TO DO
 
-Change SCLIndexX command
 
 Extra index entries corresponding to examples.
 
@@ -93,10 +99,15 @@ Check capitals in comments.
 
 Provide default implementations of shutdown? 
 
-Thoughout: "modularisation" vs "encapsulation". 
+Thoughout: "modularisation" vs "encapsulation": preface, channels[1],
+trapezium[5], alt4, client-server1.  And index.  -- DONE
 
 Check "mutual exclusion" defined; and "critical section". 
 
 Review publish/subscribe discussions.
+
+Website: include code for experiments.
+
+Look at exercises per chapter.
 
 SCL: 
