@@ -34,6 +34,9 @@ abstract class LargestComponent(image: Array[Array[Int]]){
       println()
     }
 
+  /** Maps, mapping each Index to its count within part of the IndexArray. */
+  protected type IndexCount = Map[Index,Int]
+
   /** Return the minimum index in the largest connected component, and the size
     * of that component.  In the case of equal size largest components, return
     * the one with the smaller minimum index. */
@@ -84,93 +87,54 @@ class ConcLargestComponent(image: Array[Array[Int]], p: Int)
   }
 
   // ========= Stage 2
-
-  /** Variable that holds the final result. */
-  private var result: (Index, Int) = null
-
-/*
-  /** A List representing a count of Indexes.  Each entry gives an Index and a
-    * count for it.  The list is ordered by Indexes. */
-  private type IndexCount = List[(Index,Int)]
-
-  /** Merge two IndexCount lists. */
-  private def merge(counts1: IndexCount, counts2: IndexCount): IndexCount = {
-    var cs1 = counts1; var cs2 = counts2
-    val result = new scala.collection.mutable.ArrayBuffer[(Index,Int)]()
-    while(cs1.nonEmpty && cs2.nonEmpty){
-      val (ix1,c1) = cs1.head; val (ix2,c2) = cs2.head
-      if(ix1 < ix2){ result += ((ix1, c1)); cs1 = cs1.tail }
-      else if(ix1 == ix2){ 
-        result += ((ix1, c1+c2)); cs1 = cs1.tail; cs2 = cs2.tail 
-      }
-      else{ result += ((ix2, c2)); cs2 = cs2.tail }
-    }
-    cs1.foreach(result += _); cs2.foreach(result += _)
-    result.toList
+  /** Merge counts1 and counts2. */
+  private def merge(ic1: IndexCount, ic2: IndexCount) = {
+    for((ix,n) <- ic2) ic1 += ix -> (n+ic1.getOrElse(ix,0)) 
   }
+  // private def merge(counts1: IndexCount, counts2: IndexCount): IndexCount = {
+  //   val counts = counts1.clone
+  //   for((ix,n) <- counts2) counts += ix -> (n+counts.getOrElse(ix,0)) 
+  //   counts
+  // }
 
-  /** Combining barrier for stage 2. */
-  private val barrier2 = new CombiningBarrier(p, merge)
-
-  /** Run stage 2. */
-  private def stage2(id: Int, start: Int, end: Int, theseIndexes: IndexArray) = {
-    // Build up counts for rows start to end in a map.
-    val map = new scala.collection.mutable.HashMap[Index,Int]
-    for(r <- start until end; c <- 0 until Width){
-      val ix = theseIndexes(r)(c)
-      map.get(ix) match{
-        case Some(n) => map += ix -> (n+1)
-        case None => map += ix -> 1
-      }
-    }
-    var myCounts = map.toList.sorted
-    // Merge the workers' myCounts arrays.
-    val allCounts = barrier2.sync(id, myCounts)
-    // worker(0) writes final result to result variable.
-    if(id == 0) result = allCounts.maxBy(_._2)
-  }
- */
-
-  private type IndexCount = Map[Index,Int]
-
-  /** Merge counts2 into counts 1. */
-  private def merge(counts1: IndexCount, counts2: IndexCount): IndexCount = {
-    val counts = counts1.clone
-    for((ix,n) <- counts2) counts += ix -> (n+counts.getOrElse(ix,0)) 
-    counts
-  }
-
+  /** Each workers counts on successive rounds. */
   private val counts = new Array[IndexCount](p)
+  // private val counts1, counts2 = new Array[IndexCount](p)
 
   /** Combining barrier for stage 2. */
   private val barrier2 = new Barrier(p)
-  // private val barrier2 = new CombiningBarrier(p, merge)
+
+  /** Variable that holds the final result. */
+  private var result: (Index, Int) = null
 
   private def stage2(me: Int, start: Int, end: Int, theseIndexes: IndexArray) = {
     // Build up counts for rows start to end in a map.
     val map = new scala.collection.mutable.HashMap[Index,Int]
     for(r <- start until end; c <- 0 until Width){
       val ix = theseIndexes(r)(c)
-      map.get(ix) match{
-        case Some(n) => map += ix -> (n+1)
-        case None => map += ix -> 1
-      }
+      map += ix -> (map.getOrElse(ix, 0)+1)
     }
     // Merge the workers' myCounts arrays.
     counts(me) = map; barrier2.sync(me)
-    var r = 0; var gap = 1
-    // Inv: counts(i) = the merge of the maps for workers [i..i+gap)
+    var r = 0; var gap = 1 //; var oldCounts = counts1; var newCounts = counts2
+    // Inv: for each i that is a multiple of 2*gap, counts(i) = the merge of
+    // the maps for workers [i..i+gap).
     while(gap < p){
-      val newCount = 
-        if(me+gap < p) merge(counts(me), counts(me+gap)) else counts(me)
-      barrier2.sync(me)
-      counts(me) = newCount; r += 1; gap += gap
+      if(me%(2*gap) == 0){
+        if(me+gap < p) merge(counts(me), counts(me+gap))
+        // newCounts(me) =
+        //   if(me+gap < p) merge(oldCounts(me), oldCounts(me+gap)) 
+        //   else oldCounts(me)
+      }
+      r += 1; gap += gap
+      //if(gap < p){ val t = oldCounts; oldCounts = newCounts; newCounts = t }
       barrier2.sync(me)
     }
-    // val allCounts = barrier2.sync(id, map)
     // worker(0) writes final result to result variable.
     // if(id == 0) result = counts(0).maxBy{ case(ix,c) => c }
+    // Version for testing: largest index to break ties.
     if(me == 0) result = counts(0).maxBy{ case(ix,c) => (c,ix) }
+    // if(me == 0) result = newCounts(0).maxBy{ case(ix,c) => (c,ix) }
   }
 
   /** A worker responsible for rows [start..end) where start = id*height, end =
@@ -197,7 +161,7 @@ class ConcLargestComponent(image: Array[Array[Int]], p: Int)
 class SeqLargestComponent(image: Array[Array[Int]])
     extends LargestComponent(image){
 
-  def apply(): (Index, Int) = {
+  private def stage1: IndexArray = {
     // PART 1
     var lastIndexes = Array.tabulate(Height, Width){ case (r,c) => (r,c) }
     var theseIndexes = Array.ofDim[Index](Height, Width)
@@ -214,20 +178,41 @@ class SeqLargestComponent(image: Array[Array[Int]])
         val t = theseIndexes; theseIndexes = lastIndexes; lastIndexes = t
       }
     }
+    theseIndexes
+  }
 
-    // PART 2
-    val allIndexes = theseIndexes.flatten.sorted // All indexes, in order
-    val size = Height*Width; assert(allIndexes.length == size)
-    // Index with most occurrences so far, and its count
-    var maxCount = -1; var maxIndex = (-1,-1); var i = 0
-    while(i < size){
-      // Count occurrences of allIndexes(i)
-      var j = i+1; while(j < size && allIndexes(j) == allIndexes(i)) j += 1
-      val count = j-i
-      if(count >= maxCount){ maxCount = count; maxIndex = allIndexes(i) }
-      i = j
+  private def getCounts(indexes: IndexArray): IndexCount = {
+    val counts = new HashMap[Index,Int]
+    for(r <- 0 until Height; c <- 0 until Width){
+      val ix = indexes(r)(c)
+      counts += ix -> (counts.getOrElse(ix, 0)+1)
     }
-    (maxIndex, maxCount)
+    counts
+  }
+
+  private def stage2(indexes: IndexArray): (Index,Int) = {
+    val map = getCounts(indexes)
+    map.maxBy(_._2)
+    // // PART 2
+    // val allIndexes = indexes.flatten.sorted // All indexes, in order
+    // val size = Height*Width; assert(allIndexes.length == size)
+    // // Index with most occurrences so far, and its count
+    // var maxCount = -1; var maxIndex = (-1,-1); var i = 0
+    // while(i < size){
+    //   // Count occurrences of allIndexes(i)
+    //   var j = i+1; while(j < size && allIndexes(j) == allIndexes(i)) j += 1
+    //   val count = j-i
+    //   if(count >= maxCount){ maxCount = count; maxIndex = allIndexes(i) }
+    //   i = j
+    // }
+    // (maxIndex, maxCount)
+  }
+
+  def getMap: Map[Index,Int] = getCounts(stage1)
+
+  def apply(): (Index, Int) = {
+    val theseIndexes = stage1
+    stage2(theseIndexes)
   }
 }
 
@@ -240,6 +225,10 @@ import scala.util.Random
 object LargestComponentTest{
   /** Run a single test. */
   def doTest() = {
+    // Note: the sequential and concurrent implementations should give the
+    // same count; but they might give different indexes in the case of ties.
+    // We therefore extract the map from the sequential implementation, and
+    // check that the concurrent result is compatible with it.
     val p = 2+Random.nextInt(10) // # threads
     val Height = p*(Random.nextInt(6))+1+Random.nextInt(10) // # rows
     val Width = 1+Random.nextInt(20)
@@ -247,9 +236,10 @@ object LargestComponentTest{
     // Generate and print random image
     val image = Array.fill(Height,Width)(Random.nextInt(colours))
     // Run the algorithm
-    val seqResult = new SeqLargestComponent(image)()
-    val concResult = new ConcLargestComponent(image, p)()
-    if(seqResult != concResult){
+    val seqMap = new SeqLargestComponent(image).getMap
+    val concResult@(cIx,cm) = new ConcLargestComponent(image, p)()
+    val seqResult@(sIx,sm) = seqMap.maxBy(_._2)
+    if(sm != cm || seqMap(cIx) != cm){
       for(r <- 0 until Height){ 
         for(c <- 0 until Width) print(image(r)(c)); println()
       }
