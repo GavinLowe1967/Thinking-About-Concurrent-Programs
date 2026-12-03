@@ -1,18 +1,19 @@
 \section{Finding the largest Same-Colour Component in an Image}
 
-We now consider a  problem from image processing.  We can represent
-an image by a two-dimensional array of |Int|s, where each entry represents the
-colour of a single pixel.  We consider two
-pixels to be neighbours if they are horizontally or vertically (but not
-diagonally) adjacent.  A set of pixels forms a \emph{connected component} if
-it is possible to move between any two pixels in the set only by moving
-neighbour-to-neighbour, with all those pixels having the same colour.  We want
-to find the largest connected component.
+We now consider a problem from image processing.  We can represent an image by
+a two-dimensional array of |Int|s, where each entry represents the colour of a
+single pixel.  We consider two pixels to be neighbours if they are
+horizontally or vertically (but not diagonally) adjacent.  A set of pixels
+forms a \emph{connected component} if it is possible to move between any two
+pixels in the set only by moving neighbour-to-neighbour, with all those pixels
+having the same colour.  We want to find a largest connected component.  We
+can represent a connected component by the coordinates of one of its members,
+specifically the minimum such coordinates (under lexicographic ordering).
 
 % all of whose pixels are the same colour.  
 For example, in the image in Figure~\ref{fig:image} (left), the largest
 connected component contains ten pixels, all with ``colour''~0, and including
-the pixel in the top-left corner.
+the pixel at $(0,0)$, in the top-left corner.
 
 %%%%%
 
@@ -41,51 +42,53 @@ the pixel in the top-left corner.
 
 %%%%%
 
-Here is an outline of a algorithm to find the largest connected component.
-%
-\begin{description}
-\item[Stage 1.] Create an array of the same size as the image, where each
-  entry is initialised to its own coordinates (row number, column number).  We
-  call this an \emph{index array}, and each entry an \emph{index}.  Then
-  repeatedly replace each entry in the index array by the
-  smallest
+Here is an outline of an algorithm to find the largest connected component,
+which proceeds in two stages.
+
+In the first stage, create an array of the same size as the image, where
+each entry is initialised to its own coordinates (row number, column number).
+We call this an \emph{index array}, and each entry an \emph{index}.  Then
+repeatedly replace each entry in the index array by the smallest
   %% \footnote{Say using the lexicographic ordering.  An import of
     %% {\scalashape scala.math.Ordering.Implicits.\_} defines operators such as
-    %% $<$ to be the lexicographic ordering over tuples.}
-  of its current value
-  and its neighbours of the same colour.
+%% $<$ to be the lexicographic ordering over tuples.}  
+of its current value and the entries of its neighbours of the same colour.
 %% : the function |smallestNeighbourIndex|
-  %% in Figure~\ref{fig:largestComponentCode} calculates such a smallest index.
-  Repeat this until no further progress is made.  At the end of this stage,
-  each entry in the index array will give the smallest index of the pixels in
-  the corresponding connected component.  Figure~\ref{fig:image} (right) gives
-  the index array for the example image.
+  %% in Figure~\ref{fig:largestComponentCode} calculates such a smallest
+% index.  
+Repeat this until no further progress is made.  At the end of this stage, each
+entry in the index array will give the smallest index of the pixels in the
+corresponding connected component.  Figure~\ref{fig:image} (right) gives the
+index array for the example image.
 
-\item[Stage 2.] Find the index that appears most often in the index array, and
-  the number of times it appears.  In a sequential setting, this could be done
-  by iterating over the index array, using a |Map[Index, Int]| to keep track
-  of the number of occurrences of each index.
+In the second stage, find the index that appears most often in the index
+array, and the number of times it appears.  
+%% In a sequential setting, this
+%could be done
+  %% by iterating over the index array, using a |Map[Index, Int]| to keep track
+  %% of the number of occurrences of each index.
   %% For consideration of efficiency, you can assume
   %% that the number of connected components is small compared to the number of
   %% pixels.
   %% This can be done by flattening the
   %% array into a one-dimensional array, sorting it, and then scanning through
   %% it. 
-\end{description}
 
 %%%%%
 
 We develop concurrent code to implement this idea.
-Figure~\ref{fig:largestComponentCode} defines various types.  The function
-|smallestNeighbourIndex(indexes, r, c)| finds the smallest index in |indexes|
-of |(r,c)| and its same-colour neighbours.  (The import of
-|scala.math.Ordering.Implicits| defines |<| as the lexicographic ordering over
-tuples.)
+Figure~\ref{fig:largestComponentCode} outlines the class, and gives some basic
+definitions.  The function |smallest|\-|NeighbourIndex(indexes, r, c)| finds the
+smallest index in |indexes| of |(r,c)| and its same-colour neighbours. 
+%%  (The
+%% import of |scala.math.Ordering.Implicits| defines |<| as the lexicographic
+%% ordering over tuples.)
 
 %%%%%
 
 \begin{figure}[t]
 \begin{scala}
+/** Class to find the largest connected in £image£, using £p£ workers. */ 
 class LargestComponent(image: Array[Array[Int]], p: Int){
   val Height = image.length; require(Height > 0)
   val Width = image(0).length; require(image.forall(_.length == Width))
@@ -109,9 +112,11 @@ class LargestComponent(image: Array[Array[Int]], p: Int){
     minIx
   }
   ...
+
+  def apply(): (Index, Int) = ...
 }
 \end{scala}
-\caption{Code for the largest connected component problem (part 1).}
+\caption{Outline of  the largest connected component problem.}
 \label{fig:largestComponentCode}
 \end{figure}
 
@@ -145,14 +150,14 @@ function returns the resulting indexes.
 
 \begin{figure}
 \begin{scala}
-  /** Combining barrier. */
+  /** Combining barrier for stage 1. */
   private val barrier1 = new OrBarrier(p)
 
   /** Arrays that hold the indexes on alternate rounds. */
   private val indexes0, indexes1 = Array.ofDim[Index](Height,Width)
 
   /** A worker for stage 1, with identity £id£, responsible for rows 
-    * £$\interval{\sm{start}}{\sm{end}}$£.  Return the resulting IndexArray.*/
+    * £$\interval{\sm{start}}{\sm{end}}$£.  Return the resulting £IndexArray£.*/
   private def stage1(id: Int, start: Int, end: Int): IndexArray = {
     for(r <- start until end; c <- 0 until Width) indexes0(r)(c) = (r,c)
     barrier1.sync(id, false) // Synchronise after calculating initial indexes.
@@ -160,10 +165,10 @@ function returns the resulting indexes.
     var done = false
 
     while(!done){
-      // Update  share of £theseIndexes£ based on £lastIndexes£
+      // Update  share of £theseIndexes£ based on £lastIndexes£.
       var change = false // Has this thread seen a change on this round?
       for(r <- start until end; c <- 0 until Width){
-        // Find minimum index between (r,c) and its neighbours
+        // Minimum index between £(r,c)£ and its neighbours.
         val minIx = smallestNeighbourIndex(lastIndexes, r, c)
         theseIndexes(r)(c) = minIx
         if(minIx != lastIndexes(r)(c)) change = true
@@ -219,8 +224,12 @@ function returns the resulting indexes.
 
 The code for stage~2 is in Figure~\ref{fig:largestComponentCode-3}.  Each
 thread starts by counting the number of times each index appears in its rows,
-making use of a map.  It converts this into a sorted list of (|Index|, count)
-pairs, of type |IndexCount|. 
+making use of a map, of type |IndexCount|.  (The expression 
+\SCALA{map.getOrElse(ix, 0)} gives the value associated with~|ix| in |map|,
+or~|0| if |ix|~is not in~|map|.)
+
+%% It converts this into a sorted list of (|Index|, count)
+%% pairs, of type |IndexCount|. 
 
 
 %% In stage~2, threads should
@@ -239,59 +248,135 @@ pairs, of type |IndexCount|.
 
 \begin{figure}
 \begin{scala}
-  /** A List representing a count of £Index£es.   */
-  private type IndexCount = List[(Index,Int)]
+  /** Maps, mapping each £Index£ to its count within part of the £IndexArray£. */
+  protected type IndexCount = Map[Index,Int]
 
-  /** Merge two IndexCount lists. */
-  private def merge(counts1: IndexCount, counts2: IndexCount): IndexCount = {
-    var cs1 = counts1; var cs2 = counts2
-    val result = new scala.collection.mutable.ArrayBuffer[(Index,Int)]()
-    while(cs1.nonEmpty && cs2.nonEmpty){
-      val (ix1,c1) = cs1.head; val (ix2,c2) = cs2.head
-      if(ix1 < ix2){ result += ((ix1, c1)); cs1 = cs1.tail }
-      else if(ix1 == ix2){ 
-        result += ((ix1, c1+c2)); cs1 = cs1.tail; cs2 = cs2.tail 
-      }
-      else{ result += ((ix2, c2)); cs2 = cs2.tail }
-    }
-    cs1.foreach(result += _); cs2.foreach(result += _)
-    result.toList
-  }
+  /** Merge £ic2£ into £ic1£. */
+  private def merge(ic1: IndexCount, ic2: IndexCount) = 
+    for((ix,n) <- ic2) ic1 += ix -> (n+ic1.getOrElse(ix,0)) 
+ 
+  /** Each worker's £IndexCount£ map. */
+  private val counts = new Array[IndexCount](p)
+  // On round £r£, with £gap = 2$^{\ss r}$£: if £$i \bmod (2\sm{gap}) = 0$£, £counts($i$)£ is written by
+  // £worker($i$)£; otherwise it is read£\,-£only.
 
-  /** Combining barrier for stage 2. */
-  private val barrier2 = new CombiningBarrier(p, merge)
+  /** Barrier for stage 2. */
+  private val barrier2 = new Barrier(p)
 
   /** Variable that holds the final result. */
   private var result: (Index, Int) = null
 
-  /** A worker for stage 2. */
-  private def stage2(id: Int, start: Int, end: Int, theseIndexes: IndexArray) = {
+  private def stage2(me: Int, start: Int, end: Int, theseIndexes: IndexArray) = {
+    // Build up counts for rows £$\interval{\sm{start}}{\sm{end}}$£ in a map.
     val map = new scala.collection.mutable.HashMap[Index,Int]
     for(r <- start until end; c <- 0 until Width){
       val ix = theseIndexes(r)(c)
-      map.get(ix) match{
-        case Some(n) => map += ix -> (n+1)
-        case None => map += ix -> 1
-      }
+      map += ix -> (map.getOrElse(ix, 0)+1)
     }
-    var myCounts = map.toList.sorted
-    // Merge the workers' £myCounts£ arrays.
-    val allCounts = barrier2.sync(id, myCounts)
-    if(id == 0) result = allCounts.maxBy(_._2)
+    // Merge the workers' £map£s.
+    counts(me) = map; barrier2.sync(me)
+    var r = 0; var gap = 1 
+    // Invariant: for each £$i$£ that is a multiple of £gap£, £counts($i$)£ is the merge 
+    // of the £map£s for workers £$\interval{i}{i+\sm{gap}}$£.
+    while(gap < p){
+      if(me%(2*gap) == 0 && me+gap < p) 
+        merge(counts(me), counts(me+gap))
+      r += 1; gap += gap; barrier2.sync(me)
+    }
+    // £worker(0)£ writes final result to result variable.
+    if(me == 0) result = counts(0).maxBy(_._2) 
   }
 \end{scala}
+%% \begin{scala}
+%%   /** A List representing a count of £Index£es.   */
+%%   private type IndexCount = List[(Index,Int)]
+
+%%   /** Merge two IndexCount lists. */
+%%   private def merge(counts1: IndexCount, counts2: IndexCount): IndexCount = {
+%%     var cs1 = counts1; var cs2 = counts2
+%%     val result = new scala.collection.mutable.ArrayBuffer[(Index,Int)]()
+%%     while(cs1.nonEmpty && cs2.nonEmpty){
+%%       val (ix1,c1) = cs1.head; val (ix2,c2) = cs2.head
+%%       if(ix1 < ix2){ result += ((ix1, c1)); cs1 = cs1.tail }
+%%       else if(ix1 == ix2){ 
+%%         result += ((ix1, c1+c2)); cs1 = cs1.tail; cs2 = cs2.tail 
+%%       }
+%%       else{ result += ((ix2, c2)); cs2 = cs2.tail }
+%%     }
+%%     cs1.foreach(result += _); cs2.foreach(result += _)
+%%     result.toList
+%%   }
+
+%%   /** Combining barrier for stage 2. */
+%%   private val barrier2 = new CombiningBarrier(p, merge)
+
+%%   /** Variable that holds the final result. */
+%%   private var result: (Index, Int) = null
+
+%%   /** A worker for stage 2. */
+%%   private def stage2(id: Int, start: Int, end: Int, theseIndexes: IndexArray) = {
+%%     val map = new scala.collection.mutable.HashMap[Index,Int]
+%%     for(r <- start until end; c <- 0 until Width){
+%%       val ix = theseIndexes(r)(c)
+%%       map.get(ix) match{
+%%         case Some(n) => map += ix -> (n+1)
+%%         case None => map += ix -> 1
+%%       }
+%%     }
+%%     var myCounts = map.toList.sorted
+%%     // Merge the workers' £myCounts£ arrays.
+%%     val allCounts = barrier2.sync(id, myCounts)
+%%     if(id == 0) result = allCounts.maxBy(_._2)
+%%   }
+%% \end{scala}
 \caption{Code for the largest connected component problem (stage 2).}
 \label{fig:largestComponentCode-3}
 \end{figure}
 
+%%%%%
 
-Then the workers use a combining barrier to merge the different workers'
-counts together.  The barrier combines two sorted |IndexCount|s together using
-the helper function |merge|.  Finally, worker~0 finds the index with the
-largest count, and write it into the |result| variable, which is subsequently
-returned.  Arguably, we don't need the full functionality of a combining
-barrier here: since only worker~0 needs the final result, we could just use a
-heap to merge the counts upwards.
+We  want to merge together the |map|s of the different workers; worker~|0|
+will then extract the required result.  The helper function |merge(ic1, ic2)|
+merges the two |IndexCount|s together, overwriting |ic1| with the result.
+%
+There are several different techniques that we could use to merge all the
+|map|s together.  One approach would be to use a combining barrier, based on
+the |merge| function (although there is no real need to distribute the final
+result to all the workers).  Alternatively, we could arrange the workers into
+a heap, and merge the |IndexCount|s up the heap, following the first half of
+the pattern from Section~\ref{sec:heap}.  Instead, following the theme of this
+chapter, we proceed in rounds, using a technique somewhat similar to in the
+prefix sums example.
+
+We use a barrier synchronisation (on |barrier2|) to coordinate the rounds.  We
+use an array |counts|, which initially holds each worker's |IndexCount|.  On
+round~|0|, each worker~|i| with $\sm i \bmod 2 = 0$ merges |counts(i+1)| into
+|counts(i)|.  (For indices $j \ge \sm p$, we act as if $\sm{counts}(j)$ holds an
+empty map.)  On round~|1|, each worker~|i| with $\sm i \bmod 4 = 0$ merges
+|counts(i+2)| into |counts(i)|, so it holds the merger of the initial
+|IndexCount|s of workers $\interval{\sm i}{\sm i+4}$.  More generally, on
+round~|r|, letting $\sm{gap} = 2^{\ss{r}}$, each worker~|i| with $\sm i \bmod
+(2 \sm{gap}) = 0$ merges |counts(i+gap)| into |counts(i)|, so it holds the
+merger of the initial |IndexCount|s of workers $\interval{\sm i}{\sm i+2
+  \sm{gap}}$.
+
+On previous similar examples, we have used two arrays: on each round, so as to
+avoid races, one array was read-only, and each entry of the other array was
+written only by the relevant worker thread.  Using two arrays turns out not to
+be necessary in this case.  In each round, those $\sm{count}(i)$ with $i \bmod
+(2\sm{gap})$ are written only by worker~$i$, and the others are read-only.
+
+At the end of this process, worker~|0| has the overall merger, and so is able
+to extract the desired result, storing it in an object variable. 
+
+
+%% Then the workers use a combining barrier to merge the different workers'
+%% counts together.  The barrier combines two sorted |IndexCount|s together using
+%% the helper function |merge|.  Finally, worker~0 finds the index with the
+%% largest count, and write it into the |result| variable, which is subsequently
+%% returned.  Arguably, we don't need the full functionality of a combining
+%% barrier here: since only worker~0 needs the final result, we could just use a
+%% heap to merge the counts upwards.
 
 %% It is also possible to perform the second sub-stage using the pattern of
 %% prefix sums from the body of the chapter.  But this requires a barrier
@@ -308,7 +393,7 @@ returns the result.
     stage2(id, start, end, theseIndexes)
   } 
 
-  /** Find the size of the largest connected component using p workers. */
+  /** The minimum index and size of the largest connected component. */
   def apply(): (Index, Int) = {
     run(|| (for(i <- 0 until p) yield worker(i)))
     result
@@ -318,6 +403,23 @@ returns the result.
   component problem.}
 \label{fig:largestComponentCode-4}
 \end{figure}
+
+\begin{instruction}
+Study the details of the code.
+\end{instruction}
+
+Using |Map|s to combine together the index counts is a slightly heavyweight
+approach.  An alternative approach, which might be more efficient, would be to
+convert each map into a list of (|Index|, count) pairs, and then to preform a
+list-merge at each stage.
+
+A note about testing.  The obvious way to test this algorithm is to produce a
+corresponding sequential algorithm, run both algorithms on the same input, and
+to check that they produce the same results.  However, this can go wrong if
+there are two largest connected components, of the same size: the two
+algorithms might return the indexes of different components.  My approach is
+to have the sequential algorithm produce a map from |Index|es to counts,
+and then to check that the concurrent result is compatible with this.
 
 %%%%%
 

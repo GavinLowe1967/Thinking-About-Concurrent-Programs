@@ -87,21 +87,16 @@ class ConcLargestComponent(image: Array[Array[Int]], p: Int)
   }
 
   // ========= Stage 2
-  /** Merge counts1 and counts2. */
-  private def merge(ic1: IndexCount, ic2: IndexCount) = {
+  /** Merge ic2 into ic1. */
+  private def merge(ic1: IndexCount, ic2: IndexCount) = 
     for((ix,n) <- ic2) ic1 += ix -> (n+ic1.getOrElse(ix,0)) 
-  }
-  // private def merge(counts1: IndexCount, counts2: IndexCount): IndexCount = {
-  //   val counts = counts1.clone
-  //   for((ix,n) <- counts2) counts += ix -> (n+counts.getOrElse(ix,0)) 
-  //   counts
-  // }
-
-  /** Each workers counts on successive rounds. */
+ 
+  /** Each worker's IndexCount map. */
   private val counts = new Array[IndexCount](p)
-  // private val counts1, counts2 = new Array[IndexCount](p)
+  // On round r, with gap = 2^r: if i%(2*gap) == 0, counts(i) is written by
+  // worker(i); otherwise it is read-only.
 
-  /** Combining barrier for stage 2. */
+  /** Barrier for stage 2. */
   private val barrier2 = new Barrier(p)
 
   /** Variable that holds the final result. */
@@ -114,27 +109,17 @@ class ConcLargestComponent(image: Array[Array[Int]], p: Int)
       val ix = theseIndexes(r)(c)
       map += ix -> (map.getOrElse(ix, 0)+1)
     }
-    // Merge the workers' myCounts arrays.
+    // Merge the workers' maps.
     counts(me) = map; barrier2.sync(me)
-    var r = 0; var gap = 1 //; var oldCounts = counts1; var newCounts = counts2
+    var r = 0; var gap = 1 
     // Inv: for each i that is a multiple of 2*gap, counts(i) = the merge of
     // the maps for workers [i..i+gap).
     while(gap < p){
-      if(me%(2*gap) == 0){
-        if(me+gap < p) merge(counts(me), counts(me+gap))
-        // newCounts(me) =
-        //   if(me+gap < p) merge(oldCounts(me), oldCounts(me+gap)) 
-        //   else oldCounts(me)
-      }
-      r += 1; gap += gap
-      //if(gap < p){ val t = oldCounts; oldCounts = newCounts; newCounts = t }
-      barrier2.sync(me)
+      if(me%(2*gap) == 0 && me+gap < p) merge(counts(me), counts(me+gap))
+      r += 1; gap += gap; barrier2.sync(me)
     }
     // worker(0) writes final result to result variable.
-    // if(id == 0) result = counts(0).maxBy{ case(ix,c) => c }
-    // Version for testing: largest index to break ties.
-    if(me == 0) result = counts(0).maxBy{ case(ix,c) => (c,ix) }
-    // if(me == 0) result = newCounts(0).maxBy{ case(ix,c) => (c,ix) }
+    if(me == 0) result = counts(0).maxBy(_._2) 
   }
 
   /** A worker responsible for rows [start..end) where start = id*height, end =
