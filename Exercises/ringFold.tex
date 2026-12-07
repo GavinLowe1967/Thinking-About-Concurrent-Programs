@@ -3,9 +3,10 @@
 Suppose $n$ threads are connected in a ring.  Each thread~$i$ (for $i = 0,
 \ldots, n-1$) initially holds a value~$x_i: T$.  Write a concurrent program so
 that each thread ends up in possession of the value
-\[\mstyle
-f(f(f(\ldots f(x_0, x_1), x_2) \ldots ), x_{n-1}),
-\]
+\begin{eqnarray*}
+\mathrm{fold}~f~\seq{x_0,\ldots,x_{n-1}} & = & 
+  f(f(\ldots f( f(x_0, x_1), x_2), \ldots ), x_{n-1}),
+\end{eqnarray*}
 for some given function $f$.
 %% ; or using functional programming notation:
 %% \[

@@ -150,9 +150,12 @@ thread contributes some piece of data~$x_i: \sm{A}$ to each synchronisation.
 All the threads then receive back the result of combining all the $x_i$ values
 together using~|f|, i.e.,
 \[\mstyle
-\sm f(x_0, \sm f(x_1, \sm f(x_2, \ldots, \sm f(x_{p-2}, x_{p-1})\ldots),
+%\sm f(x_0, \sm f(x_1, \sm f(x_2, \ldots, \sm f(x_{p-2}, x_{p-1})\ldots),
+  \sm f(\sm f( \ldots \sm f( \sm f(x_0, x_1), x_2),  \ldots), x_{p-1}).
 \]
-where $x_0, \ldots, x_{p-1}$ are the data provided, in some order.  In most
+where $x_0, \ldots, x_{p-1}$ are the data provided, in some order.  Recall
+that in Chapter~\ref{chap:interacting-peers} we referred to such a combination
+as a \emph{fold}\index{fold} or \emph{reduce}\index{reduce}.)  In most
 applications, |f| is commutative, and so the order doesn't matter.  For
 example, if |f| adds its arguments, the result is the sum of all the~$x_i$.
 

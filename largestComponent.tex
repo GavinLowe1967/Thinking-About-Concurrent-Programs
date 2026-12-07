@@ -339,14 +339,15 @@ We  want to merge together the |map|s of the different workers; worker~|0|
 will then extract the required result.  The helper function |merge(ic1, ic2)|
 merges the two |IndexCount|s together, overwriting |ic1| with the result.
 %
-There are several different techniques that we could use to merge all the
-|map|s together.  One approach would be to use a combining barrier, based on
-the |merge| function (although there is no real need to distribute the final
-result to all the workers).  Alternatively, we could arrange the workers into
-a heap, and merge the |IndexCount|s up the heap, following the first half of
-the pattern from Section~\ref{sec:heap}.  Instead, following the theme of this
-chapter, we proceed in rounds, using a technique somewhat similar to in the
-prefix sums example.
+There are several different efficient techniques that we could use to merge
+all the |map|s together (i.e.,~to perform a fold using |merge|).  One approach
+would be to use a combining barrier, based on the |merge| function (although
+there is no real need to distribute the final result to all the workers).
+Alternatively, we could arrange the workers into a heap, and merge the
+|IndexCount|s up the heap, following the first half of the pattern from
+Section~\ref{sec:heap}.  Instead, following the theme of this chapter, we
+proceed in rounds, using a technique somewhat similar to in the prefix sums
+example.
 
 We use a barrier synchronisation (on |barrier2|) to coordinate the rounds.  We
 use an array |counts|, which initially holds each worker's |IndexCount|.  On

@@ -1,5 +1,5 @@
 *** Title: Creating/constructing/building/developing Concurrent Programs ???
-Concurrent Programs: Design, Techniques
+Concurrent Programs: Principles, Techniques and Patterns
 
 
 Preface
@@ -14,15 +14,14 @@ Exercises: 4+1
 
 Chaper 2: Message passing using channels
 Add: coordination via message passing -- done
-Exercises: 2+4
-**? Add exercise on coordination?  From Ch 8.
+Exercises: 2+5
 
 Chapter 3: Example: Numerical Integration
 * Maybe more exercises.
 ** Running time O(numTasks + n/numWorkers)
 * Figure (timeline?) showing times of different tasks, and how smaller tasks
   help (?).
-* Mention map-reduce.
+* Mention map-reduce?
 ** Exercises: 2+1
 
 Chapter 4: Alternation
@@ -40,7 +39,6 @@ Chapter 7: Concurrent Datatypes
 Exercises: 3+1 
 
 Chapter 8: Data Parallel
-*** Change Ex 8.7 into an example. 
 Exercises: 4+3
 
 Chapter 9: Locks
@@ -57,18 +55,12 @@ Exercises: 3+3
 
 Chapter 11: JVM Monitors
 Exercises: 4+3
-** Swap Locks/Conditions and Partial Queue sections.  -- DONE
-
 ** Make discussion of memory consistency consistent with earlier; and this
    implies earlier.
-** JVM Conditions -- spurious wakeups. -- DONE
-
 - Add more exercises. ?Timed channel? 
 
 Chapter 12: Semaphores:
 Exercises: 2+5
-- Counting semaphore exercise: when testing, use small n.  -- done
---  Incorrect solution to men & women -- handwritten on tute sheet -- done
 
 Chapter 13, Conclusions
 - Summary: concurrent datatypes; coordination between threads (barriers);
@@ -99,12 +91,7 @@ Check capitals in comments.
 
 Provide default implementations of shutdown? 
 
-Thoughout: "modularisation" vs "encapsulation": preface, channels[1],
-trapezium[5], alt4, client-server1.  And index.  -- DONE
-
-Check "mutual exclusion" defined; and "critical section". 
-
-Review publish/subscribe discussions.
+** Review publish/subscribe discussions.
 
 Website: include code for experiments.
 
