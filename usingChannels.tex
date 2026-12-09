@@ -336,14 +336,16 @@ receiving thread after it receives is guaranteed to see the result of each
 write made by the sending thread before it sent.  Further, compiler
 optimisations must respect this semantics.  
 
-With a synchronous channel, there is a similar guarantee in the opposite
+With a synchronous channel, there is also a similar guarantee in the opposite
 direction.  When a thread receives on a synchronous channel, it
 \emph{publishes}\index{publish} the values in its cache.  When a thread sends
 on a synchronous channel, it \emph{subscribes}\index{subscribe} to all
 variables published by the receiving thread at the relevant receive.  The
-effect of this is that each read made by the sending thread after it sends is
-guaranteed to see the result of each write made by the receiving thread before
-it received.  Hence the following program also prints~42.
+effect of this and the previous paragraph is that each read made by either
+thread after the communication is guaranteed to see the result of each write
+made by the other thread before the communication: the synchronous
+communication synchronises the memories.  Hence the following program also
+prints~42.
 %
 \begin{scala}
   val c = new SyncChan[Unit]; var x = 0
@@ -355,8 +357,8 @@ coordinate threads, you do not need to worry about memory consistency.  We
 will see that the same is true of other concurrency primitives in later
 chapters. 
   
-Formally, $\preceq$ is a preorder (i.e.,~a transitive, reflexive order) such
-that:
+Formally, the relation $\preceq$ is a preorder (i.e.,~a transitive, reflexive
+order) such that:
 %
 \begin{itemize}
 \item

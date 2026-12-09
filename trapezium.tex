@@ -13,10 +13,10 @@
 
 In this chapter we have studied a data parallel problem\index{data
 parallel}.  The approach to such problems is to split the input data
-between different worker threads, and to combine the results together.  Many
-compute-intensive problems fall into this class, so it is a very useful
-pattern.  It requires that there are meaningful ways to split the data between
-workers, and to combine the results efficiently.
+between different worker threads, and to combine the results together.  
+%% Many compute-intensive problems fall into this class, so it is a very
+%% useful pattern.  It requires that there are meaningful ways to split the
+%% data between workers, and to combine the results efficiently.
 
 We arranged for a controller thread to distribute tasks to workers, using two
 different approaches.  In the first approach, the controller sent each worker
@@ -25,6 +25,16 @@ parameter of the |worker| function; but we wanted to illustrate this technique
 of distributing tasks.)  In the second approach, the bag of tasks, the
 controller distributed multiple tasks to workers; this helped to balance the
 load between workers, overcoming differences in speed.
+
+Many compute-intensive problems fall into this class, so it is a very useful
+pattern.  It requires that there are meaningful ways to split the data between
+workers, and to combine the results efficiently.  The pattern is sometimes
+called \emph{map-reduce}\index{map-reduce}.  The \emph{map}\index{map} part
+signifies that the same operation is applied to each task, or, more generally,
+to each item of data (the term comes from functional programming).  The
+\emph{reduce}\index{reduce} part signifies that the results are combined
+together, normally with an associative, commutative operator (the term
+\emph{fold}\index{fold} is sometimes used instead).
 
 We tested each implementation against a corresponding sequential algorithm.
 This is a very common technique.  A wrinkle here is that rounding errors

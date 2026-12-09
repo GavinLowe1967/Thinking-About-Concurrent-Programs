@@ -402,7 +402,7 @@ array, and sends a reference to that array to other threads.  Recall, from
 Chapter~\ref{chap:channels}, that the send publishes the values in the
 sender's cache, and the receive subscribes to those values.  Thus, when the
 receiving thread reads from that array (named |hisX|), it is guaranteed to see
-the result of the writes to its~|newX|.
+the result of the sender's writes to its~|newX|.
 
 %% In Section~\ref{sec:astronomical-bodies}, we said
 %% that when there is a barrier synchronisation between a write and a read, cache

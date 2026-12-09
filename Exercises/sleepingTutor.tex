@@ -1,0 +1,200 @@
+\begin{question}
+\label{ex:sleepingTutor}
+This exercises studies a coordination problem known as the \emph{sleeping
+  tutor}.  
+%
+A tutor is sleeping in his room, waiting for two students to arrive for a
+tutorial.  The first student to arrive waits for their tutorial partner.  The
+second to arrive wakes the first, and one of them wakes the tutor.  The two
+students then sleep while the tutor gives the tutorial.  At the end of the
+tutorial, the two students wake up and leave.  The tutor sleeps until the next
+tutorial. 
+
+For simplicity, we will assume that there is just a single pair of students,
+but they may return for multiple tutorials.
+
+%%%%%%%%%%%%
+
+\begin{figure}
+\begin{scala}
+/** The trait for a Sleeping Tutor protocol. */
+trait SleepingTutor{
+  /** A tutor waits for students to arrive. */
+  def tutorWait()
+  /** A student arrives and waits for the tutorial. */
+  def arrive()
+  /** A student receives a tutorial. */
+  def receiveTute()
+  /** A tutor ends the tutorial. */
+  def endTeach()
+}
+
+object SleepingTutorSimulation{ 
+  private val st: SleepingTutor = new SleepingTutorMonitor
+
+  private def student(me: String) = thread("Student"+me){
+    while(true){
+      Thread.sleep(Random.nextInt(2000))
+      println("Student "+me+" arrives"); st.arrive()
+      println("Student "+me+" ready for tutorial"); st.receiveTute()
+      println("Student "+me+" leaves")
+    }
+  }
+
+  private def tutor = thread("Tutor"){
+    while(true){
+      println("Tutor waiting for students"); st.tutorWait()
+      println("Tutor starts to teach"); Thread.sleep(1000)
+      println("Tutor ends tutorial"); st.endTeach()
+      Thread.sleep(1000)
+    }
+  }
+
+  private def system = tutor || student("Alice") || student("Bob")
+
+  def main(args: Array[String]) = run(system)
+}
+\end{scala}
+\caption{The {\scalashape SleepingTutor} trait, and a simulation.}
+\label{fig:sleepingTutor}
+\end{figure}
+
+%%%%%%%%%%%%%%%
+
+Figure~\ref{fig:sleepingTutor} contains a trait that encapsulates the protocol
+followed by the tutor and students.  It also contains a simulation of the
+scenario.  Your task is to provide an implementation of the |SleepingTutor|
+trait using a monitor.
+%
+The two requirements are:
+%
+\begin{enumerate}
+\item
+The tutor starts to teach only after both students have arrived;
+
+\item
+The students leave only after the tutor ends the tutorial.
+\end{enumerate}
+%
+You should write test code for your implementation, to test that the above two
+requirements hold.
+\end{question}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{answerI}
+My code is below, explained by comments.
+%
+\begin{scala}
+class SleepingTutorMonitor extends SleepingTutor{
+  private var waiting = 0 // Number of students waiting.
+  private var tutees = 0 // Number of students being taught.
+
+  private val lock = new Lock
+
+  /** Condition for tutor to wait on until two students have arrived. */
+  private val tutorialStart = lock.newCondition
+
+  /** Condition for students to wait on, either until other student has
+    * arrived, or until tutorial has finished. */
+  private val studentWait = lock.newCondition
+
+  /** A tutor waits for students to arrive. */
+  def tutorWait() = lock.mutex{
+    tutorialStart.await(tutees == 2)  // Wait for students (1).
+  }
+
+  /** A student arrives and waits for the tutorial. */
+  def arrive() = lock.mutex{
+    if(waiting == 0){ // First student to arrive.
+      waiting += 1
+      studentWait.await() // Wait for second student (2).
+      assert(waiting == 1 && tutees == 1)
+      waiting = 0; tutees = 2; tutorialStart.signal() // Wake up tutor at (1).
+    }
+    else{ // Second student to arrive.
+      assert(tutees == 0)
+      tutees += 1; studentWait.signal() // Wake up other student at (2).
+    }
+  }
+
+  /** A student receives a tutorial. */
+  def receiveTute() = lock.mutex{
+    studentWait.await(tutees == 0) // Wait for tute to finish (3).
+  }
+
+  /** A tutor ends the tutorial. */
+  def endTeach() = lock.mutex{
+    tutees = 0; studentWait.signalAll() // Wake up the students at (3).
+  }
+}
+\end{scala}
+
+%%%%%
+
+My testing code is below.  This runs threads representing the tutor and
+students, which write appropriate events into a log.  At the end, the program
+traverses the log to check the two requirements.
+%
+\begin{scala}
+object SleepingTutorTest{
+  val reps = 1000 // Number of tests to run.
+  val iters = 1000 // Number of iterations per run.
+
+  // Events for logging
+  abstract class LogEvent
+  case object StudentArrives extends LogEvent
+  case object TutorTeaches extends LogEvent
+  case object TutorEnds extends LogEvent
+  case object StudentLeaves extends LogEvent
+
+  def student(me: Int, st: SleepingTutor, log: Log[LogEvent])
+  = thread("Student"+me){
+    for(_ <- 0 until iters){
+      log.add(me, StudentArrives); st.arrive()
+      st.receiveTute(); log.add(me, StudentLeaves)
+    }
+  }
+
+  def tutor(me: Int, st: SleepingTutor, log: Log[LogEvent]) = thread("Tutor"){
+    for(_ <- 0 until iters){
+      st.tutorWait(); log.add(me, TutorTeaches)
+      log.add(me, TutorEnds); st.endTeach()
+    }
+  }
+  /** Check the log from a run. */
+  def checkLog(events: Array[LogEvent]): Boolean = {
+    // Number of students present; is the tutor teaching?
+    var students = 0; var teaching = false
+    assert(events.length == 6*iters)
+    for(i <- 0 until events.length) events(i) match{
+      case StudentArrives => students += 1; assert(students <= 2)
+      case TutorTeaches =>
+        // Requirement 1: the tutor starts to teach only after both students
+        // have arrived.
+        assert(!teaching)
+        if(students != 2) return false else teaching = true
+      case TutorEnds => assert(teaching); teaching = false
+      case StudentLeaves =>
+        // Requirement 2: Students leave only after the tutor ends the
+        // tutorial.
+        assert(students >= 1)
+        if(teaching) return false else students -= 1
+    }
+    true
+  }
+
+  /** Run a single test. */
+  def runTest(stType: String) = {
+    val st = new SleepingTutorMonitor; val log = new Log[LogEvent](3)
+    run(tutor(0, st, log) || student(1, st, log) || student(2, st, log))
+    if(!checkLog(log.get)){ println(log.get.mkString("\n")); sys.exit() }
+  }
+
+  def main(args: Array[String]) = {
+    for(i <- 0 until reps){ runTest(stType); if(i%10 == 0) print(".") }
+    println()
+  }
+}
+\end{scala}
+\end{answerI}

@@ -109,8 +109,8 @@ calls~|g|, it obtains the lock for a second time.  When |g| returns, the
 thread still holds the lock once.  Only when |f| returns can another thread
 obtain the lock.
 
-|synchronized| blocks give very similar guarantees concerning cache
-consistency\index{cache consistency} as |Lock|s.
+The use of |synchronized| blocks gives very similar guarantees concerning
+cache consistency\index{cache consistency} as a |Lock|.
 % Correct use of |synchronized| blocks avoids problems with cache consistency.
 When a thread leaves a |synchronized| block, it
 \emph{publishes}\index{publish} the values in its cache, making them available
@@ -118,7 +118,7 @@ to other threads.  When a thread enters a |synchronized| block, it
 \emph{subscribes}\index{subscribe} to all variables published by other threads
 on the monitor.  This means that if all accesses to a variable are protected
 by |synchronized| blocks on the same monitor, as in
-Figure~\ref{fig:counter-monitor} and~\ref{fig:totalQueue-JVM-monitor}, then
+Figures~\ref{fig:counter-monitor} and~\ref{fig:totalQueue-JVM-monitor}, then
 any read of the variable is guaranteed to see the most-recent value written by
 another operation.  Further, compiler optimisations must respect this
 semantics.  This means that if you are using |synchronized| blocks correctly

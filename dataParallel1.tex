@@ -341,11 +341,12 @@ thread \emph{subscribes}\index{subscribe} to all variables published by other
 threads in that synchronisation.  The effect of this is that each read made by
 a thread after a barrier synchronisation is guaranteed to see the result of
 each write made by another thread before the synchronisation, provided both
-threads take part in that synchronisation.  Further, compiler optimisations
-must respect this semantics.  This means that if you are using barrier
-synchronisations correctly to coordinate threads, you do not need to worry
-about memory consistency.  We saw a similar rule concerning channel
-communications in Chapter~\ref{chap:channels}.
+threads take part in that synchronisation: the barrier synchronisation
+synchronises the memories.  Further, compiler optimisations must respect this
+semantics.  This means that if you are using barrier synchronisations
+correctly to coordinate threads, you do not need to worry about memory
+consistency.  We saw a similar rule concerning channel communications in
+Chapter~\ref{chap:channels}.
 
 %%%%%
 

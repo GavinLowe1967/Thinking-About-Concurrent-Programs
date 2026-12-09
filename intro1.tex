@@ -395,21 +395,41 @@ book.
 
 %%%%%
 
-\subsection{General-Purpose Computing on Graphics Processing Units}
+\subsection{Graphics Processing Units}
 
-\framebox{Rewrite}
 
-A \emph{graphics processing unit} (GPU) is a special-purpose multi-core
-processor, originally designed to do graphics processing.  They were designed
-to perform many operations in parallel, and so are much faster at floating
-point calculations than traditional CPUs.
-%\footnote{\url{http://gpgpu-computing.blogspot.com/}} 
+A \emph{graphics processing unit}\index{graphics processing unit|see{GPU}}
+(GPU)\index{GPU} is a special-purpose multi-core processor.  A GPU typically
+contains tens of thousands of cores, although with a limited instruction set.
+They are single-instruction multiple-data (SIMD) processors, which means that
+the same instruction is applied concurrently to multiple pieces of data on
+different cores.
 
-They originally had rather limited functionality.  However, APIs have
-been developed that allow them to be used for general-purpose computing.  They
-have been used to parallelise many different
-applications.
-%\footnote{\url{http://en.wikipedia.org/wiki/GPGPU}} 
+GPUs were originally designed for graphics and image processing, where the
+same operation needs to be performed at each location of the image.  However,
+they have evolved over time into what is known as \emph{general-purpose
+computing on GPUs}.  In particular, the designs of some GPUs have been
+specialised for building large language models (LLMs), by including more
+memory and higher bandwidth, and with improved support for specific operations
+required to build LLMs, such as matrix multiplication and low-precision
+arithmetic; this has fuelled the recent rise of artificial intelligence.  GPUs
+have also been used widely in other application areas, such as scientific
+simulations, for example in astronomy and protein folding, and in
+cryptocurrency mining.
+
+Our emphasis in this book will be on CPUs, rather than GPUs, because they are
+more flexible and easier to program. 
+
+%% , originally designed to do graphics processing.  They were designed
+%% to perform many operations in parallel, and so are much faster at floating
+%% point calculations than traditional CPUs.
+%% %\footnote{\url{http://gpgpu-computing.blogspot.com/}} 
+
+%% They originally had rather limited functionality.  However, APIs have
+%% been developed that allow them to be used for general-purpose computing.  They
+%% have been used to parallelise many different
+%% applications.
+%% %\footnote{\url{http://en.wikipedia.org/wiki/GPGPU}} 
 
 %%%%%
 

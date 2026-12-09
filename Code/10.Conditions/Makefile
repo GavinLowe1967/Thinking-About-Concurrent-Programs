@@ -17,7 +17,8 @@ JVM_MON_SRC_DIR = ../11.JVMMonitors
 
 EXERCISES = $(DTDIR)/MonitorBoundedPartialStack.class $(DIR)/MenWomenM.class	\
   $(DIR)/ABC.class $(DIR)/AtomicBroadcast.class					\
-  $(DIR)/MonitorProducerConsumer.class $(DIR)/MonitorDisjointLock.class
+  $(DIR)/MonitorProducerConsumer.class $(DIR)/MonitorDisjointLock.class		\
+  $(DIR)/SleepingTutor.class
 
 QUEUES = $(DTDIR)/MonitorPartialQueue.class	\
   $(DTDIR)/BoundedMonitorPartialQueue.class

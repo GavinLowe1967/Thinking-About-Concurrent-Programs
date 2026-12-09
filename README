@@ -3,61 +3,48 @@ Concurrent Programs: Principles, Techniques and Patterns
 
 
 Preface
-** add  how to teach using the book??
+** add  how to teach using the book??  Practicals: sorting, dining philosophers, sudoku, sleeping tutor.
 
 Chapter 1: Introduction
-- reasons for concurrency.  
 ** concurrent architectures: TO DO: GPUs
-- correctness properties
-- races
 Exercises: 4+1
 
 Chaper 2: Message passing using channels
-Add: coordination via message passing -- done
 Exercises: 2+5
 
 Chapter 3: Example: Numerical Integration
-* Maybe more exercises.
-** Running time O(numTasks + n/numWorkers)
-* Figure (timeline?) showing times of different tasks, and how smaller tasks
-  help (?).
-* Mention map-reduce?
-** Exercises: 2+1
+*? Maybe more exercises.
+Exercises: 2+1
 
 Chapter 4: Alternation
 Exercises: 1+3
 
 Chaper 5: Clients and Servers
-* Maybe another exercise; maybe one-family problem.
-* Exercses: 2+2
+?* Maybe another exercise; maybe one-family problem.
+Exercses: 2+2
 
 Chapter 6: Interacting Peers
 Exercises: 2+3
 
 Chapter 7: Concurrent Datatypes
-** In resource server example, remind that spec deterministic
 Exercises: 3+1 
 
 Chapter 8: Data Parallel
 Exercises: 4+3
 
 Chapter 9: Locks
-** Add work stealing example, 2023 exam, workStealing.tex
-* local linearisable queue (array of one-enqueuer, multiple-dequeuer queues)?
-* Exercise, couting letter frequencies in documents, updating letter counts using locks??  Better to just update thread-local counts. 
+*? Add work stealing example, 2023 exam, workStealing.tex.  Local linearisable queue (array of one-enqueuer, multiple-dequeuer queues)?
 Exercises: 2+2
-* Maybe another exercise?
+?* Maybe another exercise?
 
 Chapter 10: Conditions: 
 Exercises: 3+3
-* more exercises ?
-* Timed exchanger?
+?* more exercises ?  Sleeping tutor? 
+?* Timed exchanger?  Follows easily from Fig 10.7.  The chapter is already quite long.
 
 Chapter 11: JVM Monitors
 Exercises: 4+3
-** Make discussion of memory consistency consistent with earlier; and this
-   implies earlier.
-- Add more exercises. ?Timed channel? 
+*? Add more exercises. ?Timed channel? 
 
 Chapter 12: Semaphores:
 Exercises: 2+5
@@ -67,7 +54,7 @@ Chapter 13, Conclusions
   testing; message passing vs. locking.
 - Lock-free datatypes, atomics, CAS
 - Futures, competition parallel
-** Map-reduce? 
+?? Map-reduce
 
 Appendices
 
@@ -85,13 +72,9 @@ Indexes:
 TO DO
 
 
-Extra index entries corresponding to examples.
-
 Check capitals in comments.
 
 Provide default implementations of shutdown? 
-
-** Review publish/subscribe discussions.
 
 Website: include code for experiments.
 

@@ -1,0 +1,71 @@
+\begin{question}
+Recall the sleeping tutor problem from Exercise~\ref{ex:sleepingTutor}.  Give
+an implementation that uses semaphores. 
+\end{question}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{answerI}
+My code is below, explained by comments.  It uses the technique of passing the
+baton.  This can be tested as in Exercise~\ref{ex:sleepingTutor}.
+%
+\begin{scala}
+class SleepingTutorSemaphore extends SleepingTutor{
+  private var waiting = 0 // Number of students waiting.
+  private var tutees = 0 // Number of students being taught.
+
+  /** Semaphore to enfoce mutual exclusion on the shared variables. */
+  private val mutex = new MutexSemaphore
+
+  /** Semaphore to signal to the tutor that both students have arrived. */
+  private val tutorialStart = new SignallingSemaphore
+
+  /** Semaphore to signal to the students that the tutorial has ended. */
+  private val tutorialEnd = new SignallingSemaphore
+
+  /** Semaphore to signal to the first student that the tutorial is about to
+    * start. */
+  private val studentWait = new SignallingSemaphore
+
+  // Note: it is tempting to try to combine the latter two semaphores into a
+  // single one.  However, this can lead to a signal being mis-directed
+  // towards a student on the next iteration of the protocol.
+
+  /** A tutor waits for students to arrive. */
+  def tutorWait() = {
+    tutorialStart.down()  // Wait for tutees (1).
+    assert(tutees == 2)
+    mutex.up() // Last student left mutex down
+  }
+
+  /** A student arrives and waits for the tutorial. */
+  def arrive() = {
+    mutex.down()
+    if(waiting == 0){ // First student to arrive.
+      waiting = 1
+      mutex.up(); studentWait.down() // Wait for signal (2).
+      assert(waiting == 1 && tutees == 1)
+      waiting = 0; tutees = 2
+      tutorialStart.up() // Wake up tutor at (1).
+    }
+    else{ // second student to arrive
+      assert(tutees == 0); tutees = 1
+      studentWait.up() // Wake up other student at (2).
+    }
+
+  /** A student receives a tutorial. */
+  def receiveTute() = {
+    tutorialEnd.down() // Wait for tute to finish (3).
+    tutees -= 1
+    if(tutees == 1) tutorialEnd.up() // Wake up partner at (3).
+    else mutex.up()
+  }
+
+  /** A tutor ends the tutorial. */
+  def endTeach() = {
+    mutex.down()
+    tutorialEnd.up() // Signal to student at (3).
+  }
+}
+\end{scala}
+\end{answerI}
