@@ -13,15 +13,15 @@ Chaper 2: Message passing using channels
 Exercises: 2+5
 
 Chapter 3: Example: Numerical Integration
-*? Maybe more exercises.
-Exercises: 2+1
+*?? Maybe more exercises.  Probably enough
+Exercises: 2+2
 
 Chapter 4: Alternation
+*?? Maybe more exercises.  Probably enough. 
 Exercises: 1+3
 
 Chaper 5: Clients and Servers
-?* Maybe another exercise; maybe one-family problem or ABC problem.
-Exercses: 2+2
+Exercses: 3+2
 
 Chapter 6: Interacting Peers
 Exercises: 2+3
@@ -78,5 +78,8 @@ Provide default implementations of shutdown?
 Website: include code for experiments.
 
 Look at exercises per chapter.
+
+Website: test harnesses: adaptive.tex, gridMax.tex, smoothing.tex,
+prefixSumShared.tex
 
 SCL: 

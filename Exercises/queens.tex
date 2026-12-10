@@ -17,11 +17,11 @@ You will need to find a suitable definition of a task.
 %%%%%
 
 \begin{answerI}
-My code is below.  A solution or partial solution is represented by an
-array~|a|,  where $\sm a(i) = j$
-indicates a queen in row $i$, column~$j$.  A complete solution has size |n|.
-The helper function |extend| is the recursive function alluded to in the
-question; it adds each complete solution found to the |ArrayBuffer|~|ab|.
+My code is below.  A solution or partial solution for $k$ rows is represented
+by an array~|a| of size~$k$, where $\sm a(i) = j$ indicates a queen in row
+$i$, column~$j$.  A complete solution has size |n|.  The helper function
+|extend| is the recursive function alluded to in the question; it adds each
+complete solution found to the |ArrayBuffer|~|ab|.
 
 Each task corresponds to finding all completions of a partial solution
 containing entries for the first two rows.  There are $(\sm n-1)(\sm n-2)$

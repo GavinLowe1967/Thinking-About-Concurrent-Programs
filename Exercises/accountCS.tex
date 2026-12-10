@@ -1,0 +1,69 @@
+\begin{questionS}
+Consider an object representing a bank account, shared by multiple clients,
+with the following interface.
+%
+\begin{scala}
+object Account{
+  /** Credit the account with £value£. */
+  def credit(value: Int): Unit = ...
+
+  /** Try to debit the account by £value£.  Return £true£ if successful. */
+  def tryDebit(value: Int): Boolean = ...
+}
+\end{scala}
+%
+If |tryDebit(value)| is called when |value| is greater than the balance, then
+the operation should return |false|, without changing the balance.
+
+Implement this object using a client-server architecture.
+\end{questionS}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{answerS}
+My code is below.  I have chosen to use a single channel from the clients to
+the server, with different subtypes of messages corresponding to the different
+operations.  However, the implementation could equally use two channels, and
+an alternation in the server.
+%
+\begin{scala}
+object Account{
+  /** Messages sent to the server. */
+  private trait Message
+
+  /** A message representing a credit of £value£. */
+  private case class Credit(value: Int) extends Message
+
+  /** A message representing an attempted debit of £value£; £reply£ is a reply
+    * channel. */
+  private case class TryDebit(value: Int, reply: Chan[Boolean]) extends Message
+
+  /** Channel from clients to the server. */
+  private val toServer = new SyncChan[Message]
+
+  /** Credit the account with value. */
+  def credit(value: Int): Unit = toServer!Credit(value)
+
+  /** Try to debit the account by £value£.  Return £true£ if successful. */
+  def tryDebit(value: Int): Boolean = {
+    val reply = new OnePlaceBuffChan[Boolean]
+    toServer!TryDebit(value, reply)
+    reply?()
+  }
+
+  /** The server. */
+  private def server = thread{
+    var balance = 0
+    repeat{
+      toServer?() match{
+        case Credit(value) => balance += value
+        case TryDebit(value, reply) => 
+          if(value <= balance){ balance -= value; reply!true} else reply!false
+      }
+    }
+  }
+
+  fork(server)
+}
+\end{scala}
+\end{answerS}
