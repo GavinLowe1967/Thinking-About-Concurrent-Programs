@@ -20,7 +20,7 @@ Chapter 4: Alternation
 Exercises: 1+3
 
 Chaper 5: Clients and Servers
-?* Maybe another exercise; maybe one-family problem.
+?* Maybe another exercise; maybe one-family problem or ABC problem.
 Exercses: 2+2
 
 Chapter 6: Interacting Peers
@@ -38,8 +38,7 @@ Exercises: 2+2
 ?* Maybe another exercise?
 
 Chapter 10: Conditions: 
-Exercises: 3+3
-?* more exercises ?  Sleeping tutor? 
+Exercises: 3+4
 ?* Timed exchanger?  Follows easily from Fig 10.7.  The chapter is already quite long.
 
 Chapter 11: JVM Monitors
@@ -47,7 +46,7 @@ Exercises: 4+3
 *? Add more exercises. ?Timed channel? 
 
 Chapter 12: Semaphores:
-Exercises: 2+5
+Exercises: 2+6
 
 Chapter 13, Conclusions
 - Summary: concurrent datatypes; coordination between threads (barriers);

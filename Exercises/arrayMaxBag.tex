@@ -78,7 +78,8 @@ calls this many times.
 \begin{scala}
   def doTest() = {
     val a = Array.fill(1+Random.nextInt(1000))(Random.nextInt(Int.MaxValue))
-    val numWorkers = 1+Random.nextInt(20); val taskSize = 1+Random.nextInt(100)
+    val numWorkers = 1+Random.nextInt(20)
+    val taskSize = 1+Random.nextInt(100)
     val max = new ArrayMax(a, numWorkers, taskSize)()
     assert(max == a.max, a.mkString(",")+s"\nmax = $max")
   }
