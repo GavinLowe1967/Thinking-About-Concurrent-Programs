@@ -6,7 +6,6 @@ Preface
 ** add  how to teach using the book??  Practicals: sorting, dining philosophers, sudoku, sleeping tutor.
 
 Chapter 1: Introduction
-** concurrent architectures: TO DO: GPUs
 Exercises: 4+1
 
 Chaper 2: Message passing using channels
@@ -28,6 +27,7 @@ Exercises: 2+3
 
 Chapter 7: Concurrent Datatypes
 Exercises: 3+1 
+* Add exercise to specify account from Chap 5.  Add blocking "debit" operation. 
 
 Chapter 8: Data Parallel
 Exercises: 4+3
@@ -61,7 +61,7 @@ A. Scala
 
 B. Experiments 
 
-Indexes:
+** Indexes:
 - Entries for examples
 - Try to add more entries for key concepts
 

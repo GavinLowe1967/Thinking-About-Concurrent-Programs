@@ -1,19 +1,29 @@
 \begin{questionS}
+\label{ex:accountCS}
 Consider an object representing a bank account, shared by multiple clients,
 with the following interface.
 %
 \begin{scala}
-object Account{
+class Account{
   /** Credit the account with £value£. */
   def credit(value: Int): Unit = ...
 
   /** Try to debit the account by £value£.  Return £true£ if successful. */
   def tryDebit(value: Int): Boolean = ...
+
+  /** Debit the account by £value£.  Blocks until sufficient funds are available. */
+  def debit(value: Int): Unit = ...
+
+  /** Shut down the server. */
+  def shutdown(): Unit = ...
 }
 \end{scala}
 %
 If |tryDebit(value)| is called when |value| is greater than the balance, then
-the operation should return |false|, without changing the balance.
+the operation should return |false|, without changing the balance.  By
+contrast, if |debit(value)| is called when |value| is greater than the
+balance, then the operation should block until there are sufficient funds
+available.  You can assume that each |value| parameter is non-negative. 
 
 Implement this object using a client-server architecture.
 \end{questionS}
@@ -24,10 +34,12 @@ Implement this object using a client-server architecture.
 My code is below.  I have chosen to use a single channel from the clients to
 the server, with different subtypes of messages corresponding to the different
 operations.  However, the implementation could equally use two channels, and
-an alternation in the server.
+an alternation in the server.  If a |debit| is for more than the current
+balance, the server stores details of the |debit| in a queue; after each
+|credit|, it attempts to unblock such |debit|s.
 %
 \begin{scala}
-object Account{
+class Account{
   /** Messages sent to the server. */
   private trait Message
 
@@ -38,27 +50,47 @@ object Account{
     * channel. */
   private case class TryDebit(value: Int, reply: Chan[Boolean]) extends Message
 
+  /** A message representing a debit of £value£ (which might block); £reply£ is a
+    * reply channel. */
+  private case class Debit(value: Int, reply: Chan[Unit]) extends Message
+
   /** Channel from clients to the server. */
   private val toServer = new SyncChan[Message]
 
   /** Credit the account with value. */
-  def credit(value: Int): Unit = toServer!Credit(value)
+  def credit(value: Int): Unit = { require(value >= 0); toServer!Credit(value) }
 
   /** Try to debit the account by £value£.  Return £true£ if successful. */
   def tryDebit(value: Int): Boolean = {
-    val reply = new OnePlaceBuffChan[Boolean]
-    toServer!TryDebit(value, reply)
-    reply?()
+    require(value >= 0); val reply = new OnePlaceBuffChan[Boolean]
+    toServer!TryDebit(value, reply); reply?()
   }
+
+  /** Debit the account by £value£.  Blocks until sufficient funds are available. */
+  def debit(value: Int): Unit = {
+    require(value >= 0); val reply = new OnePlaceBuffChan[Unit]
+    toServer!Debit(value, reply); reply?()
+  }
+
+  def shutdown() = toServer.endOfStream()
 
   /** The server. */
   private def server = thread{
-    var balance = 0
+    var balance = 0 // Current balance. 
+    val queue = new Queue[Debit] // Queue of blocked £debit£s.
     repeat{
       toServer?() match{
-        case Credit(value) => balance += value
+        case Credit(value) => 
+          balance += value
+          // Try to release blocked £debit£s.
+          while(queue.nonEmpty && queue.head.value <= balance){
+            val Debit(v, reply) = queue.dequeue(); balance -= v; reply!()
+          }
         case TryDebit(value, reply) => 
           if(value <= balance){ balance -= value; reply!true} else reply!false
+        case deb @ Debit(value, reply) => 
+          if(value <= balance){ balance -= value; reply!() } 
+          else queue.enqueue(deb) // Operation blocked. 
       }
     }
   }

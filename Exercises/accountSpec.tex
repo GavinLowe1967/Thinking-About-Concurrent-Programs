@@ -1,0 +1,68 @@
+\begin{questionS}
+Recall the class representing bank accounts, from
+Exercise~\ref{ex:accountCS}.  Test this class using the linearizability
+testing framework.  The informal specification is that the balance does not
+become negative.
+\end{questionS}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{answerS}
+My code is below.  The specification object is simply an |Int|, representing
+the balance.  The corresponding sequential operations are straightforward:
+that for |debit| has a natural precondition, captured by a |require|
+statement.
+
+We need to define the workers in a way that avoids a deadlock caused by
+|debit| operations that are never unblocked.  My approach is to arrange that
+worker~0 performs only |credit|s, so never blocks, and performs a final large
+|credit| that is guaranteed to be large enough to cover all |debit|s.
+%
+\begin{scala}
+object AccountTest{
+  var iters = 20  // Number of iterations by each worker
+  val MaxVal = 20 // Maximum value credited or debited by each transaction.
+  val p = 6       // Number of workers.
+  type S = Int // The type of specifications.
+
+  /* Operations on sequential specifications. */
+  def seqCredit(value: Int)(balance: S) = ((), balance+value)
+  def seqTryDebit(value: Int)(balance: S) = 
+    if(value <= balance) (true, balance-value) else (false, balance)
+  def seqDebit(value: Int)(balance: S) = {
+    require(value <= balance); ((), balance-value)
+  }
+
+  /** A worker.  Those with even identities only perform £credit£s; those with odd
+    * identities only perform £debit£s.  */
+  def worker(me: Int, log: LinearizabilityLog[S, Account]) = {
+    val random = new scala.util.Random
+    for(i <- 0 until iters){
+      val value = random.nextInt(MaxVal)
+      if(me%2 == 0) log(_.credit(value), s"credit($value)", seqCredit(value))
+      else random.nextInt(2) match{
+        case 0 => log(_.tryDebit(value), s"tryDebit($value)", seqTryDebit(value))
+        case 1 => log(_.debit(value), s"debit($value)", seqDebit(value))
+      }
+    }
+    if(me == 0){ // Perform a large final £credit£, to unblock any blocked £debit£s.
+      val value = iters*MaxVal*p/2 // At least value of all previous £debit£s.
+      log(_.credit(value), s"credit($value)", seqCredit(value))
+    }
+  }
+
+  /** Perform a single test. */
+  def doTest() = {
+    val account = new Account
+    val tester = LinearizabilityTester[S,Account](0, account, p, worker)
+    if(tester() <= 0) sys.exit()
+    account.shutdown()
+  }
+
+  def main(args: Array[String]) = {
+    for(i <- 0 until 5000){ doTest(); if(i%50 == 0) print(".") }
+    println()
+  }
+}
+\end{scala}
+\end{answerS}
