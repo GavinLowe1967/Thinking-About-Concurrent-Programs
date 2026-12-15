@@ -65,7 +65,7 @@ A common example of a concurrent object is a \emph{concurrent
   datatype}\index{concurrent datatype}: a datatype, such as a stack, queue,
 set or mapping, that is thread-safe.  Operations on the datatype appear to
 take place in a one-at-a-time order, without interfering with one another.
-Client code can use the concurrent datatype much as in a corresponding
+Client code can use the concurrent datatype much as for a corresponding
 sequential datatype: the writer of the client code can largely ignore issues
 of concurrency.  My experience is that this is a very effective and
 easy-to-use paradigm.
@@ -97,20 +97,21 @@ Chapters~\ref{chap:locks}--\ref{chap:JVMMonitors}.  Part of the role of a
 monitor is to allow some data (for example, an object) to be locked while one
 thread is operating on it.  Other threads have to wait until that thread has
 finished.  This can be used to prevent race conditions.
-
+%
 The other role of a monitor is to provide a wait/signal mechanism, allowing a
 thread to wait until it receives a signal from another thread.  For example,
 this can be used so that a thread waits until a relevant condition is true.
 
-A \emph{semaphore}\index{semaphore} is modelled on the railway signalling
-technique of the same name.  A semaphore can be thought of as a flag, which is
-either up or down.  One operation on a semaphore is to wait until the flag is
-up, and then to put the flag down again; the other operation is to put the
-flag up.  We will see how semaphores can be used both to protect shared data,
-and to provide a signalling mechanism, in Chapter~\ref{chap:semaphores}.
+A \emph{semaphore}\index{semaphore} is a concurrency primitive modelled on the
+railway signalling technique of the same name.  A semaphore can be thought of
+as a flag, which is either up or down.  One operation on a semaphore is to
+wait until the flag is up, and then to put the flag down again; the other
+operation is to put the flag up.  We will see how semaphores can be used both
+to protect shared data, and to provide a signalling mechanism, in
+Chapter~\ref{chap:semaphores}.
 
 A theme that runs throughout the book is \emph{testing}\index{testing}.  How
-can we test concurrent programs?  How can we perform unit testing on
+can we test concurrent programs?  How can we perform unit testing on a
 concurrent object?  Often this requires different techniques from those for
 sequential programs or modules.
 
@@ -118,13 +119,16 @@ sequential programs or modules.
 
 \medskip
 
-This book  assumes that the reader has some programming experience,
-including a basic understanding of object-oriented programming.  We use
-Scala as our programming language, because it suits our purposes well.  It has
-a clean syntax, with intuitive semantics, backed up by an extensive
-Application Programming Interface (API).
-The code in this book was developed using Scala version 2.13.  (Scala
-version~3 has a number of differences.) 
+This book assumes that the reader has some programming experience, including a
+basic understanding of object-oriented programming.
+%% , and familiarity with some
+%% common algorithms (for example, algorithms for sorting and graph searching)
+%% and datatypes (for example, linked lists and hash tables).
+We use Scala as
+our programming language, because it suits our purposes well.  It has a clean
+syntax, with intuitive semantics, backed up by an extensive Application
+Programming Interface (API).  The code in this book was developed using Scala
+version 2.13.  (Scala version~3 has a number of differences.)
 
 However, this is not a book about Scala.  The ideas and techniques can be
 directly translated into other programming languages, given implementations of
@@ -139,9 +143,15 @@ page~\pageref{scala-index}.
 In particular, we  use a library of concurrency primitives, \emph{Scala
   Concurrency Library (SCL)}\index{SCL}, which I developed.  This library
 allows us to write concise yet clear concurrent programs, without the tedious
-``boiler-plate'' code that would be necessary in some languages.
-\framebox{availability.}   An index of SCL notation is on
-page~\pageref{SCL-index}.
+``boiler-plate'' code that would be necessary in some languages.  The library
+is available from the book's webpage:
+%
+\begin{center}
+ \framebox{???}
+%% % \url{https://www.stcatz.ox.ac.uk/thinkingaboutprograms/}
+\end{center}
+%
+An index of SCL notation is on page~\pageref{SCL-index}.
 
 The book also assumes familiarity with some standard algorithms (for example,
 Quicksort and depth-first search), and data structures (for example, linked
@@ -156,15 +166,16 @@ datatype.  Many of these techniques map across to concurrent programs.  But we
 need additional reasoning techniques to deal with the challenges of
 concurrency.
 
-
-\framebox{Code availability}
+%%%%%%%%%%
 
 \subsection*{How to read this book}
 
 This book is not light reading.  The programs we develop will require careful
 thought: but that thought will be rewarded with a better understanding, both
 of the program itself, and of techniques for reasoning about programs.  You
-should make sure that you understand each step in the programs.
+should make sure that you understand each step in the programs.  The code is
+available from the course webpage (see above); I encourage you to download it,
+and to experiment with alternative designs.   
 %
 \begin{instruction}
 Paragraphs highlighted with a triangle on the left, like this one, indicate
@@ -176,26 +187,111 @@ second nature.
 Most chapters end with some exercises.  These exercises aim to further
 illustrate the patterns, and give you an opportunity to practice the
 techniques discussed in the chapter: they are designed to help you to improve
-your understanding.  Answers to exercises labelled with ``$\dag$'' are available from the book's webpage:
-\begin{center}
- \framebox{???}
-%% % \url{https://www.stcatz.ox.ac.uk/thinkingaboutprograms/}
-\end{center}
+your understanding.  Answers to exercises labelled with ``$\dag$'' are
+available from the book's webpage (see above).
 %
 Answers to other exercises are available to bona fide instructors, from the
 author.
 
-Most of the code that appears in this book is also available from the book's
-webpage.
+%% Most of the code that appears in this book is also available from the book's
+%% webpage.
+
+%%%%%%%%%%
 
 \subsection*{How to use this book to support taught courses}
 
 
-\framebox{Flows of ideas.}
+The book can be used to support a taught course in a number of ways.  I used
+to teach a 16-lecture course covering most of this material, omitting about a
+third of the examples and half of the exercises.  Some might like to cover
+the material at a gentler pace.  It is also possible to omit some topics.
+Figure~\ref{fig:dependencies}
+%The figure below 
+shows dependencies between chapters, with a solid arrow denoting a strong
+dependency, and a dashed arrow denoting a weaker dependency (e.g.,~affecting
+only comparisons or certain examples that could be omitted).
+%
+One could omit Chapters~\ref{chap:locks}--\ref{chap:semaphores},
+and so concentrate on message-passing concurrency; or, indeed, include just
+some of those chapters.  Alternatively, one could reduce the amount of
+material on message passing, perhaps omitting
+Chapters~\ref{chap:clientServer} and~\ref{chap:interacting-peers}.
 
-\framebox{Practicals.}
+\begin{figure}
+\begin{center}
+\def\cnode#1{node(#1){#1}}
+\begin{tikzpicture}[xscale = 1.4, yscale = 1.2]
+\draw (0,0) \cnode{1};
+\draw (1)++(1,0) \cnode{2}; \draw[->] (1) -- (2);
+\draw (2)++(1,0) \cnode{3}; \draw[->] (2) -- (3);
+\draw (3)++(0.5,1) \cnode{4}; \draw[->] (2) -- (4); \draw[->,dashed] (3)--(4);
+\draw (3)++(1,0) \cnode{5}; \draw[->] (4) -- (5); \draw[->,dashed] (3) -- (5);
+%%%%%% (6)
+\draw (5)++(1,0.5) \cnode{6}; 
+\draw (4)++(0,-0.5) coordinate(4'); \draw[->] (2)..controls(4')..(6);
+\draw (6)++(-0.16,0.12) coordinate (6'); \draw[->,dashed] (4) -- (6');
+% (7)
+\draw (5)++(1.0,-0.5) \cnode{7}; 
+\draw (7)++(-0.18,0.15) coordinate (7'); \draw[->] (5)--(7');
+\draw[->,dashed] (3)--(7.west); %..controls(5')..(7);
+% (8)
+\draw (6)++(1,-0.5) \cnode{8}; 
+% (2)-(8)
+\draw (3)++(-0,1.8) coordinate (3');
+\draw (6)++(-0.2,0.8) coordinate (6'); \draw[->] (2)..controls (3') and (6')..(8);
+\draw[->,dashed] (6) -- (8); 
+% (5)->(8)
+%\draw (6)++(0,-0.4) coordinate (6'); 
+\draw[->,dashed] (5)--(8);
+%%%%%%%% (9)
+\draw (2)++(1.0,-1.6) \cnode{9}; \draw[->] (7)--(9);
+% (3) -> (9); (2) -> (9); (1)--(9)
+\draw[->,dashed] (3)--(9); \draw[->,dashed] (2)--(9); \draw[->] (1)--(9); 
+%%%%%%%% (10)
+\draw (9)++(1,0) \cnode{10}; \draw[->] (9)--(10); 
+\draw (7)++(0.5,0) coordinate (7'); \draw[->,dashed] (8)..controls(7')..(10);
+%%%%%%%% (11)
+\draw (9)++(0.5,-1) \cnode{11}; \draw[->,dashed] (10)--(11);
+% (7)->(11)
+\draw (10)+(0.4,0) coordinate (10'); \draw[->] (7)..controls (10')..(11.north east);
+% (8)--(11)
+\draw (10)+(0.9,0.1) coordinate (10'); 
+\draw[->,dashed] (8)..controls(10')..(11.east);
+% (2)--(11)
+\draw (9)++(-0.4,0) coordinate (9'); \draw[->,dashed] (2)..controls(9')..(11);
+%(1)--(11)
+\draw (9)++(-0.8,0.1) coordinate (9'); \draw[->] (1)..controls(9')..(11.west);
+%%%%%%%% (12)
+\draw (11)++(0,-1) \cnode{12};\draw[->,dashed] (11) -- (12);
+% (10)->(12)
+\draw(11)++(0.4,0) coordinate (11'); \draw[->,dashed](10)..controls (11')..(12); 
+% (7)->(12)
+\draw (10)++(0.4,-0.5) coordinate (10'); \draw (12)++(0.2,0.22) coordinate (12');
+\draw[->] (7)..controls(10')..(12');
+% (2)->(12)
+\draw (9)++(-0.5,0) coordinate (9'); \draw[->,dashed] (2)..controls (9')..(12); 
+% (8)->(12)
+\draw (10)+(1.0,0) coordinate (10'); \draw (12)++(0.32,0.22) coordinate (12');
+\draw[->,dashed] (8)..controls(10')..(12');
+% (1)->(12)
+\draw (9)++(-0.8,0) coordinate (9'); 
+\draw[->] (1)..controls (9')..(12.north west); 
+\end{tikzpicture}
+\end{center}
+\caption{Dependencies between chapters.}
+\label{fig:dependencies}
+\end{figure}
 
-Several of the exercises are suitable for setting as practical (done at a
+%%%%%
+
+The book includes numerous exercises.  As noted above, answers to exercises
+labelled with ``$\dag$'' are available from the book's webpage, while answers
+to other exercises are available to bona fide instructors, from the author.
+My experience is that students benefit from doing some of the former, as a
+warm-up and to help cement ideas, before attempting the latter.
+
+
+Several of the exercises are suitable for setting as a practical (done at a
 computer).  In Oxford, we use Exercises~\ref{ex:sorting} (sorting networks),
 \ref{ex:diningPhils} (Dining Philosophers), \ref{ex:dfs} (depth-first search),
 and (together) \ref{ex:sleepingTutor} and~\ref{ex:sleepingTutorSemaphores}
@@ -207,11 +303,11 @@ and (together) \ref{ex:sleepingTutor} and~\ref{ex:sleepingTutorSemaphores}
 \subsection*{Acknowledgements}
 
 I owe a debt of gratitude to Bernard Sufrin.  I first became interested in
-concurrent programming when I taught some classes as part of a course on
-concurrent programming that Bernard had designed and lectured.  In subsequent
-years, we took turns to run the course, building on one another's ideas.  Most
-of the material in this book comes from that course, including several
-examples that were originally Bernard's.
+concurrent programming when I taught some classes as part of a course on the
+subject that Bernard had designed and lectured.  In subsequent years, we took
+turns to run the course, building on one another's ideas.  Most of the
+material in this book comes from that course, including several examples that
+were originally Bernard's.
 
 In particular, the library SCL (Scala Concurrency Library) of concurrency
 primitives that we use in this book is heavily based on Bernard's own library,
@@ -230,5 +326,12 @@ Bill Roscoe, and
 Mike Spivey.
 \framebox{\ldots}  
 
-Finally, I must thank my students, who helped me to find better ways to
-explain this material. 
+%% Finally, I must thank my students, who helped me to find better ways to
+%% explain this material. 
+I have learnt a lot from students to whom I have taught this material.
+They have helped me to see which aspects are hardest to understand, and
+forced me to find better ways of explaining the material.
+
+I would also like to thank St Catherine's College, Oxford, for their support
+over many years, and, in particular, for hosting the webpage for this book
+\framebox{???}.

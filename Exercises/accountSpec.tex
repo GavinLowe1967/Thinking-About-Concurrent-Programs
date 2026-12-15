@@ -1,13 +1,13 @@
-\begin{questionS}
+\begin{question}
 Recall the class representing bank accounts, from
 Exercise~\ref{ex:accountCS}.  Test this class using the linearizability
 testing framework.  The informal specification is that the balance does not
 become negative.
-\end{questionS}
+\end{question}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{answerS}
+\begin{answerI}
 My code is below.  The specification object is simply an |Int|, representing
 the balance.  The corresponding sequential operations are straightforward:
 that for |debit| has a natural precondition, captured by a |require|
@@ -65,4 +65,4 @@ object AccountTest{
   }
 }
 \end{scala}
-\end{answerS}
+\end{answerI}
