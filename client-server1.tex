@@ -23,21 +23,22 @@ an operating system.  We will use this example to study different ways of
 structuring such a client-server mechanism.
 
 We will mainly use the client-server pattern to implement a module within a
-larger program.  We have already seen this
-approach several times: for example, in the bag-of-tasks examples, the bag was
+larger program.  We have already seen this approach several times: for
+example, in the bag-of-tasks\index{bag of tasks} examples, the bag was
 implemented as a server that received requests from workers (clients) for
 tasks.
  
 A \emph{synchronisation object}\index{synchronisation object} is an object
 that allows two (or more) threads to synchronise and exchange data.
 By \emph{synchronise}\index{synchronisation}, we mean that the threads execute
-their operations at the same time.  For example, a synchronous channel is a
-synchronisation object, because the send and receive operations happen at the
-same time.  More precisely, there is an overlap between the time periods during
-which the threads execute their operations.  Synchronisation is a useful tool
-in coordinating threads.  (The word ``synchronisation'' is sometimes used more
-generally, for any technique to coordinate threads, including where the
-relevant operations are asynchronous; I consider such usage to be incorrect.) 
+their operations at the same time.  For example, a synchronous
+channel\index{channel!synchronous} is a synchronisation object, because the
+send and receive operations happen at the same time.  More precisely, there is
+an overlap between the time periods during which the threads execute their
+operations.  Synchronisation is a useful tool in coordinating threads.  (The
+word ``synchronisation'' is sometimes used more generally, for any technique
+to coordinate threads, including where the relevant operations are
+asynchronous; I consider such usage to be incorrect.)
 
 Towards the end of this chapter we will use a client-server pattern to
 implement two \emph{synchronisation objects}: an \emph{exchanger}\index{label}

@@ -198,9 +198,9 @@ class TerminatingPartialQueue[A](numWorkers: Int){
 The server is in Figure~\ref{fig:terminating-queue-server}.  This maintains
 its own queue~|queue| of enqueued values, in the normal way.  It also
 maintains a queue |waiters| of reply channels for |dequeue| operations that
-are currently blocked.  It maintains the invariant that either |queue| or
-|waiters| is empty, since otherwise it should have sent one of the values
-from~|queue| to one of the waiting threads.  
+are currently blocked\index{blocked}.  It maintains the invariant that either
+|queue| or |waiters| is empty, since otherwise it should have sent one of the
+values from~|queue| to one of the waiting threads.
 
 %%%%%
 

@@ -32,7 +32,8 @@ When a thread performs a |wait|, giving up the lock, it
 \emph{publishes}\index{publish} the values in its cache, making them available
 to other threads.  When a thread, after receiving a signal, subsequently
 re-acquires the lock, it \emph{subscribes}\index{subscribe} to all variables
-published by other threads on the monitor.  Thus cache consistency is ensured.
+published by other threads on the monitor.  Thus cache consistency is
+ensured\index{cache consistency}.
 
 In fact, SCL |Lock|s, |Condition|s, and barrier synchronisation objects are
 implemented using JVM monitors; and SCL channels are implemented using |Lock|s

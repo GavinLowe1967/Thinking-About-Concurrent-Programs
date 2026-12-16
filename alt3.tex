@@ -5,8 +5,8 @@ The deadlock\index{deadlock} in the Dining Philosophers example corresponds to
 a cycle of waiting.  Each philosopher is trying to pick up their right-hand
 fork, and is waiting for that fork.  Each fork is waiting for their right-hand
 philosopher to put it down.  Let's write $t_1 \waitingFor t_2$ to signify that
-thread $t_1$ is blocked, waiting for thread~$t_2$.  Then we have the following
-cycle of waiting:
+thread $t_1$ is blocked\index{blocked}, waiting for thread~$t_2$.  Then we
+have the following cycle of waiting:
 \[\mstyle
 \sm{phil}(0) \waitingFor \sm{fork}(4) \waitingFor \sm{phil}(4) \waitingFor
   \sm{fork}(3) \waitingFor \ldots \waitingFor \sm{fork}(0) \waitingFor
@@ -83,7 +83,7 @@ second fork, they could drop their first fork, and try again later (this is
 probably how real philosophers would act).
 
 Within SCL, this could be achieved using a timeout\index{timeout}.  Each
-channel has an operation\SCLIndex{sendWithin}
+channel has an operation\SCLIndex{sendWithin}\index{channel!sending}
 %
 \begin{scala}
   def sendWithin(millis: Long)(x: A): Boolean 
@@ -93,7 +93,7 @@ This tries to send~|x| for up to |millis| milliseconds; but if no receiver is
 ready within that time (or no space is available, in the case of a buffered
 channel), it times out.  The operation returns a |Boolean| to indicate whether
 the send was successful.  Likewise there is an
-operation\SCLIndex{receiveWithin}
+operation\SCLIndex{receiveWithin}\index{channel!receiving}
 %
 \begin{scala}
   def receiveWithin(millis: Long): Option[A] =
@@ -253,7 +253,7 @@ The last two branches could be merged, and an \SCALA{if} statement used.
 
 As with in-ports, an out-port may not be simultaneously feasible in two
 alternations.  Further, both ports of a channel may not simultaneously be
-feasible in alternations, i.e.~you can't have one alternation trying to send
-on a channel, and another alternation trying to receive on the same channel.
-The implementation detects violations of these two restrictions, and throws an
-exception.
+feasible in alternations,\index{alternation!restriction on use} i.e.,~you
+can't have one alternation trying to send on a channel, and another
+alternation trying to receive on the same channel.  The implementation detects
+violations of these two restrictions, and throws an exception.

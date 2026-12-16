@@ -257,7 +257,7 @@ Study the details of the implementation.
 %%%%%
 
 Figure~\ref{fig:BagOfTasksLock} gives another example, namely an
-implementation of the bag-of-tasks object (see
+implementation of the bag-of-tasks object\index{bag of tasks} (see
 Figure~\ref{fig:BoT-interfaces}) from the trapezium rule example, using a
 lock.  (Exercise~\ref{ex:summer-monitor} asks you to implement the other
 concurrent object from that example.)  Recall that objects of the |BagOfTasks|
@@ -306,14 +306,15 @@ class BagOfTasksLock(a: Double, b: Double, n: Long, nTasks: Int)
 %%%%%
 
 It is tempting to use a |mutex| block for the whole of the |getTask|
-operation.  However, this operation creates a bottleneck for the application.
-It is more efficient to make the part of the operation executed under mutual
-exclusion as small as possible.  To this end, a short |mutex| block copies the
-value of~|i| into a thread-local variable~|myI|, and increments~|i| ready for
-the next thread.  Straightforward code then calculates the required |Task|
-from the thread-local copy.  This means that several threads can be performing
-this latter calculation concurrently: a thread needs to wait only for the,
-hopefully short, period when another thread holds the lock.
+operation.  However, this operation creates a bottleneck\index{bottleneck} for
+the application.  It is more efficient to make the part of the operation
+executed under mutual exclusion as small as possible.  To this end, a short
+|mutex| block copies the value of~|i| into a thread-local variable~|myI|, and
+increments~|i| ready for the next thread.  Straightforward code then
+calculates the required |Task| from the thread-local copy.  This means that
+several threads can be performing this latter calculation concurrently: a
+thread needs to wait only for the, hopefully short, period when another thread
+holds the lock.
 
 \begin{instruction}
 Study the details of the implementation. 

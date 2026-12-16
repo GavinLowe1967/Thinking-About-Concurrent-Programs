@@ -1,7 +1,5 @@
 \chapter{Conclusions}
 
-
-
 This book has presented a number of tools and techniques for constructing
 concurrent programs.  
 
@@ -18,8 +16,8 @@ SCL or JVM monitors); or semaphores.  Message passing can be more
 straightforward, particularly for synchonisation objects, where a single
 thread---the server---can decide how to proceed.  However, if out-and-out
 performance is important, then JVM monitors tend to be faster.  If a
-particular concurrent object turns out to be a bottleneck, then fine-grained
-locking or sharding can prove effective. 
+particular concurrent object turns out to be a bottleneck\index{bottleneck},
+then fine-grained locking or sharding can prove effective.
 
 A concurrent object can be tested in isolation.  Typically, this involves
 logging interactions with the object, and then analysing the log for
@@ -42,10 +40,11 @@ concurrent programs.
 \section{Atomics}
 
 In a concurrent program, particularly one with many threads, certain
-components can act as a bottleneck.  For example, if a concurrent object uses
-locking, then when one thread holds the lock, others have to wait.  If each
-thread spends a significant proportion of time in that object, then this will
-limit how well the program scales as the number of threads increases. 
+components can act as a bottleneck\index{bottleneck}.  For example, if a
+concurrent object uses locking, then when one thread holds the lock, others
+have to wait.  If each thread spends a significant proportion of time in that
+object, then this will limit how well the program scales as the number of
+threads increases.
 
 An alternative approach is not to use locking.  However, how can we then avoid
 races of the form we discussed back in Chapter~\ref{chap:intro}?  The answer

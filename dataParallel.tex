@@ -25,8 +25,9 @@ termination.
 Threads can communicate either by message passing or by using shared
 variables.  In the latter case, it is important to avoid data races: you
 should be clear about which threads can read or write which variables at which
-points, relative to the synchronisations; this is also necessary to ensure
-memory consistency.  There are two main strategies for this.  One approach is
+points, relative to the synchronisations.
+%; this is also necessary to ensure cache consistency.
+There are two main strategies for this.  One approach is
 to split each round into two subrounds, so using two barrier synchronisations
 per round, with threads only reading shared variables in the first subround,
 and then writing only to their part of the shared variables in the second
@@ -41,14 +42,14 @@ programs that have a fixed number of stages, say two stages: threads can
 perform a synchronisation between stages to ensure all threads have completed
 one stage before starting the next. 
 
-When using shared variables, it is important to consider cache consistency.
-Conveniently, cache consistency is guaranteed when programs correctly use
-either barrier synchronisations or channel communications to coordinate
-threads.  When threads perform a barrier synchronisation, each is subsequently
-guaranteed to see values written by the other threads before the
-synchronisation.  The same is true for communications using a synchronous
-channel.  And for a buffered channel, the receiver is subsequently guaranteed
-to see values written by the sender before the send.
+When using shared variables, it is important to consider cache
+consistency\index{cache consistency}.  Conveniently, cache consistency is
+guaranteed when programs correctly use either barrier synchronisations or
+channel communications to coordinate threads.  When threads perform a barrier
+synchronisation, each is subsequently guaranteed to see values written by the
+other threads before the synchronisation.  The same is true for communications
+using a synchronous channel.  And for a buffered channel, the receiver is
+subsequently guaranteed to see values written by the sender before the send.
 
 %%%%%%%%%%
 

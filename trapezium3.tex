@@ -104,7 +104,8 @@ single-thread approach trickier.
 The issues of distributing the tasks and receiving the results are
 independent, so it is cleaner to separate them.  The easiest way to do this is
 to use two concurrent threads, one for each aspect.  In some examples, this
-might also give better performance, if the controller acts as a bottleneck.
+might also give better performance, if the controller acts as a
+bottleneck\index{bottleneck}.
 
 We therefore build the controller as the composition of a distributor and a
 collector, communicating with the workers as illustrated in

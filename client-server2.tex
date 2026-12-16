@@ -143,7 +143,7 @@ the resource server is created.  This allowed us to create one reply channel
 per client.  However, in many circumstances, this assumption doesn't hold.
 
 If we do not know the number of clients, an alternative is for each client to
-create a new reply channel\index{reply channel} for each request, and to send
+create a new reply channel\index{channel!reply} for each request, and to send
 the reply channel within the request.  The server can then reply on this reply
 channel.
 %
@@ -274,13 +274,13 @@ otherwise the client-side code is unchanged.
 \end{figure}
 
 The server maintains a queue |pending| that holds the reply channels
-corresponding to blocked |requestResource| operations.  This queue is nonempty
-only if all entries in |free| are false: otherwise there would be a free
-resource that could be allocated to the blocked operation.  When the server
-receives a request for a resource, but there is no free resource, it adds the
-reply channel to |pending|.  When a resource is returned, if |pending| is
-nonempty, the server dequeues the first reply channel, and uses it to send the
-resource to the corresponding client.
+corresponding to blocked\index{blocked} |requestResource| operations.  This
+queue is nonempty only if all entries in |free| are false: otherwise there
+would be a free resource that could be allocated to the blocked operation.
+When the server receives a request for a resource, but there is no free
+resource, it adds the reply channel to |pending|.  When a resource is
+returned, if |pending| is nonempty, the server dequeues the first reply
+channel, and uses it to send the resource to the corresponding client.
 
 \begin{instruction}
 Study the details of the implementation.
@@ -332,7 +332,7 @@ reach the front of the queue, and the request serviced.
 There is a simpler way to achieve the same effect of buffering requests that
 cannot be served immediately, albeit it the cost of losing this fairness.
 Rather than the server explicitly queueing pending requests, the clients can
-be blocked\index{blocking} on the |acquireRequestChan| channel until there is
+be blocked\index{blocked} on the |acquireRequestChan| channel until there is
 a resource free.  This can be achieved simply by adding a variable that keeps
 track of the number of free resources, and a suitable guard on the
 |acquireRequestChan| branch of the |serve|, to block communications when there

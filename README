@@ -53,6 +53,7 @@ Chapter 13, Conclusions
 - Lock-free datatypes, atomics, CAS
 - Futures, competition parallel
 ?? Map-reduce
+** Improve index
 
 Appendices
 
@@ -63,7 +64,7 @@ B. Experiments
 ** Indexes:
 - Entries for examples
 - Try to add more entries for key concepts
-
+- More entries for channels?
 
 --------------
 

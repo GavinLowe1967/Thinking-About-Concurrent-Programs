@@ -169,8 +169,8 @@ port.
 The |serve| loop terminates when either both |l| and~|r| are closed, or |out|
 is closed. 
 
-Henceforth, we will use the word ``alternation'' to mean either an |alt| or
-|serve| construct. 
+Henceforth, we will use the word ``alternation''\index{alternation} to mean
+either an |alt| or |serve| construct.
 
 
 %%%%% \heading{About fairness}
@@ -216,7 +216,8 @@ is continually ready, it will be selected within at most |ins.length|
 iterations.  The construct terminates when all the ports in |ins| are closed,
 or |out| is closed.
 
-There is a restriction on the use of alternations.  A port may not be
+There is a restriction on the use of
+alternations\index{alternation!restriction on use}.  A port may not be
 simultaneously feasible in two alternations; in other words, a port may not be
 shared between alternations.  This is a design decision that makes the
 implementation easier and slightly more efficient.  It does not seem to be

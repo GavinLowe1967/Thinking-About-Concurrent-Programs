@@ -43,11 +43,12 @@ the two channels into a single channel, and using a union type of data to
 represent the two different cases: we will illustrate this technique in the
 next chapter.
 
-Sometimes a shared channel can produce the same effect as an \SCALA{alt}.  For
-example, we could construct a variant of the dining philosophers where each
-philosopher has channels \SCALA{pick} and \SCALA{drop} for each of its forks,
-and where each fork has single \SCALA{pick} and \SCALA{drop} channels, on
-which it can receive messages from either of the adjacent philosophers:
+Sometimes a shared channel\index{channel!shared} can produce the same effect
+as an \SCALA{alt}.  For example, we could construct a variant of the dining
+philosophers where each philosopher has channels \SCALA{pick} and \SCALA{drop}
+for each of its forks, and where each fork has single \SCALA{pick} and
+\SCALA{drop} channels, on which it can receive messages from either of the
+adjacent philosophers:
 %
 \begin{scala}
   def Fork(me: Int, pick: ??[Unit], drop: ??[Unit]) = thread("Fork"+me){

@@ -49,12 +49,12 @@ use it subsequently in this book.
 
 In Figure~\ref{fig:thread-states} we gave a diagram describing different
 states that a thread can be in.  Figure~\ref{fig:thread-states-2} augments
-this to include consideration of locks and conditions.  The ``Blocked'' state
-corresponds to a thread blocking to obtain a lock, whereas the state ``IO
-Blocked'' corresponds to a thread blocking for input or output.  The
-``Waiting'' state corresponds to a thread that is performing |await()|; note
-that when it receives a signal, it becomes blocked, and has to wait to obtain
-the lock.
+this to include consideration of locks and conditions.  The ``Blocked''
+state\index{blocked} corresponds to a thread blocking to obtain a lock,
+whereas the state ``IO Blocked'' corresponds to a thread blocking for input or
+output.  The ``Waiting'' state corresponds to a thread that is performing
+|await()|; note that when it receives a signal, it becomes blocked, and has to
+wait to obtain the lock.
 
 %%%%%
 
@@ -109,7 +109,7 @@ available to other threads, and when a thread aquires a |Lock|, it
 \emph{subscribes}\index{subscribe} to all variables published by other threads
 on the same |Lock|.  The same is true when a thread releases a |Lock| at the
 start of an |await|, and reacquires a lock after an |await|.  Thus correct use
-of these operations ensures cache consistency. 
+of these operations ensures cache consistency\index{cache consistency}. 
 
 The rest of this chapter illustrates the use of conditions in
 examples. 

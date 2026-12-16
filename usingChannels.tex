@@ -214,10 +214,11 @@ $\interval{0}{\sm{MaxSize}}$; each element of |xs| is picked randomly in the
 range $\interval{0}{\sm{Max}}$.  The |sender| thread sends the elements
 of~|xs| to the |qSort| network on the |in| channel, then signals the end of
 the stream.  The |receiver| thread receives the outputs from |qSort|, and
-stores them in~|ys|.  The final assertion tests whether a sorted version of
-|xs| (produced using the |sorted| function from the Scala |Array| class)
-contains the same elements as the outputs; if this doesn't hold, it prints
-information about the inputs and outputs, to help with debugging.
+stores them in~|ys|.  The final assertion\index{assertion} tests whether a
+sorted version of |xs| (produced using the |sorted| function from the Scala
+|Array| class) contains the same elements as the outputs; if this doesn't
+hold, it prints information about the inputs and outputs, to help with
+debugging.
 
 The |main| function  runs |doTest| many times.
 %% %

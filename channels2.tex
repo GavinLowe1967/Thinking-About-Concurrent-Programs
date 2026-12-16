@@ -318,11 +318,11 @@ example consider the following:
 %
 The |printer| thread will try to input on |out2| first (because |+| evaluates
 its left-hand argument first).  But that means the system will get into a
-deadlocked\index{deadlock} state, where the |tee| is blocked, trying to send
-on |out1|, and the printer is blocked trying to receive on |out2|.  (Recall
-that in such situations, typing \texttt{Ctrl}+$\backslash$ in the terminal
-produces a thread dump, giving information about the running threads, which
-can be useful for debugging.)
+deadlocked\index{deadlock} state, where the |tee| is blocked\index{blocked},
+trying to send on |out1|, and the printer is blocked trying to receive on
+|out2|.  (Recall that in such situations, typing \texttt{Ctrl}+$\backslash$ in
+the terminal produces a thread dump, giving information about the running
+threads, which can be useful for debugging.)
 
 %% % %%%%%
 

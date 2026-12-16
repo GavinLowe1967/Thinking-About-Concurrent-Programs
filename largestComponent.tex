@@ -218,6 +218,7 @@ function returns the resulting indexes.
 %% \end{scala}
 \caption{Code for the largest connected component problem (stage 1).}
 \label{fig:largestComponentCode-2}
+\index{barrier synchronisation!examples}
 \end{figure}
 
 %%%%%
@@ -331,6 +332,7 @@ or~|0| if |ix|~is not in~|map|.)
 %% \end{scala}
 \caption{Code for the largest connected component problem (stage 2).}
 \label{fig:largestComponentCode-3}
+\index{barrier synchronisation!examples}
 \end{figure}
 
 %%%%%
@@ -343,11 +345,11 @@ There are several different efficient techniques that we could use to merge
 all the |map|s together (i.e.,~to perform a fold using |merge|).  One approach
 would be to use a combining barrier, based on the |merge| function (although
 there is no real need to distribute the final result to all the workers).
-Alternatively, we could arrange the workers into a heap, and merge the
-|IndexCount|s up the heap, following the first half of the pattern from
-Section~\ref{sec:heap}.  Instead, following the theme of this chapter, we
-proceed in rounds, using a technique somewhat similar to in the prefix sums
-example.
+Alternatively, we could arrange the workers into a heap\index{binary heap},
+and merge the |IndexCount|s up the heap, following the first half of the
+pattern from Section~\ref{sec:heap}.  Instead, following the theme of this
+chapter, we proceed in rounds, using a technique somewhat similar to in the
+prefix sums example.
 
 We use a barrier synchronisation (on |barrier2|) to coordinate the rounds.  We
 use an array |counts|, which initially holds each worker's |IndexCount|.  On

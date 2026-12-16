@@ -173,7 +173,7 @@ by\footnote{The notation {\scalashape \_ \&\& \_} uses placeholder notation;
   val combBarrier = new CombiningBarrier[Boolean](p, _ && _)
 \end{scala}
 %
-Each thread can then execute\SCLIndex{sync}
+Each thread can then execute\SCLIndex{sync}\index{barrier synchronisation}
 \begin{scala}
   done = combBarrier.sync(me, myDone)
 \end{scala}
@@ -367,6 +367,7 @@ results, with a suitable offset.
 \end{scala}
 \caption{A worker for Jacobi iteration using message passing.}
 \label{fig:JacobiMP-worker}
+\index{barrier synchronisation!examples}
 \end{figure}
 
 The worker then sends its share to each of the other workers, together with

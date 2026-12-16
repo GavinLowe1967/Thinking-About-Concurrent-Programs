@@ -2,6 +2,7 @@
 Implement a combining barrier by adapting the server-based implementation of a
 standard barrier.  Your implementation should extend the following abstract
 class.   
+\index{barrier synchronisation!implementation}
 \begin{scala}
 abstract class CombiningBarrierT[A](p: Int, f: (A,A) => A){
   def sync(me: Int, x: A): A

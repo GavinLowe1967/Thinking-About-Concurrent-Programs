@@ -336,10 +336,11 @@ If a processor writes to an address, that write initially happens just in the
 cache, and is later copied back to the main shared memory.
 
 Different processors may read and write the same location.  This can be
-problematic if the different caches are not consistent.  If one processor
-writes to an address, and then another processor reads that address, it is
-possible that the update has not propagated from the first processor's cache,
-or that the second processor reads a stale value from its cache.  
+problematic if the different caches are not consistent\index{cache
+consistency}.  If one processor writes to an address, and then another
+processor reads that address, it is possible that the update has not
+propagated from the first processor's cache, or that the second processor
+reads a stale value from its cache.
 
 The specification of most programming languages include a \emph{memory model}
 that defines the degree of consistency that is guaranteed.  In Scala (and
@@ -436,11 +437,11 @@ more flexible and easier to program.
 \subsection{Distributed-Memory Systems}
 
 In a distributed-memory system\index{distributed-memory system}---sometimes
-called a \emph{multicomputer}---several computers are connected together.
-Processes on different computers do not share memory, so they communicate by
-message passing.  They might communicate via a high-speed interconnection
-network, or over a network such as a local area Ethernet or the Internet.
-Figure~\ref{fig:distributed} illustrates the idea.
+called a \emph{cluster} or \emph{multicomputer}---several computers are
+connected together.  Processes on different computers do not share memory, so
+they communicate by message passing.  They might communicate via a high-speed
+interconnection network, or over a network such as a local area Ethernet or
+the Internet.  Figure~\ref{fig:distributed} illustrates the idea.
 
 %%%%%
 

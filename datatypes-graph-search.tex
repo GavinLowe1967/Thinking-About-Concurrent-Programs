@@ -278,7 +278,8 @@ If true breadth-first behaviour is needed, the threads can performs a global
 synchronisation at the end of each ply; we will explore this approach in
 Section~\ref{sec:sync-BFS}.
 
-The implementation can be seen as a case of the bag-of-tasks with replacement
-pattern.  Each node in the bag (the queue) represents the task of expanding
-that node: this may lead to additional tasks being added to the bag.
+The implementation can be seen as a case of the bag-of-tasks\index{bag of
+tasks} with replacement pattern.  Each node in the bag (the queue)
+represents the task of expanding that node: this may lead to additional tasks
+being added to the bag.
 

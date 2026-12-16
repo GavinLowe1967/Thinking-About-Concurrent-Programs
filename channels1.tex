@@ -65,14 +65,15 @@ The command
   val chan = new SyncChan[A]
 \end{scala}
 defines |chan| to be a synchronous channel\index{channel!synchronous} passing
-data of type~|A|.  Given such a channel, the command\SCLIndex{"!}
+data of type~|A|.  Given such a channel, the
+command\SCLIndex{"!}\index{channel!sending} 
 %\SCLIndexX{"!}{"!} \index[SCL]{$@{}\Ashriek} \index[SCL]{$@{}\SCALA{"!}}
 % Note: "!" has a special meaning inside \index, so the " escapes it.
 \begin{scala}
   chan!v
 \end{scala}
 sends the value \SCALA{v} (of type~|A|) on \SCALA{chan}.  The
-expression\SCLIndex{?} 
+expression\SCLIndex{?}\index{channel!receiving} 
 %%% Note: the index command for ? ensures the entry comes before that for ??.
 \begin{scala}
   chan?()
@@ -136,7 +137,7 @@ inheritance (see Appendix~\ref{sec:scala-encapsulation}): it inherits
 definitions from both |InPort[A]| and |OutPort[A]|, so a |Chan| must provide
 implementations of both~|?| and~|!|.  The types \SCALA{InPort[A]}
 and \SCALA{OutPort[A]} can be abbreviated as \SCALA{??[A]}\SCLIndex{??}
-and~\SCALA{!![A]},\SCLIndex{"!"!}
+and~\SCALA{!![A]},\SCLIndex{"!"!}\index{channel!types}
 %\index[SCL]{$$@{}\SCALA{"!"!}}% \index[SCL]{$$@{}\Ashriek\Ashriek} 
 respectively.
 %%% Note: the index command for ?? ensures the entry comes after that for ?.
@@ -159,6 +160,7 @@ class SyncChan[A] extends Chan[A]{...}
 \end{scala}
 \caption{Outline of the types of channels.}
 \label{fig:channel-types}
+\index{channel!types}
 \end{figure}
 
 %%%%%
@@ -303,7 +305,7 @@ received in the same order in which they are sent: the channel acts as a
 first-in first-out buffer.
 
 There are various types of buffered channels in SCL, collected in the trait
-|BuffChanT|:\SCLIndex{BuffChanT} 
+|BuffChanT|:\SCLIndex{BuffChanT}\index{channel!types} 
 \begin{scala}
 trait BuffChanT[A] extends Chan[A]
 \end{scala}
@@ -338,8 +340,8 @@ printing results is likely to be slower than the other components.
 
 There are two types of bounded buffered channels within SCL\@.  Such channels
 can hold a bounded number of values.  Once the bound is reached, the sender is
-blocked until the receiver receives one of the earlier messages, and so makes
-space in the channel.
+blocked\index{blocked} until the receiver receives one of the earlier
+messages, and so makes space in the channel.
 %
 The two types of bounded buffered channel are defined
 as:\SCLIndex{OnePlaceBuffChan}\SCLIndex{BuffChan}

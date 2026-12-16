@@ -4,7 +4,8 @@
 We now consider another example, namely an array of counters, with operations
 to increment, decrement, or get the value of a particular counter, as captured
 by the abstract class |CounterArray| in Figure~\ref{fig:CounterArray}.  In
-particular, we consider how best to avoid this object acting as a bottleneck.
+particular, we consider how best to avoid this object acting as a
+bottleneck\index{bottleneck}.
 
 %%%%%
 
@@ -63,15 +64,16 @@ The obvious disadvantage of using coarse-grained locking is that the class
 might act as a bottleneck: a single thread can perform an operation at a time,
 so other threads might be blocked.
 
-Let's consider this issue of a bottleneck in more detail.  Suppose the have a
-program that, when executed by a single thread, would take time~$t$, and that
-time~$t_s$ is spent in the critical section (with $0 \le t_s \le t$).  Now
-suppose that, instead, we adapt the program to use~$p$ threads (each on its
-own processor).  The best we can hope for is that the time spent on work
-outside the critical section is reduced by a factor of~$p$ to $(t-t_s)/p$.
-But the threads would still collectively spend (at least) time~$t_s$ in the
-critical sector.  This gives a total time of $t_s + (t-t_s)/p$.  The ratio of
-the times for the sequential and parallel programs is then
+Let's consider this issue of a bottleneck\index{bottleneck} in more detail.
+Suppose the have a program that, when executed by a single thread, would take
+time~$t$, and that time~$t_s$ is spent in the critical section (with $0 \le
+t_s \le t$).  Now suppose that, instead, we adapt the program to use~$p$
+threads (each on its own processor).  The best we can hope for is that the
+time spent on work outside the critical section is reduced by a factor of~$p$
+to $(t-t_s)/p$.  But the threads would still collectively spend (at least)
+time~$t_s$ in the critical sector.  This gives a total time of $t_s +
+(t-t_s)/p$.  The ratio of the times for the sequential and parallel programs
+is then
 \[\mstyle
 \frac{t}{t_s + (t-t_s)/p} \, \raisebox{-1.8ex}{.}
 \]
