@@ -198,7 +198,7 @@ implementing a concurrent datatype using a server thread.
 We now give a formal definition of linearization, although nearly always the
 earlier informal description is enough.  
 
-A \emph{concurrent history}\index{concurrent history} of an object~$o$ records
+A \emph{concurrent history}\index{history!concurrent} of an object~$o$ records
 the calls and returns of operations on~$o$.  It is a sequence of events of the
 following forms:
 %
@@ -233,7 +233,7 @@ consider only well formed histories from now on.
 
 We say that a $\call$ event and a $\return$ event \emph{match}\index{matching
 events} if they have the same execution identifier.  A concurrent history is
-\emph{complete}\index{complete history} if for every $\call$ event, there is a
+\emph{complete}\index{history!complete} if for every $\call$ event, there is a
 matching $\return$ 
 event, i.e.~no execution is still pending at the end of the history.  Each of
 the histories depicted in Figure~\ref{fig:linearization} is complete.
@@ -253,7 +253,7 @@ class SeqQueue[T]{
 }
 \end{scala}
 %
-A history\index{sequential history} of the specification object is a sequence
+A history\index{history!sequential} of the specification object is a sequence
 of events of the form:
 %
 \begin{itemize}
@@ -262,14 +262,14 @@ of events of the form:
   which must appear at most once in the history.
 \end{itemize}
 %
-Such histories are designated as \emph{legal}\index{legal sequential history}
+Such histories are designated as \emph{legal}\index{history!legal sequential}
 if they are consistent with the definition of~$Spec$.  Earlier, we gave
 several legal histories for |SeqQueue| (although we omitted execution
 identities).
 
 Let $h$ be a complete concurrent history, and let $h_s$ be a legal history of
 the specification object.  We say that $h$ and~$h_s$
-\emph{correspond}\index{corresponding histories} if they contain the same
+\emph{correspond}\index{history!corresponding} if they contain the same
 executions of operations, i.e., for each $\call.op^i(x)$ and
 $\return.op^i\::y$ in $h$,\, $h_s$ contains $op^i(x)\::y$, and vice versa;
 note that the execution identities indicate which events of the two histories

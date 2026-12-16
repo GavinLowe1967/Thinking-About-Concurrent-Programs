@@ -195,7 +195,7 @@ arguments; in practice, an |Int| would be large enough.)
 /** Companion object, collecting some code that is common across 
   * implementations. */
 object Trapezium{
-  /** Type of tasks to send to client.  The Task £(left, right, taskSize, delta)£
+  /** Type of tasks to send to workers.  The Task £(left, right, taskSize, delta)£
     * represents the task of calculating the integral from £left£ to £right£,
     * using £taskSize£ intervals of size £delta£. */
   type Task = (Double, Double, Int, Double)

@@ -51,8 +51,8 @@ class SemaphoreReadersWriters extends ReadersWritersLock{
 
 The code is in Figures~\ref{fig:SemaphoreReadersWriters1}
 and~\ref{fig:SemaphoreReadersWriters2}.  As before, we keep track of the
-number of readers and writers in the critical section, using variables
-|readers| and |writers|, and maintain the invariant 
+number of readers and writers in the critical section\index{critical section},
+using variables |readers| and |writers|, and maintain the invariant
 \[\mstyle
 (\sm{readers} = 0 \lor \sm{writers} = 0) \land \sm{writers} \le 1.
 \]
