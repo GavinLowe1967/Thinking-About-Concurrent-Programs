@@ -65,8 +65,7 @@ Study the details of the implementation.
 
 %%%%%
 
-We can test the partial queue for linearizability\index{linearizability
-testing}, much as for the total queue.
+We can test the partial queue for linearizability, much as for the total queue.
 Figure~\ref{fig:partial-queue-lin-tester} includes the main parts.  Again, we
 can use an immutable queue as the sequential specification object.
 
@@ -105,6 +104,7 @@ can use an immutable queue as the sequential specification object.
 \end{scala}
 \caption{Outline of a linearizability tester for a partial queue.}
 \label{fig:partial-queue-lin-tester}
+\index{linearizability testing!examples}
 \end{figure}
 
 %%%%%
@@ -112,13 +112,15 @@ can use an immutable queue as the sequential specification object.
 One difference from the tester for the total queue is that the |dequeue|
 operation now has a nontrivial precondition, namely that the queue is
 nonempty.  We need to arrange that the linearizability tester does not
-linearize such an operation when the precondition does not hold.  The way to
-do this is to include a |require| statement (see Appendix~\ref{sec:scala-core})
-in the corresponding sequential operation~|seqDequeue|.  This will throw an
+linearize such an operation when the 
+precondition\index{linearizability testing!capturing preconditions} does not
+hold.  The way to do this is to 
+include a |require| statement (see Appendix~\ref{sec:scala-core}) in the
+corresponding sequential operation~|seqDequeue|.  This will throw an
 |IllegalArgumentException| when the precondition does not hold.  Internally,
 the linearizability tester catches this exception, but does not allow the
 |dequeue| to be linearized at this point.  Thus the |require| statement
-captures the precondition. 
+captures the precondition.
 
 As noted earlier, a partial queue can deadlock\index{deadlock} if it gets
 into a state where the queue is empty and all the threads are attempting a
@@ -260,7 +262,7 @@ claimed invariant is maintained.
 
 %%%%%%%%%%
 
-We can apply linearizability testing\index{linearizability testing} to the
+We can apply linearizability testing to the
 terminating partial queue.  Figure~\ref{fig:terminating-queue-tester} gives
 the main parts; other parts are standard.
 
@@ -305,6 +307,7 @@ the main parts; other parts are standard.
 \caption{The main parts of the linearizability tester for a terminating
   partial queue.}
 \label{fig:terminating-queue-tester}
+\index{linearizability testing!examples}
 \end{figure}
 
 %%%%%

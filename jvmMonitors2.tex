@@ -126,7 +126,7 @@ to be a datatype with two states, {locked} and {unlocked}.  We can arrange for
 threads to repeatedly acquire and release the lock.  Then we can test for
 linearizability, taking the sequential specification object to be a |Boolean|,
 with |true| representing that the lock is held by a thread, and with
-operations defined as follows.
+operations defined as follows.\index{linearizability testing!examples}
 %
 %\begin{mysamepage}
 \begin{scala}

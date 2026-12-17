@@ -298,9 +298,10 @@ where a particular signal will be received.  In
 Figure~\ref{fig:BoundedMonitorPartialQueue}, I have labelled the two |await|s
 and |signal|s~``(1)'' and~``(2)'', to help the reader tie them together. 
 
-We can adapt the linearizability tester to test this bounded queue.  The
-enqueue operation on the sequential specification datatype needs to be adapted
-to capture the operation's precondition, as follows:
+We can adapt the linearizability tester\index{linearizability
+testing!examples} to test this bounded queue.  The enqueue operation on the
+sequential specification datatype needs to be adapted to capture the
+operation's precondition, as follows:
 %
 %\begin{mysamepage}
 \begin{scala}

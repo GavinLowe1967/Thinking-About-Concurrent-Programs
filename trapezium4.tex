@@ -8,12 +8,12 @@ distributing the task.  This suggests that having fewer larger tasks will be
 beneficial.  
 
 On the other hand, having smaller tasks will provide for better load
-balancing, and less wasted time at the end, where some of the workers have
-terminated but others are still running.  This suggests that having smaller
-tasks will be beneficial.  Figure~\ref{fig:task-size} illustrated this point.
-The figure denotes timelines for two histories.  In each history, time goes
-from left to right.  Each row represents a single thread: each blue
-horizontal line 
+balancing,\index{load balancing} and less wasted time at the end, where some
+of the workers have terminated but others are still running.  This suggests
+that having smaller tasks will be beneficial.  Figure~\ref{fig:task-size}
+illustrated this point.  The figure denotes timelines for two histories.  In
+each history\index{history}, time goes from left to right.  Each row
+represents a single thread: each blue horizontal line
 %
 (\tikz{\draw(0.2,0)node{}; \draw[|-|,blue] (0,0) -- ++  (0.4,0);})
 %

@@ -4,7 +4,7 @@ program proceeds in
 \emph{rounds}\index{rounds}; in each round, each thread performs some
 computation.  However, at the end of each round, each thread needs to wait for
 the other threads to finish that round before they all proceed to the next:
-this requires a global synchronisation\index{global synchronisation}.
+this requires a synchronisation\index{synchronisation} of all the threads.
 
 %%%%%
 
@@ -37,7 +37,7 @@ examples of this style of programming.
 
 %%%%%
 
-The global synchronisation at the end of each round is sometimes known as a
+The synchronisation at the end of each round is sometimes known as a
 \emph{barrier synchronisation}\index{barrier synchronisation}, since it
 represents a barrier than no thread 
 may pass until all have reached that point.

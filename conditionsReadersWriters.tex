@@ -129,7 +129,8 @@ the writers will have to wait again.
 Make sure you understand the details of the implementation.
 \end{instruction}
 
-We can test the readers and writers lock using linearizability testing.  We
+We can test the readers and writers lock using linearizability
+testing\index{linearizability testing!examples}.  We
 can run threads that repeatedly enter and exit, as either readers or writers.
 We can then specify the lock as an abstract datatype whose state records the
 current numbers of readers and writers, and that maintains the above

@@ -278,9 +278,9 @@ nodes at a particular distance from the start node is known as a
 order.  However, with our implementation, if a thread is delayed, deeper nodes
 might be expanded before a node from an earlier ply.  This might mean that the
 path that is found isn't the shortest.  In many cases, this won't matter much.
-If true breadth-first behaviour is needed, the threads can performs a global
-synchronisation at the end of each ply; we will explore this approach in
-Section~\ref{sec:sync-BFS}.
+If true breadth-first behaviour is needed, the threads can performs a
+synchronisation\index{synchronisation} at the end of each ply; we will explore
+this approach in Section~\ref{sec:sync-BFS}.
 
 The implementation can be seen as a case of the bag-of-tasks\index{bag of
 tasks} with replacement pattern.  Each node in the bag (the queue)

@@ -203,9 +203,9 @@ argument.
 
 We can test the program, and the ones in subsequent sections, against
 a sequential specification.  We arrange for each thread to pick a random value
-for~|x|, write it into a global array~|xs| (indexed by thread identities, to
+for~|x|, write it into a shared array~|xs| (indexed by thread identities, to
 avoid race conditions), use the |Sum| object to obtain the purported sum, and
-write it to a global array~|results| (again indexed by thread identities).  We
+write it to an  array~|results| (again indexed by thread identities).  We
 then calculate the correct sum sequentially (as |xs.sum|) and check that each
 element of |results| is as expected.
 

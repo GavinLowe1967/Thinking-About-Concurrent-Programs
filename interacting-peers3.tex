@@ -149,15 +149,15 @@ identity, it must indeed be the only active node, and its temporary identity
 is the maximum of the initial identities.  Hence, if the protocol terminates,
 a single node returns |true|.
 
-We now show that the protocol does indeed terminate (a liveness property), and
-justify the earlier claim about the number of messages.  Consider a particular
-round, other than the final round; and consider three consecutive active
-nodes, $n_0$, $n_1$ and~$n_2$, in downstream order, with temporary identities
-$tid_0$, $tid_1$ and~$tid_2$, respectively.  Suppose $n_2$ remains active
-after this round; then we must have $tid_1 > tid_0$ (since these values
-instantiate $n_2$'s |x| and |y| variables).  But $n_1$ receives $tid_0$ for
-its |x| variable, and $tid_1$ was its previous temporary identity, so $n_1$
-becomes a relayer.
+We now show that the protocol does indeed terminate (a liveness
+property\index{liveness}), and justify the earlier claim about the number of
+messages.  Consider a particular round, other than the final round; and
+consider three consecutive active nodes, $n_0$, $n_1$ and~$n_2$, in downstream
+order, with temporary identities $tid_0$, $tid_1$ and~$tid_2$, respectively.
+Suppose $n_2$ remains active after this round; then we must have $tid_1 >
+tid_0$ (since these values instantiate $n_2$'s |x| and |y| variables).  But
+$n_1$ receives $tid_0$ for its |x| variable, and $tid_1$ was its previous
+temporary identity, so $n_1$ becomes a relayer.
 
 Hence, in each round (except the final round), out of any two consecutive
 active nodes, at least one becomes a relayer.  This means that the number of

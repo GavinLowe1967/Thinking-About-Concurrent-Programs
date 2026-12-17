@@ -359,9 +359,9 @@ than about $20,000$, it is faster for the worker to complete the whole task
 itself than to create subtasks.  The latter term means that for very large
 arrays, each worker can sort larger segments sequentially; the value ensures
 that on average each worker sorts slightly fewer than ten segments
-sequentially, which seems enough to give reasonable load balancing.  If
-out-and-out performance was important, we could run further experiments to
-tune these figures.
+sequentially, which seems enough to give reasonable load balancing\index{load
+balancing}.  If out-and-out performance was important, we could run further
+experiments to tune these figures.
 
 %%%%%
 
