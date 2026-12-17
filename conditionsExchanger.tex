@@ -1,12 +1,12 @@
 \section{An Exchanger}
 
-We now use |Condition|s to implement an exchanger, following the trait in
-Figure~\ref{fig:ExchangerT}.  The first thread to arrive deposits its value in
-an object variable, and waits for the second thread.  The second thread, swaps
-the deposited value with its own, and then signals to the first thread.
-However, we need to ensure that there is no interference from other threads.
-If we are not careful, a third thread could take the second thread's value
-before the first thread takes it: this would not be a correct exchange.
+We now use |Condition|s to implement an exchanger\index{exchanger}, following
+the trait in Figure~\ref{fig:ExchangerT}.  The first thread to arrive deposits
+its value in an object variable, and waits for the second thread.  The second
+thread, swaps the deposited value with its own, and then signals to the first
+thread.  However, we need to ensure that there is no interference from other
+threads.  If we are not careful, a third thread could take the second thread's
+value before the first thread takes it: this would not be a correct exchange.
 
 In order to coordinate the exchange, we will use a variable |stage| that
 records which stage has been reached.  This variable will store one of the

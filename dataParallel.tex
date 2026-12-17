@@ -14,13 +14,13 @@
 
 \section{Summary}
 
-In this chapter we have studied synchronous data parallel programs.  Such
-programs proceed in rounds, typically with each thread working on some of the
-data.  At the end of each round, the threads perform a barrier
+In this chapter we have studied synchronous data parallel\index{data parallel}
+programs.  Such programs proceed in rounds, typically with each thread working
+on some of the data.  At the end of each round, the threads perform a barrier
 synchronisation, to ensure that every thread finishes the current round before
 any starts on the next round.  The barrier synchronisation can also be used to
 combine together input data from the threads; this can be useful to decide
-termination. 
+termination.
 
 Threads can communicate either by message passing or by using shared
 variables.  In the latter case, it is important to avoid data races: you

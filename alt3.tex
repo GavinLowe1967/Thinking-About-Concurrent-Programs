@@ -1,7 +1,8 @@
 \section{Avoiding Deadlocks}
 \label{sec:avoid-deadlocks}
 
-The deadlock\index{deadlock} in the Dining Philosophers example corresponds to
+The deadlock\index{deadlock} in the Dining Philosophers example\index{Dining
+Philosophers problem} corresponds to
 a cycle of waiting.  Each philosopher is trying to pick up their right-hand
 fork, and is waiting for that fork.  Each fork is waiting for their right-hand
 philosopher to put it down.  Let's write $t_1 \waitingFor t_2$ to signify that

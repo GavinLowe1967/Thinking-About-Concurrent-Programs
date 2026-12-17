@@ -120,11 +120,12 @@ the linearizability tester catches this exception, but does not allow the
 |dequeue| to be linearized at this point.  Thus the |require| statement
 captures the precondition. 
 
-As noted earlier, a partial queue can deadlock if it gets into a state where
-the queue is empty and all the threads are attempting a |dequeue|.  To avoid
-this, I arrange for half the threads to perform just |enqueue|s, and the
-others to perform just |dequeue|s.  I keep the runs fairly short
-(20~operations per worker) so as to restrict the size of the search space.
+As noted earlier, a partial queue can deadlock\index{deadlock} if it gets
+into a state where the queue is empty and all the threads are attempting a
+|dequeue|.  To avoid this, I arrange for half the threads to perform just
+|enqueue|s, and the others to perform just |dequeue|s.  I keep the runs fairly
+short (20~operations per worker) so as to restrict the size of the search
+space.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

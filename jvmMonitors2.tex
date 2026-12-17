@@ -394,9 +394,9 @@ and are independent of |lock|.  The |Signal| contains a boolean variable
 thread simply waits for |done| to become true.  A signalling thread sets
 |done| to true, and notifies the waiting thread.
 
-Each |Condition| object encapsulates a queue of |Signal| objects, one for each
-thread that is currently waiting.  Each operation on the queue is done while
-holding |lock|, to avoid races.
+Each |Condition| object encapsulates\index{encapsulation} a queue of |Signal|
+objects, one for each thread that is currently waiting.  Each operation on the
+queue is done while holding |lock|, to avoid races.
 
 A thread performs |await| by creating a new |Signal| and adding it to the
 queue.  It then releases |lock| (to allow other threads to run), and waits on
@@ -425,7 +425,8 @@ acquire or release the |Lock|.
 
 The use of a queue gives an additional benefit: threads receive signals
 in the same order in which they start to wait (although they may reacquire the
-lock in a different order).  This provides a degree of fairness. 
+lock in a different order).  This provides a degree of
+fairness.\index{fairness}  
 
 Perhaps the easiest way to test this implementation is to edit one of the
 examples from Chapter~\ref{chap:conditions} to use this implementation of

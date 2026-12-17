@@ -170,12 +170,13 @@ wakeups.
 \section{A Timed Exchanger}
 \label{sec:timed-exchanger}
 
-In previous chapters, we saw a couple of implementations of an exchanger: an
-object that allows two threads to swap values of some type~|A|.  In this
-section we consider an exchanger with a timeout, like that in
-Exercise~\ref{ex:timedExchanger}: if a thread fails to exchange within some
-period of time, it will timeout and fail.  We will also allow the exchange to
-fail under another couple of circumstances, which we discuss below.
+In previous chapters, we saw a couple of implementations of an
+exchanger\index{exchanger}: an object that allows two threads to swap values
+of some type~|A|.  In this section we consider an exchanger with a timeout,
+like that in Exercise~\ref{ex:timedExchanger}: if a thread fails to exchange
+within some period of time, it will timeout and fail.  We will also allow the
+exchange to fail under another couple of circumstances, which we discuss
+below.
 
 In order to capture the possibility of failure, we give the |exchange|
 operation the following signature:

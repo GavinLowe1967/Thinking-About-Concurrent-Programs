@@ -126,19 +126,19 @@ to protect against data races, you do not need to worry about memory
 consistency.
 
 The examples we have seen so far use coarse-grained locking, with a single
-monitor object.  However, it is also possible to use finer-grained locking,
-with multiple monitors, so long as operations using different monitors do not
-interfere.
+monitor object.  However, it is also possible to use finer-grained
+locking\index{locking!fine-grained}, with multiple monitors, so long as
+operations using different monitors do not interfere.
 
-For example, Figure~\ref{fig:StripedCounterArray-JVM} uses striped locking to
-protect an array of counters, in a very similar style to the implementation in
-Figure~\ref{fig:StripedCounterArray} (and extending the |CounterArray|
-abstract class from Figure~\ref{fig:CounterArray}). As with the earlier
-example, each monitor |locks(j)| protects all counters |a(i)| such that $\sm i
-\% \sm{stripes} = \sm{j}$, so each |a(i)| is protected by
-\SCALA{locks(i\%stripes)}.  Recall that a monitor can be any reference object,
-i.e.,~any subclass of |AnyRef|.  It makes sense here to use the simplest such
-class, i.e.,~|AnyRef| itself.
+For example, Figure~\ref{fig:StripedCounterArray-JVM} uses striped
+locking\index{locking!striped} to protect an array of counters, in a very
+similar style to the implementation in Figure~\ref{fig:StripedCounterArray}
+(and extending the |CounterArray| abstract class from
+Figure~\ref{fig:CounterArray}). As with the earlier example, each monitor
+|locks(j)| protects all counters |a(i)| such that $\sm i \% \sm{stripes} =
+\sm{j}$, so each |a(i)| is protected by \SCALA{locks(i\%stripes)}.  Recall
+that a monitor can be any reference object, i.e.,~any subclass of |AnyRef|.
+It makes sense here to use the simplest such class, i.e.,~|AnyRef| itself.
 %%%%%
 
 \begin{figure}

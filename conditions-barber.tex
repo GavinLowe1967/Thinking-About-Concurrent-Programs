@@ -151,8 +151,9 @@ can then traverse the log and check that, at each point, the number of times
 called, and vice versa.
 
 Figure~\ref{fig:Barber2} then gives a straightforward implementation of the
-main synchronisation object that encapsulates two |Sync| objects.  Each
-operation simple calls the relevant operation on a |Sync| object.
+main synchronisation object that encapsulates two |Sync|
+objects.  Each operation simple calls the relevant operation on a |Sync|
+object.
 
 %%%%%
 
@@ -174,7 +175,7 @@ object Barber2 extends BarberT{
 \end{scala}
 \caption{An implementation of the main synchronisation object for the sleeping
   barber example, encapsulating two {\scalastyle Sync} objects.}
-\label{fig:Barber2}
+\label{fig:Barber2}\index{encapsulation}
 \end{figure}
 
 %%%%%

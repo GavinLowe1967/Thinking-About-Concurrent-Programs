@@ -335,11 +335,11 @@ one.
 Study the details of the implementation.
 \end{instruction}
 
-This implementation is fair to writers.  Suppose there are one or more writers
-waiting, but readers are currently in the critical section.  Then no more
-readers will enter, and, by our earlier assumption, each of the current
-readers will eventually leave.  The last such reader will signal to allow a
-writer to enter.  This process will continue, so more writers will
+This implementation is fair to writers\index{fairness}.  Suppose there are one
+or more writers waiting, but readers are currently in the critical section.
+Then no more readers will enter, and, by our earlier assumption, each of the
+current readers will eventually leave.  The last such reader will signal to
+allow a writer to enter.  This process will continue, so more writers will
 subsequently enter.  Recall that the implementation of SCL |Condition|s is
 fair: waiting threads receive signals in the same order as they started
 waiting.  This means that \emph{each} waiting writer will eventually enter the

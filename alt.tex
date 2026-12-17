@@ -27,7 +27,8 @@ efficient.)
 
 Along the way, we discussed how to use logging to help with debugging; later
 we will use similar techniques for testing.  We also discussed how to identify
-possible deadlocks as cycles of waiting, and how to avoid them.
+possible deadlocks\index{deadlock} as cycles of waiting, and how to avoid
+them.
 
 As a caveat, you should note that an alternation is a fairly heavyweight
 construct.  Under the bonnet, the implementation has to do quite a lot of
@@ -45,10 +46,10 @@ next chapter.
 
 Sometimes a shared channel\index{channel!shared} can produce the same effect
 as an \SCALA{alt}.  For example, we could construct a variant of the dining
-philosophers where each philosopher has channels \SCALA{pick} and \SCALA{drop}
-for each of its forks, and where each fork has single \SCALA{pick} and
-\SCALA{drop} channels, on which it can receive messages from either of the
-adjacent philosophers:
+philosophers\index{Dining Philosophers problem} where each philosopher has
+channels \SCALA{pick} and \SCALA{drop} for each of its forks, and where each
+fork has single \SCALA{pick} and \SCALA{drop} channels, on which it can
+receive messages from either of the adjacent philosophers:
 %
 \begin{scala}
   def Fork(me: Int, pick: ??[Unit], drop: ??[Unit]) = thread("Fork"+me){

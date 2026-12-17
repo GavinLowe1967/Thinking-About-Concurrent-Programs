@@ -267,12 +267,12 @@ class Symmetric(n: Int) extends Sum{
 Each node needs to send $\sm{n}-1$ messages, and receive $\sm{n}-1$ messages.
 We give each node its own channel on which it can receive messages.  We
 arrange for the two stages to be performed sequentially.  However, in order to
-avoid deadlocks, we need to make the channels buffered with capacity (at
-least) |n-1|, so all the threads can send before any is ready to receive (when
-$\sm n = 1$, we give the channels capacity~$1$, because the capacity fo a
-|BuffChan| must be strictly positive).  Alternatively, we could have run the
-two stages concurrently, using a separate thread for each, in which case we
-could have used synchronous channels.
+avoid deadlocks\index{deadlock}, we need to make the channels buffered with
+capacity (at least) |n-1|, so all the threads can send before any is ready to
+receive (when $\sm n = 1$, we give the channels capacity~$1$, because the
+capacity fo a |BuffChan| must be strictly positive).  Alternatively, we could
+have run the two stages concurrently, using a separate thread for each, in
+which case we could have used synchronous channels.
 
 Write $x_j$ for the value chosen by node~$j$.  Then during the receiving loop,
 each node~$i$ has a value for \SCALA{sum} such that:

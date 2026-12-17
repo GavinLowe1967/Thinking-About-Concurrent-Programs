@@ -247,16 +247,17 @@ trait Set[A]{
 
 %%%%%
 
-One possible approach is to encapsulate a sequential set, say a |HashSet[A]|
-from the Scala API{}.  (We will assume some familiarity with hashsets below.)
-We could then use coarse-grained locking, with a single lock, where every
-operation is performed under mutual exclusion using that lock.  This is a
-straightforward approach, and would be adequate in many applications.
-However, in other applications it might prove to be a bottleneck.  A pragmatic
-approach might be to use this approach in a prototype, and to perform
-profiling to see how well it works in practice.  In this section, we study a
-different approach, known as \emph{sharding}\index{sharding}, which uses a
-finer granularity of locking, similar in some ways to striped locking.
+One possible approach is to encapsulate\index{encapsulation} a sequential set,
+say a |HashSet[A]| from the Scala API{}.  (We will assume some familiarity
+with hashsets below.)  We could then use coarse-grained locking, with a single
+lock, where every operation is performed under mutual exclusion using that
+lock.  This is a straightforward approach, and would be adequate in many
+applications.  However, in other applications it might prove to be a
+bottleneck.  A pragmatic approach might be to use this approach in a
+prototype, and to perform profiling to see how well it works in practice.  In
+this section, we study a different approach, known as
+\emph{sharding}\index{sharding}, which uses a finer granularity of locking,
+similar in some ways to striped locking.
 
 Our approach is to split the set up into some number |shards| of disjoint
 sets, known as \emph{shards}\index{shard}, held in an array.  The object

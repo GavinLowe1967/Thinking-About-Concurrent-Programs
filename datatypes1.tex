@@ -35,12 +35,13 @@ define this property, and show how it can be tested for.  We then implement a
 partial queue using a server: a dequeue operation blocks when the queue is
 empty; we show how to adapt the linearizability test to this case.  An issue
 with this implementation is that if the queue is empty and all the client
-threads are attempting to dequeue, the system deadlocks.  We adapt the
-implementation to detect this case, and for all the clients to return an
-appropriate value.  Finally, we use such a concurrent queue to implement a
-concurrent graph search in approximate breadth-first order: much of the
-definition of a worker thread is the same as for a sequential search, because
-the concurrent queue is responsible for managing much of the concurrency.
+threads are attempting to dequeue, the system deadlocks\index{deadlock}.  We
+adapt the implementation to detect this case, and for all the clients to
+return an appropriate value.  Finally, we use such a concurrent queue to
+implement a concurrent graph search in approximate breadth-first order: much
+of the definition of a worker thread is the same as for a sequential search,
+because the concurrent queue is responsible for managing much of the
+concurrency.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -128,12 +129,12 @@ code such as:
 \end{scala}
 
 Figure~\ref{fig:total-queue-server} gives a straightforward implementation of
-a total queue that encapsulates a server.  But we could also implement the
-queue using one of the techniques we'll see later in the course.  The server
-stores the queue itself (using a mutable |Queue| from the Scala API)\@.
-Clients use channels to cause the server to enqueue and dequeue values.  Note
-that the server handles operations in a one-at-a-time way, preventing
-operations from interfering with one another.
+a total queue that encapsulates a server\index{encapsulation}.  But we could
+also implement the queue using one of the techniques we'll see later in the
+course.  The server stores the queue itself (using a mutable |Queue| from the
+Scala API)\@.  Clients use channels to cause the server to enqueue and dequeue
+values.  Note that the server handles operations in a one-at-a-time way,
+preventing operations from interfering with one another.
 
 
 %%%%%

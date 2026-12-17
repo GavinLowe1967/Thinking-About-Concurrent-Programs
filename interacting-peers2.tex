@@ -151,9 +151,9 @@ class RingSym(n: Int) extends Sum{
 The code is in Figure~\ref{fig:sum-ring2}.  The channels are indexed as for
 the previous ring protocol.  However, it is necessary to use buffered channels
 in this case: each node starts by sending, so if we used synchronous channels,
-there would be an immediate deadlock.  We use one-place buffered channels;
-however, a bit more buffering might help to overcome inconsistencies in speeds
-of nodes.
+there would be an immediate deadlock\index{deadlock}.  We use one-place
+buffered channels; however, a bit more buffering might help to overcome
+inconsistencies in speeds of nodes.
 
 \begin{instruction}
 Study the details of the code, and check the properties claimed above.

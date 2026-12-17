@@ -294,9 +294,9 @@ operation}, that could take effect in any state.  (The terms ``partial'' and
 ``total'' are by analogy with partial and total functions, which are defined
 on some or all potential arguments, respectively.)
 
-This approach can lead to a deadlock if all resources are allocated, and all
-clients are requesting more.  There is no good solution to this problem:
-sometimes there are simply insufficient resources available.  
+This approach can lead to a deadlock\index{deadlock} if all resources are
+allocated, and all clients are requesting more.  There is no good solution to
+this problem: sometimes there are simply insufficient resources available.
 
 The possibility of deadlock also has implications for testing.  We want a
 testing harness that can run unsupervised, maybe for a long time, without

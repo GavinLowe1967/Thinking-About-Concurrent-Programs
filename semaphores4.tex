@@ -258,7 +258,7 @@ Note that the order in which |dequeue| obtains the semaphores is important: it
 performs |size.down()| \emph{before} |mutex.down()|.  If it were to obtain
 |mutex| first, and |queue| is empty, then the |size.down()| operation would
 block.  But at this point, this thread holds the mutex, so all other threads
-would be blocked: the system would be deadlocked!
+would be blocked: the system would be deadlocked\index{deadlock}!
 
 %% \emph{Exercise:} adapt this example to produce a bounded buffer that cannot
 %% hold more than $n$ pieces of data.

@@ -26,7 +26,11 @@ search, or some more specialised search algorithm such as Dijkstra's Algorithm
 or the A$^*$ Algorithm.
 
 In this section we will examine a concurrent algorithm to search a graph for a
-node with a particular property, using approximate breadth-first search.
+node with a particular property, using approximate breadth-first search.  We
+will encapsulate\index{encapsulation} most of the concurrency within
+concurrent datatypes\index{datatype-based concurrent programming!examples}:
+this means that the code for a worker will be much the same as for a
+sequential algorithm (with the exception of arranging correct termination).
 Exercise~\ref{ex:dfs} asks you to implement a concurrent algorithm for
 approximate depth-first search.
 

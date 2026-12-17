@@ -218,8 +218,8 @@ in the next chapter.
 
 Figure~\ref{fig:LockTotalQueue} gives an implementation of a total queue (see
 Section~\ref{sec:total-queue}), implemented using a lock.  Each of the main
-operation simply performs the operation on the encapsulated |Queue|, while
-achieving mutual exclusion using a |Lock|.  
+operation simply performs the operation on the encapsulated
+|Queue|\index{encapsulation}, while achieving mutual exclusion using a |Lock|.
 %% (We include the |shutdown|
 %% operation simply to match the |TotalQueue| trait, but it is a no-op in this
 %% case.) 
@@ -373,8 +373,9 @@ For example, consider the following code.
 \end{scala}
 %
 Here, |thread1| could acquire |lock1|, and |thread2| could acquire |lock2|.
-But when each reaches the inner |mutex| block, they will deadlock: each will
-be stuck waiting for the other thread to release the relevant lock. 
+But when each reaches the inner |mutex| block, they will
+deadlock\index{deadlock}: each will be stuck waiting for the other thread to
+release the relevant lock.
 
 The deadlocked state represents a waiting cycle: |thread1| is waiting for
 |thread2|, and |thread2| is waiting for |thread1|.  We saw waiting cycles

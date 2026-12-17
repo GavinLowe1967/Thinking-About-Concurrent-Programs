@@ -111,12 +111,12 @@ erroneously create a cycle.
 The above example also illustrates that the system needs to use buffered
 channels.  If we used synchronous channels in the above scenario, then when
 nodes~|1| and~|2| try to send a message to each other, the system would
-deadlock.  It is enough to use one-place buffered channels, since at most a
-single message is sent on each channel.  It is tempting to try to avoid this
-problem using an alternation, with each node willing to either send to
-another, or receive from other nodes.  However, this violates the usage rule
-for alternations that both ports of a channel may not be simultaneously
-feasible in alternations.
+deadlock\index{deadlock}.  It is enough to use one-place buffered channels,
+since at most a single message is sent on each channel.  It is tempting to try
+to avoid this problem using an alternation, with each node willing to either
+send to another, or receive from other nodes.  However, this violates the
+usage rule for alternations that both ports of a channel may not be
+simultaneously feasible in alternations.
 
 Figure~\ref{fig:spanning-tree-node} defines a node with identity~|me|.  The
 node has an array~|ins| of in-ports, and an array~|outs| of out-ports: these

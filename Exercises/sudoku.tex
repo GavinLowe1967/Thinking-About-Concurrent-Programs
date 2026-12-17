@@ -52,8 +52,8 @@ class SeqDFGraphSearch[N](g: Graph[N]) extends DFGraphSearch[N](g){
 
 Figure~\ref{fig:dfs-seq} also gives code for sequential depth-first search,
 using a stack.  This version does not keep track of nodes seen previously:
-there is no need in our program to solve sudoku problems, since the same node
-will not be encountered twice.
+there is no need to do so in our program to solve sudoku problems, since the
+same node will not be encountered twice.
 
 %%%%%
 
@@ -67,7 +67,7 @@ class ConcDFGraphSearch[N](g: Graph[N], numWorkers: Int)
 \end{scala}
 %
 You will need to use a suitable concurrent stack.  You should think carefully
-about termination.
+about termination.\index{datatype-based concurrent programming!examples}
 
 The book website includes a file \texttt{DFGraphSearch.scala}, which includes
 the code in this question.  It also includes a file \texttt{Sudoku.scala},

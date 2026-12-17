@@ -1,5 +1,6 @@
-In this chapter we will study a particular style of data parallel programming
-where the threads proceed \emph{synchronously}.  The program proceeds in
+In this chapter we will study a particular style of data parallel\index{data
+parallel} programming where the threads proceed \emph{synchronously}.  The
+program proceeds in
 \emph{rounds}\index{rounds}; in each round, each thread performs some
 computation.  However, at the end of each round, each thread needs to wait for
 the other threads to finish that round before they all proceed to the next:

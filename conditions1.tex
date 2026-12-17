@@ -38,8 +38,8 @@ thread signals, it keeps the lock: the thread that receives the signal must
 wait for the signaller to release the lock, and then needs to compete with
 other threads to re-acquire the lock. 
 
-The implementation of conditions is fair: when a thread signals, that
-signal is received by the thread that has been waiting longest. 
+The implementation of conditions is fair\index{fairness}: when a thread
+signals, that signal is received by the thread that has been waiting longest.
 
 There is also a timed version of the |await| operation.  The operation
 |awaitNanos(nanos)|\SCLIndex{awaitNanos}, where |nanos| is a |Long|, waits for
@@ -175,11 +175,11 @@ Study the details of the implementation.
 \end{instruction}
 
 The term \emph{monitor}\index{monitor} is often used to describe a concurrent
-object, encapsulating data and operations on that data, providing mutually
-exclusive access to the data, together with a wait/signal mechanism.  We will
-see another implementation of monitors, provided by the Java Virtual Machine,
-in Chapter~\ref{chap:JVMMonitors}, and a further implementation, using
-semaphores, in Chapter~\ref{chap:semaphores}.
+object, encapsulating\index{encapsulation} data and operations on that data,
+providing mutually exclusive access to the data, together with a wait/signal
+mechanism.  We will see another implementation of monitors, provided by the
+Java Virtual Machine, in Chapter~\ref{chap:JVMMonitors}, and a further
+implementation, using semaphores, in Chapter~\ref{chap:semaphores}.
 
 It is very common for a thread to have to wait until some property becomes
 true.  SCL |Conditions| include an operation |await(test)|\SCLIndex{await}

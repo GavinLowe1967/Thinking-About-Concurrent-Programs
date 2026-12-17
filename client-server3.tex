@@ -127,11 +127,11 @@ checked.
 
 One detail concerning this testing strategy is that each thread performed just
 a single exchange.  It is tempting to arrange for a worker to perform multiple
-exchanges, perhaps submitting a different value each time.  However, this would
-lead to the possibility of the testing system deadlocking: it could reach a
-state where one thread has two exchanges still to make, but all the other
-threads have terminated.  When each thread performs just a single exchange, we
-avoid this possibility of deadlock. 
+exchanges, perhaps submitting a different value each time.  However, this
+would lead to the possibility of the testing system
+deadlocking\index{deadlock}: it could reach a state where one thread has two
+exchanges still to make, but all the other threads have terminated.  When each
+thread performs just a single exchange, we avoid this possibility of deadlock.
 
 \begin{instruction}
 Study the details of the |doTest| function.
