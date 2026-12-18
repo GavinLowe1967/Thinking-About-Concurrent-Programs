@@ -128,12 +128,12 @@ crucial observation is that operations on \emph{different} counters can be
 executed concurrently, because they will not interfere.  To achieve this, we
 use an array of |n| |Lock|s, where each lock |locks(i)| protects the
 entry~|a(i)|.  Each operation uses the relevant lock to ensure that two
-executions do not act on the same counter concurrently, which would be a race.
-However, operations on different counters use different locks, so can proceed
-concurrently.  Under reasonable assumptions, we can expect that most of the
-time threads try to update different counters, so do not need to wait to
-obtain the lock.  This approach is known as \emph{fine-grained
-  locking}\index{locking!fine-grained}.
+executions do not act on the same counter concurrently, which would be a
+race\index{mutual exclusion}.  However, operations on different counters use
+different locks, so can proceed concurrently.  Under reasonable assumptions,
+we can expect that most of the time threads try to update different counters,
+so do not need to wait to obtain the lock.  This approach is known as
+\emph{fine-grained locking}\index{locking!fine-grained}.
 
 
 A potential disadvantage of fine-grained locking is that it might require many

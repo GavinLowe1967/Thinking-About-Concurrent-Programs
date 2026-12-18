@@ -18,10 +18,10 @@ to be in the \emph{down} state, and puts it into the \emph{up} state.  The
 |down| operation waits until the semaphore is in the \emph{up} state, and puts
 it into the \emph{down} state. 
 
-A semaphores can be used for mutual exclusion.  Such a semaphore is initially
-in the \emph{up} state.  A thread performs |down| before entering the critical
-section\index{critical section}, and performs |up| when leaving the critical
-section.
+A semaphores can be used for mutual exclusion\index{mutual exclusion}.  Such a
+semaphore is initially in the \emph{up} state.  A thread performs |down|
+before entering the critical section\index{critical section}, and performs
+|up| when leaving the critical section.
 
 A semaphore can also be used for signalling.  Such a semaphore is initially in
 the \emph{up} state.  A thread performs |up| to send a signal.  A thread

@@ -62,7 +62,7 @@ description.
 
 In fact, many operating system kernels provide implementations of semaphores.
 Those semaphores can then be used to implement other concurrency support, such
-as monitors, within a programming language.
+as monitors\index{monitor}, within a programming language.
 
 As with other concurrency mechanisms, semaphores can be used both for
 providing mutual exclusion and for waiting and signalling.  We will consider
@@ -73,7 +73,7 @@ mutual exclusion in the next section, before moving on to signalling.
 \section{Using a Semaphore for Mutual Exclusion}
 
 One use of semaphores is to provide mutual 
-exclusion.\index{semaphore!for mutual exclusion}
+exclusion.\index{semaphore!for mutual exclusion}\index{mutual exclusion}
 %
 Such a semaphore is created with
 \begin{scala}
@@ -140,8 +140,9 @@ object Counter{
 
 
 This technique can be used to provide mutual exclusion on arbitrary objects,
-much like a |Lock|.  Fine-grained locking\index{locking!fine-grained} can be
-implemented by creating multiple |MutexSemaphore|s.
+much like a |Lock|\index{lock}.  Fine-grained
+locking\index{locking!fine-grained} can be implemented by creating multiple
+|MutexSemaphore|s.
 
 Similarly to other concurrency primitives we have seen, correct use of a
 semaphore gives guarantees of cache consistency\index{cache consistency}.

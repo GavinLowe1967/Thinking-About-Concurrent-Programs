@@ -35,9 +35,9 @@ communicating over a network, which means that they have relatively high
 communication overheads.
 
 In this book we will write programs that use threads sharing a single address
-space.  However, some of our programs use message passing (only), so the
-threads could be replaced by processes in distinct address spaces, or even on
-different computers.
+space.  However, some of our programs use message passing\index{message
+passing} (only), so the threads could be replaced by processes in distinct
+address spaces, or even on different computers.
 
 The word \emph{concurrent}\index{concurrent} refers to two or more threads or
 processes that overlap in time.  However, they might not ever be running at
@@ -439,9 +439,10 @@ more flexible and easier to program.
 In a distributed-memory system\index{distributed-memory system}---sometimes
 called a \emph{cluster} or \emph{multicomputer}---several computers are
 connected together.  Processes on different computers do not share memory, so
-they communicate by message passing.  They might communicate via a high-speed
-interconnection network, or over a network such as a local area Ethernet or
-the Internet.  Figure~\ref{fig:distributed} illustrates the idea.
+they communicate by message passing\index{message passing}.  They might
+communicate via a high-speed interconnection network, or over a network such
+as a local area Ethernet or the Internet.  Figure~\ref{fig:distributed}
+illustrates the idea.
 
 %%%%%
 

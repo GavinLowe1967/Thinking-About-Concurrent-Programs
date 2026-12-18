@@ -279,9 +279,9 @@ astronomical bodies.
 
 \subsection{A Concurrent Implementation Using Message-Passing}
 
-We can convert the shared-memory program into a message-passing program, with
-no shared variables.  Each thread has its own copy of~\SCALA{x}: all threads
-should have the same value for this.  
+We can convert the shared-memory program into a message-passing\index{message
+passing} program, with no shared variables.  Each thread has its own copy
+of~\SCALA{x}: all threads should have the same value for this.
 
 On each iteration, each worker calculates the next value of its share
 of~\SCALA{x}, and then distributes it to all other workers.  More precisely,

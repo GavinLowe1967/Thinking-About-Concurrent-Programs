@@ -15,8 +15,8 @@ section, and then consider the wait/signal mechanism.
 \section{Mutual Exclusion Using JVM Monitors}
 \label{sec:JVM-monitors-ME}
 
-The mechanism the JVM provides to ensure mutual exclusion is the
-\SCALA{synchronized} method.  
+The mechanism the JVM provides to ensure mutual exclusion\index{mutual
+exclusion} is the \SCALA{synchronized} method.
 %
 If |o| is a reference object and \SCALA{e} is an expression or command, then
 |o.synchronized{e}| acts much like \SCALA{e}, except that at most one thread
@@ -28,10 +28,10 @@ refer to it as a \emph{monitor}\index{monitor}.
 If a thread tries to execute a \SCALA{synchronized} expression while another
 thread is within a |synchronized| block on the same monitor, then the former
 thread has to wait until the latter leaves its block.  In effect, the monitor
-provides a lock: when a thread enters a |synchronized| block, it has to obtain
-the lock; when it leaves the block, it releases the lock.  Thus, this can be
-used to ensure that executions of code within |synchronized| blocks do not
-interfere with one another.
+provides a lock\index{lock}: when a thread enters a |synchronized| block, it
+has to obtain the lock; when it leaves the block, it releases the lock.  Thus,
+this can be used to ensure that executions of code within |synchronized|
+blocks do not interfere with one another.
 
 Note that the monitor must be a \emph{reference} object (a subclass of
 |AnyRef|; see Appendix~\ref{sec:scala-types}), not, for example, an |Int|.
@@ -196,9 +196,9 @@ monitors.  Recall that the set is implemented in terms of some number of
 smaller sets, known as shards.  Here we use |shards| |HashSet|s, stored in an
 array |sets|.  A value~|x| is stored in the shard with index |shardFor(x)|
 (defined in the class |Sharding|).  We want each shard to be independently
-lockable, so operations on it are performed under mutual exclusion.  Thus we
-need |shards| monitor objects.  We could
-create |shards| new |AnyRef| objects, as we did in
+lockable, so operations on it are performed under mutual
+exclusion\index{mutual exclusion}.  Thus we need |shards| monitor objects.  We
+could create |shards| new |AnyRef| objects, as we did in
 Figure~\ref{fig:StripedCounterArray-JVM}.  However, a simpler method is to use
 the |HashSet| objects themselves, as they are reference objects.  Hence each
 operation on |set(s)| is protected by a |synchronized| block on |sets(s)|

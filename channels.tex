@@ -9,13 +9,13 @@
 
 \section{Summary}
 
-In this chapter we have seen the basics of message-passing concurrency.  The
-idea is straightforward: threads can send messages to one another.  The
-technique originated with the work of Tony Hoare~\cite{Hoare78}, who proposed
-an abstract language, Communicating Sequential Processes (CSP)\index{CSP}, for
-describing processes that send and receive messages over synchronous channels
-(the syntax ``|!|'' and ``|?|'' for sending and receiving is taken directly
-from CSP).
+In this chapter we have seen the basics of message-passing
+concurrency\index{message passing}.  The idea is straightforward: threads can
+send messages to one another.  The technique originated with the work of Tony
+Hoare~\cite{Hoare78}, who proposed an abstract language, Communicating
+Sequential Processes (CSP)\index{CSP}, for describing processes that send and
+receive messages over synchronous channels (the syntax ``|!|'' and ``|?|'' for
+sending and receiving is taken directly from CSP).
 
 We have arranged that threads have no shared variables.  This means that we
 avoid any memory races of the form that we saw in Chapter~\ref{chap:intro}.

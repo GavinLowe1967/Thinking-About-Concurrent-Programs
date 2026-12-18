@@ -13,6 +13,7 @@ lock can be created as follows:\SCLIndex{Lock}
 \begin{scala}
   val lock = new Lock
 \end{scala}
+%\index{lock|see{also readers and writers lock}}
 
 A lock has two principle operations:
 %
@@ -91,7 +92,8 @@ Make sure you understand the code in Figure~\ref{fig:counter-lock0}.
 %%%%%
 
 The |Lock| class also contains the following helper function, which performs
-the computation~|comp| under mutual exclusion.\SCLIndex{mutex}
+the computation~|comp| under mutual 
+exclusion.\SCLIndex{mutex}\index{mutual exclusion}
 \begin{scala}
   /** Execute £comp£ under mutual exclusion for this lock. */
   def mutex[A](comp: => A): A = {
@@ -210,11 +212,11 @@ Many concurrent objects can be implemented using locks.  Remember, the idea
 here is that a concurrent object should provide thread-safe operations:
 different executions of operations should not interfere.  This can be achieved
 by each execution of an operation locking the object, so as to provide mutual
-exclusion.  This strategy is sufficient for \emph{total}  operations, where
-the operation can return a result in an arbitrary state.  However, it is not
-appropriate for partial operations or synchronisation objects, where a thread
-may have to wait: this will require an additional mechanism, which we will see
-in the next chapter.
+exclusion\index{mutual exclusion}.  This strategy is sufficient
+for \emph{total} operations, where the operation can return a result in an
+arbitrary state.  However, it is not appropriate for partial operations or
+synchronisation objects, where a thread may have to wait: this will require an
+additional mechanism, which we will see in the next chapter.
 
 Figure~\ref{fig:LockTotalQueue} gives an implementation of a total queue (see
 Section~\ref{sec:total-queue}), implemented using a lock.  Each of the main

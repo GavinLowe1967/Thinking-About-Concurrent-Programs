@@ -7,10 +7,10 @@ linearizability.\index{testing}\index{linearizability testing}
 
 The basic idea is as follows. We run some worker threads on the concurrent
 datatype, performing random operations, and record the history of operation
-calls and returns.  We then search for a corresponding sequential history that
-explains linearizability, and that is a valid history for the corresponding
-sequential datatype.  If none is found, we signal an error.  We can repeat
-this procedure many times.
+calls and returns\index{logging}.  We then search for a corresponding
+sequential history that explains linearizability, and that is a valid history
+for the corresponding sequential datatype.  If none is found, we signal an
+error.  We can repeat this procedure many times.
 
 Algorithms for searching for the corresponding sequential history have been
 investigated by Wing and Gong~\cite{wing-gong}, and by
@@ -117,8 +117,8 @@ dequeue.
 
 
 The worker takes a log object |log|, of type
-|LinearizabilityLog|\SCLIndex{LinearizabilityLog}, as a
-parameter.  Each operation is performed and logged via a call to |log| (more
+|LinearizabilityLog|\SCLIndex{LinearizabilityLog}, as a parameter.  Each
+operation is performed and logged\index{logging} via a call to |log| (more
 precisely, the |apply| function of~|log|; see Appendix~\ref{sec:scala-misc}),
 taking three parameters:
 %

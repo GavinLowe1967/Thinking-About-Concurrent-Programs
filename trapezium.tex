@@ -29,10 +29,10 @@ load between workers, overcoming differences in speed.
 Many compute-intensive problems fall into this class, so it is a very useful
 pattern.  It requires that there are meaningful ways to split the data between
 workers, and to combine the results efficiently.  The pattern is sometimes
-called \emph{map-reduce}\index{map-reduce}.  The \emph{map}\index{map} part
-signifies that the same operation is applied to each task, or, more generally,
-to each item of data (the term comes from functional programming).  The
-\emph{reduce}\index{reduce} part signifies that the results are combined
+called \emph{map-reduce}\index{map-reduce}.  The \emph{map}\index{map pattern}
+part signifies that the same operation is applied to each task, or, more
+generally, to each item of data (the term comes from functional programming).
+The \emph{reduce}\index{reduce} part signifies that the results are combined
 together, normally with an associative, commutative operator (the term
 \emph{fold}\index{fold} is sometimes used instead).
 

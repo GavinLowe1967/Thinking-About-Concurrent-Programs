@@ -198,10 +198,10 @@ is worth the bother.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-The modular approach we use, with a different synchronisation object for each
-synchronisation, makes for an easier, clearer design.  Previously, I
-implemented a single object that mediated both synchronisations: this resulted
-in nearly twice as much code.
+The modular\index{modularisation} approach we use, with a different
+synchronisation object for each synchronisation, makes for an easier, clearer
+design.  Previously, I implemented a single object that mediated both
+synchronisations: this resulted in nearly twice as much code.
 
 Synchronisation problems like this can be difficult.  In order to come up with
 a correct and understandable design, it is useful to use state variables that
@@ -214,5 +214,5 @@ object.
 To track down bugs, it can be useful to write plenty of
 assertions\index{assertion}: if nothing else, these act as good documentation;
 and they might reveal a mistake.  If all else fails, it can help to use
-logging, particularly of the sending and receiving of signals, and then to
-analyse the log when something goes wrong.
+logging\index{logging}, particularly of the sending and receiving of signals,
+and then to analyse the log when something goes wrong.

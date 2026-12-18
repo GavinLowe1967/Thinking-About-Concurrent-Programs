@@ -4,8 +4,11 @@ concurrently by multiple threads.  Operation executions should appear to take
 place in a one-at-a-time order, without interference.
 
 Threads can use the concurrent datatype much as they would with a sequential
-datatype: the implementer of the threads does not need to think much about
-concurrency.
+datatype.  Their use gives the same benefits of
+modularisation\index{modularisation} as in the sequential case: the
+implementer of the threads can use the datatype without considering how it is
+implemented.  But in particular, the implementer of the threads does not need
+to think much about concurrency.
 
 The implementer of the concurrent datatype \emph{does} have to think about
 concurrency, and ensure different operation calls do not interfere with one

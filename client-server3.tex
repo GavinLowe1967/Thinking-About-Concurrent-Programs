@@ -279,11 +279,11 @@ We now consider how to test\index{testing} the implementation.  We need to
 ensure that the filter channel is \emph{synchronous}, in particular that the
 sender does not return before the corresponding receiver calls the operation:
 in the implementation, the use of a reply channel was designed to ensure this.
-We will therefore use the technique of logging, as we did with the resource
-server.  We will run a number of senders and receivers that call the
-operations, but that write into the log both before and after the operation.
-This will allow us to identify which operation executions overlap, and then we
-can try to pair up corresponding sends and receives.
+We will therefore use the technique of logging\index{logging}, as we did with
+the resource server.  We will run a number of senders and receivers that call
+the operations, but that write into the log both before and after the
+operation.  This will allow us to identify which operation executions overlap,
+and then we can try to pair up corresponding sends and receives.
 %
 This pairing up of corresponding operation executions will be easier if we
 arrange for each |send| operation to send a different value.  
