@@ -110,7 +110,7 @@ that they are evaluated \emph{before} the body of the function is executed.
 That isn't what we want here, because it would mean that |comp| would be
 evaluated before the lock is acquired, negating the intention!  Instead, the
 computation |comp| is performed at the point it appears in the definition of
-|mutex|, i.e.~after the lock is acquired.
+|mutex|, i.e.,~after the lock is acquired.
 
 The |finally| clause ensures that the lock is released after |comp| is
 complete.  In particular, if |comp| returns a value, that value is calculated

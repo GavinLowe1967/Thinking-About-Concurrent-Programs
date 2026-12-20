@@ -26,11 +26,11 @@ several different in-ports:\SCLIndex{alt}\SCLIndex{=?=>}\index[SCL]{*@\Bar}
   alt( in£$_1$£ =?=> {f£$_1$£} | ... | in£$_n$£ =?=> {f£$_n$£} )
 \end{scala}
 %
-This waits until one of the in-ports \SCALA{in}$_1$, \ldots, \SCALA{in}$_n$ is
-ready to communicate, reads a value~$v$ from the port, and applies the
-relevant function |f|$_i$ to~$v$.  If |in|$_i$ is an in-port passing data of
-type~|A|, then $\sm f_i$ must be a function that takes an argument of
-type~|A|.
+This waits until one of the in-ports\index{in-port} \SCALA{in}$_1$, \ldots,
+\SCALA{in}$_n$ is ready to communicate, reads a value~$v$ from the port, and
+applies the relevant function |f|$_i$ to~$v$.  If |in|$_i$ is an in-port
+passing data of type~|A|, then $\sm f_i$ must be a function that takes an
+argument of type~|A|.
 
 In such constructs, it is common to define each function using a
 \emph{function literal}: the notation |x => c| (pronounced ``|x|~maps
