@@ -213,10 +213,11 @@ here is that a concurrent object should provide thread-safe operations:
 different executions of operations should not interfere.  This can be achieved
 by each execution of an operation locking the object, so as to provide mutual
 exclusion\index{mutual exclusion}.  This strategy is sufficient
-for \emph{total} operations, where the operation can return a result in an
-arbitrary state.  However, it is not appropriate for partial operations or
-synchronisation objects, where a thread may have to wait: this will require an
-additional mechanism, which we will see in the next chapter.
+for \emph{total} operations\index{total operation}, where the operation can
+return a result in an arbitrary state.  However, it is not appropriate for
+partial operations\index{partial operation} or synchronisation objects, where
+a thread may have to wait: this will require an additional mechanism, which we
+will see in the next chapter.
 
 Figure~\ref{fig:LockTotalQueue} gives an implementation of a total queue (see
 Section~\ref{sec:total-queue}), implemented using a lock.  Each of the main
@@ -248,6 +249,7 @@ class LockTotalQueue[T] extends TotalQueue[T]{
 \end{scala}
 \caption{A total queue implemented using a lock.}
 \label{fig:LockTotalQueue}
+\index{total queue}
 \end{figure}
 
 %%%%%

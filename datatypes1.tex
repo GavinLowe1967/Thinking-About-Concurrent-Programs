@@ -21,10 +21,13 @@ programming}  encapsulates all, or nearly all, the
 concurrency within a small number of concurrent datatypes.
 
 As mentioned in Chapter~\ref{chap:clientServer}, operations on concurrent
-objects can be either \emph{total}, i.e.,~able to be performed in an arbitrary
-state, or \emph{partial}, i.e.,~where the operation blocks if a precondition
-does not hold.  The terms total and partial also apply to concurrent
-datatypes.
+objects can be either \emph{total}\index{total operation}, i.e.,~able to be
+performed in an arbitrary state, or \emph{partial}\index{partial operation},
+i.e.,~where the operation blocks if a precondition does not hold.  The terms
+total and partial also apply to concurrent datatypes.  We say that a
+concurrent datatype is \emph{partial}\index{partial concurrent datatype} if
+any of its operations is partial, or \emph{total}\index{total concurrent
+datatype} if all its operations are total.
 
 We investigate these ideas in this chapter.  Most of the examples are based
 around concurrent queues; exercises at the end of the chapter ask you to adapt

@@ -3,9 +3,10 @@ work together towards some common goal.  Each unit of execution has its own
 thread of control: it has its own local state.  The different units might also
 have some shared state, such as shared variables.
 
-The units of execution might all execute on the same processor, sharing
-processor time.  Or they might operate on several close-coupled processors,
-within a single computer.  Or they might be distributed across a network.
+The units of execution might all execute on the same
+processor\index{processor}, sharing processor time.  Or they might operate on
+several close-coupled processors, within a single computer.  Or they might be
+distributed across a network.
 
 We will see various patterns for how the units work together.  For example,
 they might be performing different operations, as part of a pipeline; or they
@@ -146,9 +147,9 @@ for some other thread to perform the computation.
 %% \end{itemize}
 
 In such multi-threaded multi-task systems, multiple threads or processes run
-concurrently on the same processors, often with more threads or processes than
-processors.  The threads or processes take turns to use the processors, under
-the control of the operating system.
+concurrently on the same processors\index{processor}, often with more threads
+or processes than processors.  The threads or processes take turns to use the
+processors, under the control of the operating system.
 
 %%%%% \heading{Reasons for concurrency: (3) distributed computing}
 
@@ -207,8 +208,8 @@ background for the rest of the book.
 \subsection{Uniprocessor Multi-Threaded Systems}
 
 Until early this century, most personal computers had a single
-processor.\index{uniprocessor system} However, they could run multiple processes,
-belonging to the user or the operating system.
+processor.\index{uniprocessor system}\index{processor} However, they could run
+multiple processes, belonging to the user or the operating system.
 %
 In such systems, the operating system is responsible for sharing the processor
 between threads\index{time sharing}.  The operating system selects a suitable

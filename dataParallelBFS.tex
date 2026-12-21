@@ -4,9 +4,9 @@
 We now revisit the problem of a concurrent breadth-first search.  The program
 we saw in Section~\ref{sec:BFS} does not perform a strict breadth-first
 search: if threads run at different speeds, then nodes deeper in the search
-graph might be expanded before those from an earlier ply.  To achieve strict
-breadth-first search, we need a barrier synchronisation at the end of each
-ply.  This is the approach we consider in this section.
+graph might be expanded before those from an earlier ply\index{ply}.  To
+achieve strict breadth-first search, we need a barrier synchronisation at the
+end of each ply.  This is the approach we consider in this section.
 
 In each round of the program, worker threads will be dealing with two sets of
 nodes: the nodes of the current ply, which are expanded on this ply; and the

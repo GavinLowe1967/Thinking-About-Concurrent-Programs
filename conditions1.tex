@@ -1,7 +1,9 @@
 In the previous chapter, we saw how we could use a lock to provide mutual
 exclusion\index{mutual exclusion}.  This technique allows us to implement many
-concurrent objects, including total concurrent datatypes.  However, it is not
-enough to implement a partial concurrent datatype, where a thread might have
+concurrent objects, including total concurrent datatypes\index{total
+concurrent datatype}.  However, it is not
+enough to implement a partial concurrent datatype\index{partial concurrent
+datatype}, where a thread might have 
 to wait until some condition becomes true, or a synchronisation object, where
 a thread might have to wait for another thread with which to synchronise.
 
@@ -163,6 +165,7 @@ class MonitorPartialQueue[T] extends PartialQueue[T]{
 \end{scala}
 \caption{A partial queue implemented using a {\scalastyle Condition}.}
 \label{fig:MonitorPartialQueue}
+\index{partial queue}
 \end{figure}
 
 %%%%%
@@ -267,6 +270,7 @@ class BoundedMonitorPartialQueue[T](bound: Int) extends PartialQueue[T]{
 \end{scala}
 \caption{A bounded partial queue implemented using {\scalastyle Condition}s.}
 \label{fig:BoundedMonitorPartialQueue}
+\index{partial queue}
 \end{figure}
 
 %%%%%

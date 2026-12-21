@@ -10,16 +10,16 @@
 
 \section{Summary}
 
-In this chapter, we have studied the idea of interacting peers, where a number
-of threads or processes, executing basically the same code, work together to
-achieve some goal.  The peers can be connected together via various
-topologies, including a centralised topology, a fully connected topology, a
-ring, a binary tree.  In the centralised topology, the central controller can
-be a bottleneck\index{bottleneck}.  In the fully connected topology, the
-number of messages grows quadratically with the number of nodes, which might
-be excessive.  Rings can be effective in a number of situations.  A binary
-tree is often a particularly efficient topology, allowing many problems to be
-solved in time $O(\log n)$ for $n$ nodes.
+In this chapter, we have studied the idea of interacting peers\index{peers},
+where a number of threads or processes, executing basically the same code,
+work together to achieve some goal.  The peers can be connected together via
+various topologies, including a centralised topology, a fully connected
+topology, a ring, a binary tree.  In the centralised topology, the central
+controller can be a bottleneck\index{bottleneck}.  In the fully connected
+topology, the number of messages grows quadratically with the number of nodes,
+which might be excessive.  Rings can be effective in a number of situations.
+A binary tree is often a particularly efficient topology, allowing many
+problems to be solved in time $O(\log n)$ for $n$ nodes.
 
 We illustrated each of the topologies by using them to find the sum of
 values initially held by the nodes.  This generalises to allow the data to be

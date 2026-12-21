@@ -1,6 +1,7 @@
 A common pattern in concurrent systems is that of clients and servers.
-A~\emph{server}\index{server} is a thread or process that repeatedly handles
-requests from \emph{client}s\index{client}.
+A~\emph{server}\index{server} is a thread\index{thread} or
+process\index{process} that repeatedly handles requests
+from \emph{client}s\index{client}.
 
 The client-server pattern is particularly prevalent in distributed systems,
 where communications are over a network, such as the Internet.  For example,
@@ -252,7 +253,7 @@ case classes):
 \end{scala}
 %
 The server would then receive on |requestChan|, and pattern match on the value
-received (see Appendix~\ref{sec:scala-misc}):
+received (see Appendix~\ref{sec:scala-misc}):\index{pattern matching}
 %
 \begin{scala}
   requestChan?() match{

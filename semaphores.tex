@@ -40,18 +40,19 @@ state; this means that if a thread performs a signal (|up|) before a thread is
 ready to receive it (via a |down|), the signal is not lost (assuming the
 semaphore is in the \emph{down} state).
 
-An important technique is that of \emph{passing the baton}.  The current
-thread is often in the best position to decide which thread (or maybe one of a
-group of threads) should run next.  A thread that waits to receive the baton
-should release the mutex: otherwise it will deadlock\index{deadlock} the
-system.  By contrast, a thread that passes the baton should leave the mutex
-down; the thread that receives the signal takes over ownership of the mutex.
+An important technique is that of \emph{passing the baton}\index{passing the
+baton}.  The current thread is often in the best position to decide which
+thread (or maybe one of a group of threads) should run next.  A thread that
+waits to receive the baton should release the mutex: otherwise it will
+deadlock\index{deadlock} the system.  By contrast, a thread that passes the
+baton should leave the mutex down; the thread that receives the signal takes
+over ownership of the mutex.
 
 We have concentrated on binary semaphores, which have just two states.  By
 contrast, a counting semaphore has a non-negative integer as its state.  The
-state of the semaphore can be thought of as the number of permits to perform
-some operation.  An |up| operation provides another permit, and a |down|
-operation consumes a permit. 
+state of the semaphore can be thought of as the number of
+permits\index{permit} to perform some operation.  An |up| operation provides
+another permit, and a |down| operation consumes a permit.
 
 
 

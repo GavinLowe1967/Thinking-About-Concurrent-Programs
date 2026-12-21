@@ -180,6 +180,7 @@ class SemaphorePartialQueue[T] extends PartialQueue[T]{
 \end{scala}
 \caption{A partial queue implemented using semaphores.}
 \label{fig:SemaphorePartialQueue}
+\index{partial queue}
 \end{figure}
 
 
@@ -187,7 +188,7 @@ class SemaphorePartialQueue[T] extends PartialQueue[T]{
 
 
 The technique used by |enqueue| is known as \emph{passing the
-  baton}\index{passing the baton}.  The
+baton}\index{passing the baton}.  The
 |enqueue| decides what sort of operation should run next---either a waiting
 |dequeue| or a new operation---and ``passes it the baton'' by lifting the
 appropriate semaphore.  This is a very useful technique.  Often the current

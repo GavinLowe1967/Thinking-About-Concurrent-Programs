@@ -16,11 +16,11 @@ However, it is a good paradigm to start with, to get used to thinking about
 concurrent programs.
 
 The basic idea is that programs are composed of components, which might be
-either threads (i.e.~sharing an address space) or processes (with distinct
-address spaces, possibly on different computers).  These threads or processes
-communicate only by sending and receiving messages over \emph{channels}.  In
-this book, we will be dealing with threads; but the same techniques can be
-used with processes.
+either threads\index{thread} (i.e.~sharing an address space) or
+processes\index{process} (with distinct address spaces, possibly on different
+computers).  These threads or processes communicate only by sending and
+receiving messages over \emph{channels}.  In this book, we will be dealing
+with threads; but the same techniques can be used with processes.
 
 %%%%%
 
@@ -52,13 +52,13 @@ and received at the other end.
 
 %%%%%
 
-In SCL, \SCALA{Chan[A]}\SCLIndex{Chan} is the type of channels that
-pass data of type~\SCALA{A}.  (The type is polymorphic in~|A|: see
+In SCL, \SCALA{Chan[A]}\SCLIndex{Chan} is the type of channels that pass data
+of type~\SCALA{A}.  (The type is polymorphic\index{polymorphism} in~|A|: see
 Appendix~\ref{sec:scala-types}.)  This type has subtypes
 |SyncChan[A]|\SCLIndex{SyncChan}, of synchronous channels, and
-|BuffChanT[A]|\SCLIndex{BuffChan}, of buffered (or asynchronous)
-channels.  We  start by describing synchronous channels, and later
-describe buffered channels.
+|BuffChanT[A]|\SCLIndex{BuffChan}, of buffered (or asynchronous) channels.  We
+start by describing synchronous channels, and later describe buffered
+channels.
 
 The command
 \begin{scala}
