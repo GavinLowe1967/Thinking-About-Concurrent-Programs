@@ -13,7 +13,8 @@ pattern, that directly use this technique.
 We have seen various techniques for implementing a concurrent object: message
 passing (using the client-server pattern); explicit locks and signals (either
 SCL or JVM monitors); or semaphores.  Message passing can be more
-straightforward, particularly for synchonisation objects, where a single
+straightforward, particularly for synchonisation objects\index{synchronisation
+object}, where a single
 thread---the server---can decide how to proceed.  However, if out-and-out
 performance is important, then JVM monitors tend to be faster.  If a
 particular concurrent object turns out to be a bottleneck\index{bottleneck},
@@ -30,7 +31,7 @@ workers to perform.  For programs that proceed in rounds, the coordination can
 be achieved using a barrier synchronisation at the end of each round, possibly
 with extra synchronisations between different stages of a round.
 Alternatively, coordination can be achieved via message passing, or a special
-purpose synchronisation object.
+purpose synchronisation object.\index{synchronisation object}
 
 In the remainder of this chapter, we briefly discuss some other patterns for
 concurrent programs. 
@@ -47,13 +48,13 @@ object, then this will limit how well the program scales as the number of
 threads increases.
 
 An alternative approach is not to use locking.  However, how can we then avoid
-races of the form we discussed back in Chapter~\ref{chap:intro}?  The answer
-is that we need to make use of additional operations provided by the hardware.
-In particular, we can use an operation
-|compareAndSet|\ScalaIndex{compareAndSet} (CAS) on a memory location.  This
-can be described in code as follows, where |current| is the location in
-question, and ``|atomically|'' is intended to indicate that the operation is
-performed atomically.
+races\index{race!avoiding} of the form we discussed back in
+Chapter~\ref{chap:intro}?  The answer is that we need to make use of
+additional operations provided by the hardware.  In particular, we can use an
+operation |compareAndSet|\ScalaIndex{compareAndSet} (CAS) on a memory
+location.  This can be described in code as follows, where |current| is the
+location in question, and ``|atomically|'' is intended to indicate that the
+operation is performed atomically.
 %
 \begin{scala}
   def compareAndSet(expected: Int, newValue: Int): Boolean = atomically{

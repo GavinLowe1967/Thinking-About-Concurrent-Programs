@@ -92,8 +92,8 @@ Study the implementation.
 
 %%%%%
 
-JVM monitors are re-entrant, like SCL |Lock|s.  For example, consider an
-object of the following form.
+JVM monitors are re-entrant, like SCL |Lock|s\index{re-entrant}.  For example,
+consider an object of the following form.
 %
 \begin{mysamepage}
 \begin{scala}
@@ -187,6 +187,7 @@ class MonitorShardedSet[A](shards: Int) extends Sharding[A](shards) with Set[A]{
 \end{scala}
 \caption{A sharded set implemented using JVM monitors.}
 \label{fig:MonitorShardedSet}
+\index{sharding}
 \end{figure}
 
 %%%%%

@@ -1,4 +1,4 @@
-\chapter{Synchronous Data Parallel Programming}
+\chapter{Synchronous Concurrent Programming}
 \label{chap:dataParallel}
 
 %%%%%
@@ -14,18 +14,19 @@
 
 \section{Summary}
 
-In this chapter we have studied synchronous data parallel\index{data parallel}
+In this chapter we have studied synchronous data 
+parallel\index{data parallel}\index{synchronous concurrent programming}
 programs.  Such programs proceed in rounds, typically with each thread working
 on some of the data.  At the end of each round, the threads perform a barrier
-synchronisation, to ensure that every thread finishes the current round before
-any starts on the next round.  The barrier synchronisation can also be used to
-combine together input data from the threads; this can be useful to decide
-termination.
+synchronisation\index{barrier synchronisation}, to ensure that every thread
+finishes the current round before any starts on the next round.  The barrier
+synchronisation can also be used to combine together input data from the
+threads; this can be useful to decide termination.
 
 Threads can communicate either by message passing or by using shared
-variables.  In the latter case, it is important to avoid data races: you
-should be clear about which threads can read or write which variables at which
-points, relative to the synchronisations.
+variables.  In the latter case, it is important to avoid data
+races\index{race!avoiding}: you should be clear about which threads can read
+or write which variables at which points, relative to the synchronisations.
 %; this is also necessary to ensure cache consistency.
 There are two main strategies for this.  One approach is
 to split each round into two subrounds, so using two barrier synchronisations

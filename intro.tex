@@ -32,10 +32,10 @@ We had a brief look at concurrent architectures.  We will mostly be targeting
 shared-memory multiprocessors, where several processors share some memory.  
 
 We also saw what can go wrong with an ill-disciplined concurrent program.
-There is the danger of race conditions, where two actions can take place in
-different orders, with one of those orders leading to incorrect results.  
-Correctness can refer either to safety properties, that nothing bad happens,
-or liveness properties, that something good happens. 
+There is the danger of race conditions\index{race}, where two actions can take
+place in different orders, with one of those orders leading to incorrect
+results.  Correctness can refer either to safety properties, that nothing bad
+happens, or liveness properties, that something good happens.
 
 In subsequent chapters, we will see various mechanisms for avoiding race
 conditions.  In particular, throughout this book we will avoid data races,

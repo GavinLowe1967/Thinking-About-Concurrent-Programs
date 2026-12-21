@@ -26,14 +26,14 @@ operation.  These can be called only by a thread inside a |synchronized| block
 on the same object.  When a thread calls |wait|, it releases the lock; when it
 wakes up, it must wait to regain the lock.  
 
-The |wait| operation suffers from spurious wakeups: a thread in a |wait| may
-resume even though it has not received a signal.  It is nearly always
-necessary for a thread to re-check the relevant condition when it awakes from
-a |wait| to guard against a spurious wakeup (we saw an exception with the
-timed exchanger in Section~\ref{sec:timed-exchanger}, where a spurious wakeup
-was treated the same as a timeout).  Spurious wakeups are rather rare, and we
-certainly can't depend upon them to happen: if we want a thread to resume, it
-must be sent a signal.
+The |wait| operation suffers from spurious wakeups\index{spurious wakeup}: a
+thread in a |wait| may resume even though it has not received a signal.  It is
+nearly always necessary for a thread to re-check the relevant condition when
+it awakes from a |wait| to guard against a spurious wakeup (we saw an
+exception with the timed exchanger in Section~\ref{sec:timed-exchanger}, where
+a spurious wakeup was treated the same as a timeout).  Spurious wakeups are
+rather rare, and we certainly can't depend upon them to happen: if we want a
+thread to resume, it must be sent a signal.
 
 A disadvantage of the |wait|/|notify| system, compared with |Condition|s, is
 that signals cannot be targeted.  If threads can be waiting in two or more

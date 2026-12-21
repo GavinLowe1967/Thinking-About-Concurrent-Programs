@@ -1,11 +1,11 @@
 In the previous chapter, we saw how we could use a lock to provide mutual
 exclusion\index{mutual exclusion}.  This technique allows us to implement many
 concurrent objects, including total concurrent datatypes\index{total
-concurrent datatype}.  However, it is not
-enough to implement a partial concurrent datatype\index{partial concurrent
-datatype}, where a thread might have 
-to wait until some condition becomes true, or a synchronisation object, where
-a thread might have to wait for another thread with which to synchronise.
+concurrent datatype}.  However, it is not enough to implement a partial
+concurrent datatype\index{partial concurrent datatype}, where a thread might
+have to wait until some condition becomes true, or a synchronisation
+object\index{synchronisation object}, where a thread might have to wait for
+another thread with which to synchronise.
 
 For example, consider a partial queue.  Here, if a thread attempts to dequeue
 when the queue is empty, it should wait until the queue becomes nonempty.
@@ -103,6 +103,7 @@ wait to obtain the lock.
 \end{center}
 \caption{Thread states.}
 \label{fig:thread-states-2}
+\index{runnable}\index{running}
 \end{figure}
 
 Recall from the previous chapter that when a thread releases a |Lock|,
@@ -144,7 +145,7 @@ class MonitorPartialQueue[T] extends PartialQueue[T]{
   /** The queue itself. */
   private val queue = new Queue[T]
 
-  /** A monitor object, to control the synchronisations. */
+  /** A lock to protect £queue£. */
   private val lock = new Lock
 
   /** Condition for signalling that the queue is not empty. */
@@ -243,7 +244,7 @@ class BoundedMonitorPartialQueue[T](bound: Int) extends PartialQueue[T]{
   /** The queue itself. */
   private val queue = new Queue[T]
 
-  /** A monitor object, to control the synchronisations. */
+  /** A lock to protect £queue£. */
   private val lock = new Lock
 
   /** Condition for signalling that the queue is not full. */

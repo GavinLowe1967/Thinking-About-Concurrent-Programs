@@ -1,11 +1,12 @@
 \section{Leadership Election in a Ring}
 
-We now consider a different problem based on a ring.  Suppose we have |n|
-nodes arranged in a unidirectional ring, each of which has a unique identity.
-However, the nodes do not know what |n| is, and the identities might not be in
-the range $\interval{0}{\sm n}$.  This might be the case in a distributed
-system, where the identities are MAC addresses or IP addresses.  Further, each
-node has ports with which it communicates with its neighbours in the ring.
+We now consider a different problem based on a ring\index{ring topology}.
+Suppose we have |n| nodes arranged in a unidirectional ring, each of which has
+a unique identity.  However, the nodes do not know what |n| is, and the
+identities might not be in the range $\interval{0}{\sm n}$.  This might be the
+case in a distributed system, where the identities are MAC addresses or IP
+addresses.  Further, each node has ports with which it communicates with its
+neighbours in the ring.
 
 We want a protocol to elect one node as a leader\index{leadership election}
 (or controller) for subsequent computation.  More precisely, each node should

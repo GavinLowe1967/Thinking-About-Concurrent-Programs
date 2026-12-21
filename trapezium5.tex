@@ -14,12 +14,12 @@ single object, so that changes to a design decision will involve just that
 object.
 
 Each such object will be designed to allow concurrent calls of its methods,
-and to avoid race conditions; we call it a \emph{concurrent
-  object}\index{concurrent object}.  Reasoning about correctness will (mostly)
-involve reasoning about a single concurrent object at a time: we can persuade
-ourselves that a concurrent object is correct by considering it in isolation.
-Code outside that object can use it without worrying about how it is
-implemented.
+and to avoid race conditions\index{race!avoiding}; we call it a
+\emph{concurrent object}\index{concurrent object}.  Reasoning about
+correctness will (mostly) involve reasoning about a single concurrent object
+at a time: we can persuade ourselves that a concurrent object is correct by
+considering it in isolation.  Code outside that object can use it without
+worrying about how it is implemented.
 
 We will see this idea of encapsulation a lot later in the book.  We will
 encapsulate a datatype---such as a queue or a mapping---inside an object that
@@ -108,12 +108,12 @@ code to use these is  trivial.
 %%%%%
 
 An implementation of |BagOfTasks| using message passing is in
-Figure~\ref{fig:bagOfTasksObject}.  This contains a server thread that sends
-|Task|s on the private |toWorkers| channel.  Once all proper tasks have been
-sent, it sends |null| multiple times, once for each worker.  A worker can
-obtain a task (either a proper task or |null|) by receiving on |toWorkers|.
-Note that |toWorkers| is a private channel within the object: this ensures
-that client code can interact with the object only as intended.
+Figure~\ref{fig:bagOfTasksObject}.  This contains a server\index{server}
+thread that sends |Task|s on the private |toWorkers| channel.  Once all proper
+tasks have been sent, it sends |null| multiple times, once for each worker.  A
+worker can obtain a task (either a proper task or |null|) by receiving on
+|toWorkers|.  Note that |toWorkers| is a private channel within the object:
+this ensures that client code can interact with the object only as intended.
 
 %%%%%
 

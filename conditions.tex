@@ -38,9 +38,9 @@ to recheck the property.  Even when this is not the case, it is normally a
 good idea to assert the property, as a form of documentation, but also to
 catch any behaviours you hadn't thought about.
 
-Designing synchronisation objects, in particular, can be tricky.  Be clear
-about the order in which steps should be taken (the choreography), for
-example, the order of
+Designing synchronisation objects\index{synchronisation object}, in
+particular, can be tricky.  Be clear about the order in which steps should be
+taken (the choreography), for example, the order of
 %% reads and writes of shared variables, and
 signals between threads.  It is often best to enforce a fixed order, rather
 than allowing multiple different orders: it means less to think about.  It is
@@ -63,7 +63,8 @@ Java provides implementations of the interface
 |java.|\linebreak[1]|util.|\linebreak[1]|concurrent.|\linebreak[1]|locks.Condition|,
 and C++ provides |condition_variable|s.
 %
-Note that both of the above may suffer from spurious wakeups: a thread may
+Note that both of the above may suffer from spurious wakeups\index{spurious
+wakeup} : a thread may
 resume after waiting, without having received a signal!  (We will discuss
 spurious wakeups in the context of JVM monitors in
 Chapter~\ref{chap:JVMMonitors}.) 

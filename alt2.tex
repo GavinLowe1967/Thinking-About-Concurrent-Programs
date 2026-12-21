@@ -284,12 +284,13 @@ Logging is a general technique that can help with debugging.  However, there
 is a wrinkle concerning its usage.
 %
 Internally, each thread uses its own thread-local log, to avoid race
-conditions, and for efficiency.  This is why the |log| operation takes the
-thread's identity as a parameter: to identify the relevant thread-local log to
-use.  Different threads should use different identities, in the relevant
-range.  Each logged value is stored in the relevant thread-local log, together
-with a timestamp (more precisely, the time elapsed since the |Log| object was
-created, to avoid problems with timestamp wrap-around).
+conditions\index{race!avoiding}, and for efficiency.  This is why the |log|
+operation takes the thread's identity as a parameter: to identify the relevant
+thread-local log to use.  Different threads should use different identities,
+in the relevant range.  Each logged value is stored in the relevant
+thread-local log, together with a timestamp (more precisely, the time elapsed
+since the |Log| object was created, to avoid problems with timestamp
+wrap-around).
 %
 The |get| operation merges the thread-local logs according to
 timestamps.

@@ -48,6 +48,7 @@ Chapter 12: Semaphores:
 Exercises: 2+6
 
 Chapter 13, Conclusions
+** Re-read
 - Summary: concurrent datatypes; coordination between threads (barriers);
   testing; message passing vs. locking.
 - Lock-free datatypes, atomics, CAS

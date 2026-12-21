@@ -215,13 +215,13 @@ the channel |shutDownChan|.
 %%%%%
 
 A server thread is forked as part of the construction of the |RAServer1|
-object. 
-The server (Figure~\ref{fig:RAServer1-2}) keeps track of the resources that are
-currently free in an array \SCALA{free}.  Note that |free| is declared as a
-local variable within the definition of~|server|.  This ensures that only the
-server has access to |free|, which avoids race conditions. This also clarifies
-the intended use of~|free|: if we had declared it as an object variable, it
-would have been less clear, as it would look like a shared variable.
+object.  The server (Figure~\ref{fig:RAServer1-2}) keeps track of the
+resources that are currently free in an array \SCALA{free}.  Note that |free|
+is declared as a local variable within the definition of~|server|.  This
+ensures that only the server has access to |free|, which avoids race
+conditions\index{race!avoiding}. This also clarifies the intended use
+of~|free|: if we had declared it as an object variable, it would have been
+less clear, as it would look like a shared variable.
 
 The main loop is defined using a |serve| with a boolean guard |!done|, so it
 will terminate when |done| is true.  On each iteration, it is willing to

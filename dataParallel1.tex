@@ -1,6 +1,9 @@
-In this chapter we will study a particular style of data
-parallel\index{synchronous data parallel} programming where the threads
-proceed \emph{synchronously}.  The program proceeds in
+In this chapter we  study a pattern known as \emph{synchronous concurrent
+programming}\index{synchronous concurrent programming}.  
+%%  particular style of data
+%% parallel\index{synchronous data parallel} programming where the threads
+%% proceed \emph{synchronously}.  
+The program proceeds in
 \emph{rounds}\index{rounds}; in each round, each thread performs some
 computation.  However, at the end of each round, each thread needs to wait for
 the other threads to finish that round before they all proceed to the next:
@@ -8,10 +11,11 @@ this requires a synchronisation\index{synchronisation} of all the threads.
 
 %%%%%
 
-Typically, each thread will operate on one section of the data, but  may
-need to read data updated by other threads.  The synchronisation can be used
-to ensure that one thread obtains the updates to the data made by other
-threads on the previous round.
+This pattern is typically used in data parallel programs\index{data parallel}.
+Each thread operates on one section of the data, but may need to read data
+updated by other threads.  The synchronisation can be used to ensure that one
+thread obtains the updates to the data made by other threads on the previous
+round.
 
 The data can be distributed between threads by two different techniques.
 %
@@ -259,13 +263,14 @@ our implementation allows these operations to happen in either order, the
 results will be nondeterministic: the update to |b1| might depend on either
 the previous or the new position of~|b|.
 
-To avoid such a race, we arrange for a barrier synchronisation after all the
-threads have finished the calls to |updateVel|, but before any call to |move|.
-That means that each call to |updateVel| will depend on the previous positions
-of the bodies, as in the sequential program.  Two calls to |updateVel| on
-different bodies may happen in either order; but these operations do not
-produce a race.  And likewise two calls to |move| on different bodies may
-happen in either order; but these again do not produce a race.
+To avoid such a race\index{race!avoiding}, we arrange for a barrier
+synchronisation after all the threads have finished the calls to |updateVel|,
+but before any call to |move|.  That means that each call to |updateVel| will
+depend on the previous positions of the bodies, as in the sequential program.
+Two calls to |updateVel| on different bodies may happen in either order; but
+these operations do not produce a race.  And likewise two calls to |move| on
+different bodies may happen in either order; but these again do not produce a
+race.
 
 The resulting concurrent simulation is in
 Figure~\ref{fig:ConcurrentSimulation}.  The threads perform two barrier

@@ -1,10 +1,10 @@
-A semaphore\index{semaphore} is an important synchronisation tool.  The idea
-(and name) is inspired by railway signalling, where a flag is raised to
-indicate that the track ahead can be entered, or lowered to indicate that the
-track ahead is occupied.  A train arriving at the section of track waits until
-the flag is up, enters the section, and the flag is lowered again.  When the
-train leaves the section of track, the flag is raised.  Thus the track is used
-under mutual exclusion.
+A semaphore\index{semaphore} is an important tool for coordinating concurrent
+programs.  The idea (and name) is inspired by railway signalling, where a flag
+is raised to indicate that the track ahead can be entered, or lowered to
+indicate that the track ahead is occupied.  A train arriving at the section of
+track waits until the flag is up, enters the section, and the flag is lowered
+again.  When the train leaves the section of track, the flag is raised.  Thus
+the track is used under mutual exclusion.
 
 A semaphore, from class |Semaphore|\SCLIndex{Semaphore}, has two
 states, \emph{up} and \emph{down}.  It has two operations: 

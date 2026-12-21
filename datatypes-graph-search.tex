@@ -175,11 +175,11 @@ conditions.  However, it is worth noting this requirement.
 If a path is found, we need to arrange for that path to be returned. However,
 if two threads each find a path, we need to return just one of them: it would
 be a mistake for each such thread to write its path into a shared variable, as
-this would be a race.  Instead, we use a coordinator thread: if a worker
-thread finds a path, it sends it to the coordinator on a channel~|pathFound|,
-which writes it into an object variable.  We also need to ensure the other
-threads terminate, and the queue is shut down; the coordinator will also be
-responsible for these aspects.
+this would be a race\index{race!avoiding}.  Instead, we use a coordinator
+thread: if a worker thread finds a path, it sends it to the coordinator on a
+channel~|pathFound|, which writes it into an object variable.  We also need to
+ensure the other threads terminate, and the queue is shut down; the
+coordinator will also be responsible for these aspects.
 
 Figure~\ref{fig:graph-search-conc} gives the concurrent implementation.  The
 implementation again treats the case that the start node is also a target node

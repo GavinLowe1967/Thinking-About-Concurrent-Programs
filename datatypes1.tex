@@ -33,21 +33,21 @@ We investigate these ideas in this chapter.  Most of the examples are based
 around concurrent queues; exercises at the end of the chapter ask you to adapt
 the techniques to concurrent stacks.
 
-We start with a straightforward implementation of a total queue using a server
-thread: a dequeue operation returns a special value to indicate that the queue
-is empty.  We then ask what it means for such a concurrent datatype to be
-correct.  The standard answer is a property called \emph{linearizability}: we
-define this property, and show how it can be tested for.  We then implement a
-partial queue using a server: a dequeue operation blocks when the queue is
-empty; we show how to adapt the linearizability test to this case.  An issue
-with this implementation is that if the queue is empty and all the client
-threads are attempting to dequeue, the system deadlocks\index{deadlock}.  We
-adapt the implementation to detect this case, and for all the clients to
-return an appropriate value.  Finally, we use such a concurrent queue to
-implement a concurrent graph search in approximate breadth-first order: much
-of the definition of a worker thread is the same as for a sequential search,
-because the concurrent queue is responsible for managing much of the
-concurrency.
+We start with a straightforward implementation of a total queue using a
+server\index{server} thread: a dequeue operation returns a special value to
+indicate that the queue is empty.  We then ask what it means for such a
+concurrent datatype to be correct.  The standard answer is a property
+called \emph{linearizability}: we define this property, and show how it can be
+tested for.  We then implement a partial queue using a server: a dequeue
+operation blocks when the queue is empty; we show how to adapt the
+linearizability test to this case.  An issue with this implementation is that
+if the queue is empty and all the client threads are attempting to dequeue,
+the system deadlocks\index{deadlock}.  We adapt the implementation to detect
+this case, and for all the clients to return an appropriate value.  Finally,
+we use such a concurrent queue to implement a concurrent graph search in
+approximate breadth-first order: much of the definition of a worker thread is
+the same as for a sequential search, because the concurrent queue is
+responsible for managing much of the concurrency.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

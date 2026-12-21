@@ -127,12 +127,13 @@ to be the point at which the relevant |next| field is updated: this is a point
 at which the value is added to or removed from the list.
 
 When a thread~$t$ updates |p.next|, to insert or delete a node, $t$ should
-have~|p| locked.  Otherwise there is an obvious race condition: two threads
-could update |p.next| concurrently, and one of those updates would be lost.
-Also, $t$ should lock~|p| before reading its |next| field, to avoid races.
-Further, when deleting a node~|n|, thread~$t$ should first lock~|n| and read
-its |next| field: otherwise, another thread could update |n.next| after~$t$
-has read it, and that latter update would be lost.
+have~|p| locked.  Otherwise there is an obvious race
+condition\index{race!avoiding}: two threads could update |p.next|
+concurrently, and one of those updates would be lost.  Also, $t$ should
+lock~|p| before reading its |next| field, to avoid races.  Further, when
+deleting a node~|n|, thread~$t$ should first lock~|n| and read its |next|
+field: otherwise, another thread could update |n.next| after~$t$ has read it,
+and that latter update would be lost.
 
 It is also necessary to perform locking while traversing the list, searching
 for the relevant node.  If not it is possible for a thread~$t$ to find the

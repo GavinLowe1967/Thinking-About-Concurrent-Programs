@@ -100,8 +100,8 @@ repeating code; each of our implementations will extend this trait.)
 Most of the work is done by the function |qsort(l, r)|, which sorts the
 segment $\sm a\interval{\sm l}{\sm r}$.  If the interval contains at most one
 element, then it is already sorted.  Otherwise, the function calls partition,
-and then recursively sorts the two subintervals.  The main |sort| function
-calls |qsort| on the whole array.
+and then recursively sorts the two subintervals\index{recursive parallelism}.
+The main |sort| function calls |qsort| on the whole array.
 
 \begin{instruction}
 Make sure you understand the code in Figure~\ref{fig:quicksort-seq}.

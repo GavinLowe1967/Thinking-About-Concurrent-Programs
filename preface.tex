@@ -35,7 +35,7 @@ Writing a correct concurrent program requires some concurrency
 primitives\index{concurrency primitive}
 provided by the programming language or a concurrency library.  We will study
 four such concurrency primitives, or paradigms, in this book: \emph{message
-  passing}, \emph{synchronous parallel programming}, \emph{monitors}, and
+  passing}, \emph{synchronous concurrent programming}, \emph{monitors}, and
 \emph{semaphores}.
 
 We start with message passing\index{message passing} because it is, in my
@@ -85,10 +85,10 @@ chapters, we also implement them using monitors and semaphores.
 %% the same as they would in a corresponding sequential program.
 
 We study \emph{synchronous concurrent programming}\index{synchronous
-  concurrent programming} in Chapter~\ref{chap:dataParallel}.  The idea is
+concurrent programming} in Chapter~\ref{chap:dataParallel}.  The idea is
 that a parallel computation proceeds in rounds.  On each round, each thread
 operates on some of the data.  However, a mechanism, known as a \emph{barrier
-  synchronisation}\index{barrier synchronisation}, is needed to synchronise
+synchronisation}\index{barrier synchronisation}, is needed to synchronise
 the threads: at the end of each round, each thread should wait until all
 threads have finished that round before proceeding to the next.
 

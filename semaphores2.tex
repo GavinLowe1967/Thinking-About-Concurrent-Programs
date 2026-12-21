@@ -50,9 +50,9 @@ By contrast, if a signal is performed on a condition when no thread is
 waiting, then the signal is lost: in such cases, it is normally necessary to
 use the condition in combination with a boolean variable.
 
-Two threads can synchronise using a pair of signalling semaphores: each
-signals to the other when it reaches the synchronisation point; neither
-proceeds until it has received the signal from the other.
+Two threads can synchronise\index{synchronisation} using a pair of signalling
+semaphores: each signals to the other when it reaches the synchronisation
+point; neither proceeds until it has received the signal from the other.
 \begin{scala}
   val signal1 = new SignallingSemaphore; val signal2 = new SignallingSemaphore
   def t1 = thread{ ...; signal1.up(); signal2.down(); ... }
@@ -133,8 +133,8 @@ signalling semaphore |nonEmptyS|.  When a subsequent |enqueue| signals on
 this semaphore, it will indicate that the queue is now nonempty (in fact,
 that the queue contains precisely one element), and the |dequeue| can proceed.
 %
-In addition, we have to protect the shared variables from  race conditions.  We
-use a |MutexSemaphore| |mutex| for this. 
+In addition, we have to protect the shared variables from race conditions.  We
+use a |MutexSemaphore| |mutex| for this.\index{race!avoiding}
 %
 When an |enqueue| finishes, it will either (1)~signal on |nonEmptyS| to a
 waiting |dequeue| if there is one (and leave the mutex down), or (2)~lift the

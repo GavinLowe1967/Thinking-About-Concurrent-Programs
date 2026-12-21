@@ -16,9 +16,10 @@ the chair; otherwise, he goes back to sleep.
 %%%%%
 
 
-We will implement a synchronisation object to solve this synchronization
-problem.  The synchronisation object will extend the trait |BarberT| in
-Figure~\ref{fig:BarberT}, with the following operations:
+We will implement a synchronisation object\index{synchronisation
+object!examples} to solve this synchronization problem.  The synchronisation
+object will extend the trait |BarberT| in Figure~\ref{fig:BarberT}, with the
+following operations:
 %
 \begin{description}
 \item[{\scalastyle getNextCustomer}:]
@@ -123,6 +124,7 @@ class Sync{
 \caption{Class to mediate synchronisations between threads of type $A$ and a
   single thread of type~$B$.}
 \label{fig:barber-Sync}
+\index{synchronisation object!examples}
 \end{figure}
 
 %%%%%
