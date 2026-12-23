@@ -33,9 +33,10 @@ subclass of |Stopped| in Chapter~\ref{chap:alts}.)
 Threads should normally catch such exceptions (see
 Appendix~\ref{sec:scala-misc}), and then do the right thing.  For a receiver,
 if the closing represents the end of the data stream, then typically the
-thread should terminate.  But if the thread is part of a larger network, such
-as a pipeline, then typically the thread should first close channels to other
-components, to signal to the next component in line that the stream is closed.
+thread should terminate\index{termination}.  But if the thread is part of a
+larger network, such as a pipeline, then typically the thread should first
+close channels to other components, to signal to the next component in line
+that the stream is closed.
 
 %% If such closing is possible, the thread should handle it appropriately,
 %% normally closing its channels to pass the message on. 
@@ -97,8 +98,8 @@ behaves much like
 \begin{scala}
   while(guard){ <command> }
 \end{scala}
-but terminates cleanly if \SCALA{<command>} throws a \SCALA{Stopped}
-exception.
+but terminates\index{termination} cleanly if \SCALA{<command>} throws a
+\SCALA{Stopped} exception.
 
 %%%%%%%%%%
 
@@ -198,8 +199,8 @@ Appendix~\ref{sec:scala-misc}.  In fact, the parentheses around that test
 aren't necessary.)
 
 \begin{instruction}
-Make sure you understand how the termination signal is propagated through the
-system. 
+Make sure you understand how the termination\index{termination} signal is
+propagated through the system.
 \end{instruction}
 %\medskip
 

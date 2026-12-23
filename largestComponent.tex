@@ -130,10 +130,10 @@ calculated on the previous round and the current round, respectively.  The
 function |stage1(id, start, end)| defines a worker with identity~|id|,
 responsible for rows $\interval{\sm{start}}{\sm{end}}$.  The definition
 follows a very similar style to the shared-variable Jacobi iteration program.
-A combining barrier is used to support termination when no thread sees any
-change to its indexes.  An initial barrier synchronisation is used after each
-thread initialises its indexes, but before the main calculation begins.  The
-function returns the resulting indexes.
+A combining barrier is used to support termination\index{termination} when no
+thread sees any change to its indexes.  An initial barrier synchronisation is
+used after each thread initialises its indexes, but before the main
+calculation begins.  The function returns the resulting indexes.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -416,13 +416,13 @@ approach.  An alternative approach, which might be more efficient, would be to
 convert each map into a list of (|Index|, count) pairs, and then to preform a
 list-merge at each stage.
 
-A note about testing.  The obvious way to test this algorithm is to produce a
-corresponding sequential algorithm, run both algorithms on the same input, and
-to check that they produce the same results.  However, this can go wrong if
-there are two largest connected components, of the same size: the two
-algorithms might return the indexes of different components.  My approach is
-to have the sequential algorithm produce a map from |Index|es to counts,
-and then to check that the concurrent result is compatible with this.
+A note about testing\index{testing}.  The obvious way to test this algorithm
+is to produce a corresponding sequential algorithm, run both algorithms on the
+same input, and to check that they produce the same results.  However, this
+can go wrong if there are two largest connected components, of the same size:
+the two algorithms might return the indexes of different components.  My
+approach is to have the sequential algorithm produce a map from |Index|es to
+counts, and then to check that the concurrent result is compatible with this.
 
 %%%%%
 

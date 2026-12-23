@@ -11,14 +11,14 @@
 
 \section{Summary}
 
-In this chapter we have studied a data parallel problem\index{data
-parallel}.  The approach to such problems is to split the input data
-between different worker threads, and to combine the results together.  
+In this chapter we have studied a data parallel problem\index{data parallel}.
+The approach to such problems is to split the input data between different
+worker threads\index{worker thread}, and to combine the results together.
 %% Many compute-intensive problems fall into this class, so it is a very
 %% useful pattern.  It requires that there are meaningful ways to split the
 %% data between workers, and to combine the results efficiently.
 
-We arranged for a controller thread to distribute tasks to workers, using two
+We arranged for a controller\index{controller} thread to distribute tasks to workers, using two
 different approaches.  In the first approach, the controller sent each worker
 a single task.  (In fact, in this case we could have included the task as a
 parameter of the |worker| function; but we wanted to illustrate this technique

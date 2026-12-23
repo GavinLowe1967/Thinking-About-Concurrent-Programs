@@ -263,12 +263,13 @@ Study the details of the implementation.
 
 Figure~\ref{fig:BagOfTasksLock} gives another example, namely an
 implementation of the bag-of-tasks object\index{bag of tasks} (see
-Figure~\ref{fig:BoT-interfaces}) from the trapezium rule example, using a
-lock.  (Exercise~\ref{ex:summer-monitor} asks you to implement the other
-concurrent object from that example.)  Recall that objects of the |BagOfTasks|
-trait provide an operation |getTask| that returns a |Task| (a four-tuple), or
-the value |null| if there are no further |Task|s to perform.  The object
-maintains a variable~|i| representing the number of tasks issued so far.
+Figure~\ref{fig:BoT-interfaces}) from the trapezium rule\index{trapezium rule}
+example, using a lock.  (Exercise~\ref{ex:summer-monitor} asks you to
+implement the other concurrent object from that example.)  Recall that objects
+of the |BagOfTasks| trait provide an operation |getTask| that returns a |Task|
+(a four-tuple), or the value |null| if there are no further |Task|s to
+perform.  The object maintains a variable~|i| representing the number of tasks
+issued so far.
 
 %%%%%
 

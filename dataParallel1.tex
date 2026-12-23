@@ -116,11 +116,11 @@ are not allowed to break this property.
 In this section we illustrate this style of synchronous programming by
 implementing a concurrent simulation of astronomical bodies, such as stars,
 planets and moons, moving relative to one another under gravity.  Each
-concurrent worker will be responsible for updating the state of some of the
-bodies in each step of the simulation (we expect there to be many more bodies
-than workers).  However, each worker will need to read the states of all of
-the bodies.  We will use barrier synchronisations to coordinate the threads
-and to avoid races.
+concurrent worker\index{worker thread} will be responsible for updating the
+state of some of the bodies in each step of the simulation (we expect there to
+be many more bodies than workers).  However, each worker will need to read the
+states of all of the bodies.  We will use barrier synchronisations to
+coordinate the threads and to avoid races.
 
 We will need to record the position and velocity of each astronomical body.
 Each of these is a vector in three-dimensional space.  The support class

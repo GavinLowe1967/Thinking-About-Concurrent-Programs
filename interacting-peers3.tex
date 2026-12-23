@@ -123,7 +123,8 @@ a node then receives back its own temporary identity, it must be the only
 active node, and so becomes the leader.  It passes a negative value round the
 ring to signal to the other nodes that the protocol is complete (this is why
 we assumed non-negative identities; an alternative would be to change the type
-of the channels, and to use a different subtype for the termination messages).
+of the channels, and to use a different subtype for the termination
+messages).\index{termination}
 
 If there are more than two active nodes, each temporary identity is passed
 forward to two other active nodes: thus each active node sees the temporary
@@ -150,15 +151,15 @@ identity, it must indeed be the only active node, and its temporary identity
 is the maximum of the initial identities.  Hence, if the protocol terminates,
 a single node returns |true|.
 
-We now show that the protocol does indeed terminate (a liveness
-property\index{liveness}), and justify the earlier claim about the number of
-messages.  Consider a particular round, other than the final round; and
-consider three consecutive active nodes, $n_0$, $n_1$ and~$n_2$, in downstream
-order, with temporary identities $tid_0$, $tid_1$ and~$tid_2$, respectively.
-Suppose $n_2$ remains active after this round; then we must have $tid_1 >
-tid_0$ (since these values instantiate $n_2$'s |x| and |y| variables).  But
-$n_1$ receives $tid_0$ for its |x| variable, and $tid_1$ was its previous
-temporary identity, so $n_1$ becomes a relayer.
+We now show that the protocol does indeed terminate\index{termination} (a
+liveness property\index{liveness}), and justify the earlier claim about the
+number of messages.  Consider a particular round, other than the final round;
+and consider three consecutive active nodes, $n_0$, $n_1$ and~$n_2$, in
+downstream order, with temporary identities $tid_0$, $tid_1$ and~$tid_2$,
+respectively.  Suppose $n_2$ remains active after this round; then we must
+have $tid_1 > tid_0$ (since these values instantiate $n_2$'s |x| and |y|
+variables).  But $n_1$ receives $tid_0$ for its |x| variable, and $tid_1$ was
+its previous temporary identity, so $n_1$ becomes a relayer.
 
 Hence, in each round (except the final round), out of any two consecutive
 active nodes, at least one becomes a relayer.  This means that the number of

@@ -118,9 +118,10 @@ wakeup.
 Study the details of the implementation.
 \end{instruction}
 
-One way to test this implementation is to have a shared counter, and to
-arrange for threads to increment or decrement the counter, protected by
-a |Lock|; at the end, we can check that the counter holds the expected value.
+One way to test\index{testing} this implementation is to have a shared
+counter, and to arrange for threads to increment or decrement the counter,
+protected by a |Lock|; at the end, we can check that the counter holds the
+expected value.
 
 Alternatively, we can test the lock for linearizability, by considering a lock
 to be a datatype with two states, {locked} and {unlocked}.  We can arrange for

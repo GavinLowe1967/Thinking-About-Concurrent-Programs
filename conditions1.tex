@@ -46,8 +46,8 @@ signals, that signal is received by the thread that has been waiting longest.
 There is also a timed version of the |await| operation.  The operation
 |awaitNanos(nanos)|\SCLIndex{awaitNanos}, where |nanos| is a |Long|, waits for
 at most |nanos|~ns.  It returns a boolean that indicates if a signal was
-received.  This operation can be used to implement timeouts; but we will not
-use it subsequently in this book.
+received.  This operation can be used to implement timeouts\index{timeout};
+but we will not use it subsequently in this book.
 
 In Figure~\ref{fig:thread-states} we gave a diagram describing different
 states that a thread can be in.  Figure~\ref{fig:thread-states-2} augments

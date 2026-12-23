@@ -118,10 +118,11 @@ positives.
 The function |doTest(resourceServer)| (Figure~\ref{fig:RATest-2}) performs a
 single test on |resourceServer|.  This runs |numClients| clients, sharing a
 log.  It uses the |checkLog| function (described below) to check whether the
-log represents a correct execution.  Finally, it shuts down |resourceServer|, to
-terminate the server thread: this is necessary when we perform many tests on
-different |RAServer| objects; if we did not do this, we would end up with many
-server threads still running, which would consume system resources.
+log represents a correct execution.  Finally, it shuts down |resourceServer|,
+to terminate\index{termination} the server thread: this is necessary when we
+perform many tests on different |RAServer| objects; if we did not do this, we
+would end up with many server threads still running, which would consume
+system resources.
 
 The |checkLog| function traverses the log, keeping track (in array~|held|) of
 which resources are currently held by threads.  If it finds that a resource
@@ -299,11 +300,11 @@ deadlock\index{deadlock} if all resources are allocated, and all clients are
 requesting more.  There is no good solution to this problem: sometimes there
 are simply insufficient resources available.
 
-The possibility of deadlock also has implications for testing.  We want a
-testing harness that can run unsupervised, maybe for a long time, without
-deadlocking.  To achieve this, we need to ensure that the clients never
-request so many resources that the system deadlocks; but we do need to ensure
-that the tests cover cases where all the resources are allocated.
+The possibility of deadlock also has implications for testing\index{testing}.
+We want a testing harness that can run unsupervised, maybe for a long time,
+without deadlocking.  To achieve this, we need to ensure that the clients
+never request so many resources that the system deadlocks; but we do need to
+ensure that the tests cover cases where all the resources are allocated.
 
 My approach is to arrange that each client in the testing harness holds at
 most two resources, and when it does hold two, to return one on the next

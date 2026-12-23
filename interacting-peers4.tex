@@ -197,7 +197,7 @@ be returned subsequently.
 It is possible that the graph is not connected, in which case nodes that are
 not reachable from node~|0| will still be waiting at line~\ref{line:waiting}
 to receive a |Start| message.  Node~|0| closes all the channels
-(line~\ref{line:close}) to allow the threads to terminate. 
+(line~\ref{line:close}) to allow the threads to terminate.\index{termination} 
 
 As a small optimisation, any node that has no neighbours shortcuts most of the
 code.
@@ -271,6 +271,7 @@ variable.
 \end{scala}
 \caption{Testing the spanning code example.}
 \label{fig:spanning-tree-test}
+\index{testing}
 \end{figure}
 
     %% // Count number reached.

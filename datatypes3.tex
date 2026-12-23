@@ -324,9 +324,9 @@ Figure~\ref{fig:RALinTest-1} gives the type |SeqAlloc| of sequential
 specification objects.  These objects use a bitmap |free| to record the free
 resources.  The default equality test on such objects would be reference
 equality (see Appendix~\ref{sec:scala-misc}).  We therefore override this
-definition to define equality as value equality of the bitmaps.  We also
-override the hash code, effectively converting the bitmap into a binary
-number.
+definition to define equality as value equality\index{value equality} of the
+bitmaps.  We also override the hash code, effectively converting the bitmap
+into a binary number.
 %
 The helper function |update| produces a new |SeqAlloc| object, updating the
 bitmap in one location: recall that the specification object needs to be

@@ -111,7 +111,7 @@ Suppose no branch of the alt is feasible, which means that for every branch,
 either the guard is false or the port is closed.  Then the alt will throw an
 |AltAbort| exception, which the |repeat| will catch.  Thus the above construct
 will repeatedly execute the alt until all branches become infeasible, at which
-point it terminates cleanly.
+point it terminates\index{termination} cleanly.
 
 % (or one of the |f|$_i$ throws a |Stopped| exception).
 

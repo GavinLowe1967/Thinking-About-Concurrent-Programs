@@ -128,13 +128,14 @@ the worker will partition it, and then return to the bag two subtasks
 corresponding to the two subintervals.  Once these subtasks are completed, the
 interval $\sm a\interval{\sm l}{\sm r}$ will be sorted.
 
-We need to think about termination.  The whole array will be sorted when the
-bag is holding no tasks, and no worker is working on a task.  Thus the server
-implementing the bag needs to keep track of how many workers are working on
-tasks.  It can increment this count when it issues a task, and can decrement
-the count when a worker returns two subtasks.  However, when a worker receives
-a task containing at most one element, the worker will return no subtasks, so
-it needs a different way to indicate that the task is complete.
+We need to think about termination\index{termination}.  The whole array will
+be sorted when the bag is holding no tasks, and no worker is working on a
+task.  Thus the server implementing the bag needs to keep track of how many
+workers are working on tasks.  It can increment this count when it issues a
+task, and can decrement the count when a worker returns two subtasks.
+However, when a worker receives a task containing at most one element, the
+worker will return no subtasks, so it needs a different way to indicate that
+the task is complete.
 
 We encapsulate\index{encapsulation} the bag of tasks in an object~|Bag|, as in
 Figure~\ref{fig:quicksort-bag-1}.  The operation |get| allows a worker to get

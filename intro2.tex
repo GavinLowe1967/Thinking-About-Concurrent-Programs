@@ -68,10 +68,10 @@ line~\ref{line:system} defines |system| to be the parallel composition of~|t1|
 and~|t2|.
 
 If |p| is a |ThreadGroup|, then |run(p)| or |p.run|\SCLIndex{run} runs~|p|.  A
-parallel composition terminates when all components have terminated.  Thus the
-|main| function at line~\ref{line:main} runs |system|, i.e.,~it runs |t1|
-and~|t2| in parallel; when both have terminated, it prints the final value
-of~|x|.
+parallel composition terminates\index{termination} when all components have
+terminated.  Thus the |main| function at line~\ref{line:main} runs |system|,
+i.e.,~it runs |t1| and~|t2| in parallel; when both have terminated, it prints
+the final value of~|x|.
 
 You might expect that the increments and decrements cancel out, so that the
 program always prints~|0|.  In fact, the program can give any result between

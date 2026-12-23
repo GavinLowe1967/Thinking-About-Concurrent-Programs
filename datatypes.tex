@@ -25,11 +25,12 @@ datatype is being used concurrently.
 We have seen examples based around concurrent queues.  Exercises ask you to
 adapt these techniques to concurrent stacks.
 
-A concurrent datatype can be either total or partial.  In a total datatype,
-each operation can take place in any state.  This sometimes requires some
-thought concerning the operation's interface, for example returning a special
-value when a natural precondition isn't satisfied.  By contrast, in a partial
-datatype, an operation blocks when its precondition does not hold.
+A concurrent datatype can be either total or partial\index{partial datatype}.
+In a total datatype\index{total datatype}, each operation can take place in
+any state.  This sometimes requires some thought concerning the operation's
+interface, for example returning a special value when a natural precondition
+isn't satisfied.  By contrast, in a partial datatype\index{partial datatype},
+an operation blocks when its precondition does not hold.
 
 The concept of linearization captures the correctness of a concurrent
 datatype.  Operation executions should appear to take place in a one-at-a-time
@@ -46,10 +47,11 @@ tester to capture preconditions for partial operations.
 
 We illustrated the use of concurrent datatypes by implementing a graph search
 that followed approximate breadth-first order.  We needed to adapt the
-implementation of a partial queue so that it detects the termination case
-where the queue is empty and all workers are attempting to dequeue.  The code
-for each worker was then rather similar to that for the corresponding
-sequential algorithm, although ensuring termination required a bit of work.
+implementation of a partial queue so that it detects the
+termination\index{termination} case where the queue is empty and all workers
+are attempting to dequeue.  The code for each worker was then rather similar
+to that for the corresponding sequential algorithm, although ensuring
+termination required a bit of work.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

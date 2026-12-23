@@ -142,10 +142,10 @@ We now consider a concurrent algorithm.  Each worker thread behaves very much
 as in the main loop of the sequential algorithm.
 
 The workers share a concurrent queue, in particular a
-|Terminating|\-|Partial|\-|Queue|.  If the graph has no reachable
-target node, eventually the system will get into a state where the queue is
-empty and all threads are attempting to dequeue, and so each |dequeue| will
-return |None|: this will allow the system to terminate.
+|Terminating|\-|Partial|\-|Queue|\index{terminating partial queue}.  If the
+graph has no reachable target node, eventually the system will get into a
+state where the queue is empty and all threads are attempting to dequeue, and
+so each |dequeue| will return |None|: this will allow the system to terminate.
 
 The workers also share a set of nodes that have already been seen.  It would
 be a mistake to use a standard sequential set implementation, such as a
@@ -252,9 +252,9 @@ If the controller receives a path from a worker, it writes it to the variable
 attempted receive to throw a |Closed| exception; the |attempt| construct
 catches this.  The controller then shuts down the queue: if it did indeed
 receive a path, this will cause the other workers to terminate.  It also shuts
-down the |seen| set, to allow its server to terminate.  In addition, it closes
-|pathFound|: this is necessary in the case that a second worker thread has
-found a solution and it trying to send it to the controller.
+down the |seen| set, to allow its server to terminate\index{termination}.  In
+addition, it closes |pathFound|: this is necessary in the case that a second
+worker thread has found a solution and it trying to send it to the controller.
 
 The workers and the controller are run in parallel.  When the system
 terminates, the value in |result| is returned.

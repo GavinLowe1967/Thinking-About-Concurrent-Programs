@@ -224,14 +224,14 @@ of~|free|: if we had declared it as an object variable, it would have been
 less clear, as it would look like a shared variable.
 
 The main loop is defined using a |serve| with a boolean guard |!done|, so it
-will terminate when |done| is true.  On each iteration, it is willing to
-receive a message on any of its input channels.  If it receives a request for
-a resource from client~|c|, it performs a straightforward search through
-|free|, and returns a suitable reply to~|c|, updating |free| if appropriate.
-If it receives a returned resource, is simply updates |free| to mark that
-resource as free.  If it receives a shutdown message, it sets |done| to true
-to exit the loop, at which point it closes its input channels to signal to
-clients, and terminates.
+will terminate\index{termination} when |done| is true.  On each iteration, it
+is willing to receive a message on any of its input channels.  If it receives
+a request for a resource from client~|c|, it performs a straightforward search
+through |free|, and returns a suitable reply to~|c|, updating |free| if
+appropriate.  If it receives a returned resource, is simply updates |free| to
+mark that resource as free.  If it receives a shutdown message, it sets |done|
+to true to exit the loop, at which point it closes its input channels to
+signal to clients, and terminates.
 
 \begin{instruction}
 Study the details of the implementation. 

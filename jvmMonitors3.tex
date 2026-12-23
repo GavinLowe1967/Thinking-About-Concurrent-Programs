@@ -189,12 +189,13 @@ A return value of |Some(y)| will indicate that the thread has successfully
 exchanged with another thread and obtained~|y|; a return value of |None| will
 indicate that the exchange failed. 
 
-In order to implement the timeout, we will need another form of the |wait|
-operation.  The operation |wait(delay)| is like a standard |wait()|, except if
-it doesn't receive a signal, it will timeout after |delay| milliseconds (ms).
-In each case, the thread needs to then wait to reobtain the lock on the
-monitor.  The client code is responsible for working out whether it received a
-signal or not.
+In order to implement the timeout\index{timeout}, we will need another form of
+the |wait| operation.  The operation
+|wait(delay)|\index{wait@\SCALA{wait}}\ScalaIndex{wait} is like a standard
+|wait()|, except if it doesn't receive a signal, it will timeout after |delay|
+milliseconds (ms).  In each case, the thread needs to then wait to reobtain
+the lock on the monitor.  The client code is responsible for working out
+whether it received a signal or not.
 
 There is another version, |wait(millis, nanos)|, which waits for |millis|
 milliseconds and |nanos| nanoseconds (ns); equivalently, it waits for

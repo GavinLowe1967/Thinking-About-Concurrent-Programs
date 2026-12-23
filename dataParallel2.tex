@@ -52,9 +52,9 @@ because of the use of barrier synchronisations.  This allows thread~|me| to
 calculate $\sum \sm a\revint{\sm{me}-2 \times \sm{gap}}{\sm{me}}$, to maintain
 the above invariant.
 
-The program will terminate when $\sm{gap} \ge \sm n$.  At this point,
-$\sm{gap} > \sm{me}$ for each thread~|me|, so, as noted above, each thread has
-calculated the desired prefix sum. 
+The program will terminate\index{termination} when $\sm{gap} \ge \sm n$.  At
+this point, $\sm{gap} > \sm{me}$ for each thread~|me|, so, as noted above,
+each thread has calculated the desired prefix sum.
 
 
 The program is in Figure~\ref{fig:PrefixSums}.  This uses a barrier

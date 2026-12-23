@@ -1,8 +1,9 @@
 \begin{question}
 \def\integral#1#2{\int_{#1}^{#2} f(x)\,\mbox{d}x} 
 %
-Recall the trapezium rule, used for estimating integrals, from Chapter~\ref{chap:trapezium}.  \emph{Adaptive quadrature} is an
-alternative approach that proceeds as follows.  In order to calculate
+Recall the trapezium rule\index{trapezium rule}, used for estimating
+integrals, from Chapter~\ref{chap:trapezium}.  \emph{Adaptive quadrature} is
+an alternative approach that proceeds as follows.  In order to calculate
 $\integral{a}{b}$, first compute the midpoint $mid = (a+b)/2$.  Then estimate
 three integrals, $\integral{a}{mid}$, $\integral{mid}{b}$ and
 $\integral{a}{b}$, each using the trapezium rule with a single interval.  If
@@ -40,7 +41,7 @@ The program should use a bag of tasks with replacement: one or both recursive
 calls in the sequential version can be implemented by returning tasks to the
 bag.  The bag of tasks needs to store the tasks still to be performed: use
 either a |Queue| or a |Stack| for this.  You will have to think carefully
-about when the system should terminate.
+about when the system should terminate.\index{termination}
 
 A test harness for this program is on the book's website.  Use this
 to test your code.

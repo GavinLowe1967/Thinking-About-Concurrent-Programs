@@ -119,8 +119,9 @@ previous one and the new one, in variables |oldX| and |newX|.  At each
 iteration, it updates |newX|, following equation~(\ref{eqn:Jacobi}).  It swaps
 |oldX| and |newX| at the end of each iteration.  It also maintains a variable
 |done| that records whether each component of the new approximation is within
-|Epsilon| of the previous.  The main loop terminates when this is true of all
-components, corresponding to our convergence criterion mentioned earlier. 
+|Epsilon| of the previous.  The main loop terminates\index{termination} when
+this is true of all components, corresponding to our convergence criterion
+mentioned earlier.
 
 \begin{instruction}
 Make sure you understand the sequential implementation.
@@ -377,8 +378,8 @@ avoid congestion on the channels.
 
 Each worker then receives from the other workers, copying the data into its
 own copy of~|x|, using an offset based on the sender's identity.  It performs
-a barrier synchronisation at the end of each round.  It terminates if all
-workers' shares have converged.
+a barrier synchronisation at the end of each round.  It
+terminates\index{termination} if all workers' shares have converged.
 
 The barrier synchronisation is necessary for the following reason.  Suppose
 one thread is very fast.  It could complete one round, and---if we didn't

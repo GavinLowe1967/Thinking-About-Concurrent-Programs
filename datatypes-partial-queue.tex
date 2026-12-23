@@ -141,8 +141,8 @@ threads attempt a |dequeue|, then the system deadlocks.
 A better approach would be for the server to detect such a state, and react
 accordingly.  We choose to terminate the queue in this case.  We arrange for
 the |dequeue| operation to return an |Option| result, with |None| used to
-indicate the termination case (an alternative would be to throw a |Closed|
-exception).\index{terminating partial queue}
+indicate the termination\index{termination} case (an alternative would be to
+throw a |Closed| exception).\index{terminating partial queue}
 
 In order to do this, the server needs to know how many threads are attempting
 a |dequeue|.  That means we can't just block the |dequeueChan| channel when

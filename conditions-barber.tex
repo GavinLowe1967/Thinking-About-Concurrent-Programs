@@ -146,11 +146,11 @@ single $A$-thread can progress past the first signal at a time.
 Make sure you understand the implementation of the synchronisation object.
 \end{instruction}
 
-The class |Sync| can be tested by running suitable threads that call the
-operations and write into a log before and after each operation execution.  We
-can then traverse the log and check that, at each point, the number of times
-|sync1| has returned does not exceed the number of times that |sync2| has been
-called, and vice versa.
+The class |Sync| can be tested\index{testing} by running suitable threads that
+call the operations and write into a log before and after each operation
+execution.  We can then traverse the log and check that, at each point, the
+number of times |sync1| has returned does not exceed the number of times that
+|sync2| has been called, and vice versa.
 
 Figure~\ref{fig:Barber2} then gives a straightforward implementation of the
 main synchronisation object that encapsulates two |Sync|

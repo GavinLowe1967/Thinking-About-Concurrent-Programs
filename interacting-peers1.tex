@@ -201,13 +201,13 @@ argument.
 
 %%%%%
 
-We can test the program, and the ones in subsequent sections, against a
-sequential specification.  We arrange for each thread to pick a random value
-for~|x|, write it into a shared array~|xs| (indexed by thread identities, to
-avoid race conditions\index{race!avoiding}), use the |Sum| object to obtain
-the purported sum, and write it to an array~|results| (again indexed by thread
-identities).  We then calculate the correct sum sequentially (as |xs.sum|) and
-check that each element of |results| is as expected.
+We can test\index{testing} the program, and the ones in subsequent sections,
+against a sequential specification.  We arrange for each thread to pick a
+random value for~|x|, write it into a shared array~|xs| (indexed by thread
+identities, to avoid race conditions\index{race!avoiding}), use the |Sum|
+object to obtain the purported sum, and write it to an array~|results| (again
+indexed by thread identities).  We then calculate the correct sum sequentially
+(as |xs.sum|) and check that each element of |results| is as expected.
 
 %%%%%
 
@@ -321,7 +321,7 @@ contention; but this seems unlikely to be too bad.
 
 %%%%%
 
-This protocol uses $\sm n(\sm n-1)$ messages in total, with sequential chains
-of length~$2(\sm n -1)$.  The $O(\sm n^2)$ total number of messages means that
-a fully connected topology has rather a large communication overhead: each of
-the other patterns uses fewer messages. 
+This protocol uses $\sm n(\sm n-1)$ messages in total, with totally ordered
+chains of length~$2(\sm n -1)$.  The $O(\sm n^2)$ total number of messages
+means that a fully connected topology has rather a large communication
+overhead: each of the other patterns uses fewer messages.

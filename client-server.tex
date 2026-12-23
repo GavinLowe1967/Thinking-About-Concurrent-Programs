@@ -39,10 +39,10 @@ the relevant channel, so clients are blocked on that communication.  This
 latter approach can also be useful in synchronisation objects: we can restrict
 requests from different operations to happen in a fixed order.
 
-Testing is an important consideration for concurrent objects.  We saw some
-black-box testing techniques in this chapter: the techniques are independent
-of how the concurrent objects themselves are implemented, and so can be used
-on different implementations of the same problem.
+Testing\index{testing} is an important consideration for concurrent objects.
+We saw some black-box testing techniques in this chapter: the techniques are
+independent of how the concurrent objects themselves are implemented, and so
+can be used on different implementations of the same problem.
 
 Logging\index{logging} is often necessary for testing concurrent objects.
 This is particularly the case when the object maintains some state: we need to

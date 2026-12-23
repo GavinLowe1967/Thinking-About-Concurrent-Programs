@@ -189,12 +189,13 @@ systems, but many of the same techniques apply in both settings.
 
 The components might themselves be multi-threaded.  For example, most web
 servers are multi-threaded, with a separate thread being created for each
-request.  This provides the obvious advantage of providing greater throughput.
-It also simplifies the structure of the server: it is easier to implement
-multiple threads, each of which has to deal with a single connection, than a
-single thread handling multiple connections.  Further, an organisation might
-run multiple, distributed servers, with a form of load balancing\index{load
-balancing}, to provide greater throughput and fault tolerance.
+request.  This provides the obvious advantage of providing greater
+throughput\index{throughput}.  It also simplifies the structure of the server:
+it is easier to implement multiple threads, each of which has to deal with a
+single connection, than a single thread handling multiple connections.
+Further, an organisation might run multiple, distributed servers, with a form
+of load balancing\index{load balancing}, to provide greater throughput and
+fault tolerance.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -274,8 +275,8 @@ has to wait to be scheduled before it can actually run, i.e., be executed on a
 processor.  When it is running\index{running}, it can be descheduled.
 Alternatively, it might block\index{blocked}, for example, to wait for input
 or output; when it is unblocked, it becomes runnable again.  Alternatively, it
-might either terminate or be stopped.  (We will consider an extension of this
-diagram later.)
+might either terminate\index{termination} or be stopped.  (We will consider an
+extension of this diagram later.)
 
 %%%%% 
 
