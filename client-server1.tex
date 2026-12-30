@@ -59,11 +59,11 @@ the datatype.
 \section{A Resource Allocation Server}
 \label{sec:resource-server-1}
 
-We consider the example of a server that is responsible for managing and
-allocating multiple resources of the same kind.  Such servers are common in
-operating systems, where the resources might be memory or file blocks.
-However, the pattern is more widely applicable.  Clients acquire resources for
-use, and later return them to the server.
+We consider the example of a server\index{resource allocation server} that is
+responsible for managing and allocating multiple resources of the same kind.
+Such servers are common in operating systems, where the resources might be
+memory or file blocks.  However, the pattern is more widely applicable.
+Clients acquire resources for use, and later return them to the server.
 
 One problem we need to address is: what should happen if a client requests a
 resource and there is none available?  In this section, we return a special

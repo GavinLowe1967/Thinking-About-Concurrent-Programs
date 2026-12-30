@@ -172,9 +172,10 @@ implementation ensures a strict order in which critical events occur.
 \label{sec:queueLock}
 
 We now consider an implementation of a lock to allow threads to access a
-shared resource under mutual exclusion.  However, we also want to ensure that
-threads gain access in a first-come, first-served order (we will make clear
-later precisely what we mean by this). 
+shared resource under mutual exclusion.  However, in order to provide a form
+of fairness\index{fairness}, we ensure that threads gain access in a
+first-come, first-served order (we will make clear later precisely what we
+mean by this).
 % (Note that this will
 % have a performance overhead, but might be desirable in some circumstances.)
 %

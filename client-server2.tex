@@ -216,7 +216,7 @@ send the response even if the client isn't yet ready for it.
 
 Previously, if the server couldn't meet a request, it immediately replied with
 a |None| value.  An alternative is to store such requests until they can be
-met.  
+met.\index{buffering}  
 %
 Figure~\ref{fig:totalRAServer} gives code outlining this approach.  We omit
 code that is identical to earlier.
@@ -331,14 +331,14 @@ reach the front of the queue, and the request serviced.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-There is a simpler way to achieve the same effect of buffering requests that
-cannot be served immediately, albeit it the cost of losing this fairness.
-Rather than the server explicitly queueing pending requests, the clients can
-be blocked\index{blocked} on the |acquireRequestChan| channel until there is
-a resource free.  This can be achieved simply by adding a variable that keeps
-track of the number of free resources, and a suitable guard on the
-|acquireRequestChan| branch of the |serve|, to block communications when there
-are no free resources.%
+There is a simpler way to achieve the same effect of
+buffering\index{buffering} requests that cannot be served immediately, albeit
+it the cost of losing this fairness.  Rather than the server explicitly
+queueing pending requests, the clients can be blocked\index{blocked} on the
+|acquireRequestChan| channel until there is a resource free.  This can be
+achieved simply by adding a variable that keeps track of the number of free
+resources, and a suitable guard on the |acquireRequestChan| branch of the
+|serve|, to block communications when there are no free resources.%
 %
 \begin{scala}
   private def server = thread{

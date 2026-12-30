@@ -5,9 +5,10 @@ initially \emph{up}.  A thread that enters the critical section does a
 \SCALA{down}, to block other threads from entering.  When it leaves the
 critical section it does an \SCALA{up}, to allow other threads to proceed.
 
-By contrast a \emph{signalling semaphore}\index{semaphore!signalling} is
-initially \emph{down}.  A thread can send a signal by performing an
-\SCALA{up}.  A thread waits for a signal by performing a \SCALA{down}.
+By contrast a \emph{signalling
+  semaphore}\index{semaphore!signalling}\index{signalling} is initially
+\emph{down}.  A thread can send a signal by performing an \SCALA{up}.  A
+thread waits for a signal by performing a \SCALA{down}.
 \begin{scala}
   private val signal = new Semaphore(false)
   def signaller = thread{ ...; signal.up(); ... }

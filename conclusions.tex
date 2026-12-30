@@ -277,18 +277,19 @@ than parallelising a single algorithm.
 I have used competition parallel effectively within linearisability testing.
 Recall that here one has to test whether a given concurrent history is
 linearisable with respect to a sequential specification object.  This is done
-by a depth-first search.  Such searches can be done in two ways.  In a
-\emph{graph search}, the algorithm keeps track of previously visited nodes, to
-avoid repeating work (this is the role of the |seen| set in the breadth-first
-search of Figure~\ref{fig:bfs-seq}).  In a \emph{tree search}, the algorithm
-does not keep track of those nodes.  It turns out that, for linearisabilty
-testing, the tree search works better for most histories, because it avoids
-the additional cost of maintaining the set of nodes, and normally doesn't
-repeat too much work.  However, the tree search sometimes hits a very bad
-case, where the search does not terminate within a reasonable time, because it
-repeatedly expands the same nodes.  Running these two algorithms in
-competition parallel works well: for most histories, the tree search finishes
-quickly; but when the tree search hits a bad case, the graph search still
-finishes quite quickly.
+by a depth-first search\index{depth-first search}.  Such searches can be done
+in two ways.  In a \emph{graph search}\index{graph search}, the algorithm
+keeps track of previously visited nodes, to avoid repeating work (this is the
+role of the |seen| set in the breadth-first search of
+Figure~\ref{fig:bfs-seq}).  In a \emph{tree search}\index{tree search}, the
+algorithm does not keep track of those nodes.  It turns out that, for
+linearisabilty testing, the tree search works better for most histories,
+because it avoids the additional cost of maintaining the set of nodes, and
+normally doesn't repeat too much work.  However, the tree search sometimes
+hits a very bad case, where the search does not terminate within a reasonable
+time, because it repeatedly expands the same nodes.  Running these two
+algorithms in competition parallel works well: for most histories, the tree
+search finishes quickly; but when the tree search hits a bad case, the graph
+search still finishes quite quickly.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

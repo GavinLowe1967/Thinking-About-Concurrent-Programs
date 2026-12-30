@@ -358,17 +358,17 @@ defined by its |size| parameter.
 Choosing the correct capacity requires a combination of judgement and
 guesswork.  Typically, neither the sender nor the receiver will try to
 communicate at a constant rate, because some data items will take longer to
-process, and also because either thread might be descheduled.  The buffering
-can help to smooth out these irregularities.  Further, it is likely that the
-sender and receiver have different long-term average rates of communication.
-If the sender is, on average, faster than the receiver, we would like enough
-buffering that the receiver rarely has to wait for an item, i.e.~the buffer
-rarely becomes empty; alternatively, if the receiver is, on average, faster
-than the sender, we would like enough buffering that the sender rarely has to
-wait to deposit a value, i.e.,~the buffer rarely becomes full.  On the other
-hand, having too much buffering uses additional memory.  Sometimes experiments
-can help to find the optimal amount of buffering; but often it doesn't make
-much difference.  
+process, and also because either thread might be descheduled.  The
+buffering\index{buffering} can help to smooth out these irregularities.
+Further, it is likely that the sender and receiver have different long-term
+average rates of communication.  If the sender is, on average, faster than the
+receiver, we would like enough buffering that the receiver rarely has to wait
+for an item, i.e.~the buffer rarely becomes empty; alternatively, if the
+receiver is, on average, faster than the sender, we would like enough
+buffering that the sender rarely has to wait to deposit a value, i.e.,~the
+buffer rarely becomes full.  On the other hand, having too much buffering uses
+additional memory.  Sometimes experiments can help to find the optimal amount
+of buffering; but often it doesn't make much difference.
 
 The ``|[A: scala.reflect.ClassTag]|'' in the declaration of |BuffChan| needs
 some explanation. Internally, a {\scalashape BuffChan} stores the buffered

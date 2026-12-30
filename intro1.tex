@@ -111,9 +111,9 @@ spacecraft, etc.  Here, the different components can mostly operate
 independently, with just occasional interactions.  Another example is an
 operating system, where separate components, such as scheduling and allocation
 of memory or disk space, can sensibly be performed by different processes.
-Likewise, in a simulation, different threads may simulate different components
-of the simulation.  And in a multi-character game, different threads may
-control different characters.
+Likewise, in a simulation\index{simulation}, different threads may simulate
+different components of the simulation.  And in a multi-character game,
+different threads may control different characters.
 
 Concurrency is often used within graphical user interfaces (GUIs).  For
 example, in Swing, a special thread, the \emph{event dispatch thread}, is
@@ -408,7 +408,8 @@ They are single-instruction multiple-data (SIMD) processors, which means that
 the same instruction is applied concurrently to multiple pieces of data on
 different cores.
 
-GPUs were originally designed for graphics and image processing, where the
+GPUs were originally designed for graphics and image processing\index{image
+processing}, where the
 same operation needs to be performed at each location of the image.  However,
 they have evolved over time into what is known as \emph{general-purpose
 computing on GPUs}.  In particular, the designs of some GPUs have been

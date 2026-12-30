@@ -173,17 +173,17 @@ The |main| function calls |doTest| many times.
 Study the details of |QueueTest|.
 \end{instruction}
 
-Figure~\ref{fig:lin-testing-error} gives sample debugging information for a
-(deliberately) incorrect implementation of a |TotalQueue|.  More precisely,
-the implementation uses buffered channels, rather than synchronous channels;
-we saw earlier why this is incorrect.  The test was run with just three worker
-threads, each performing a single operation, so as to keep the history short.
-The error is reflected by the value of |None| returned (at line~5) by the
-|dequeue| done by thread~|2|.  Each of threads~|0| and~|1| had completed an
-|enqueue| by this point, so the |dequeue| should have returned one of their
-values.  In fact, the |enqueue|s were concurrent, so could have been
-linearized in either order, and so either of their values would have been
-allowed.
+Figure~\ref{fig:lin-testing-error} gives sample debugging\index{debugging}
+information for a (deliberately) incorrect implementation of a |TotalQueue|.
+More precisely, the implementation uses buffered channels, rather than
+synchronous channels; we saw earlier why this is incorrect.  The test was run
+with just three worker threads, each performing a single operation, so as to
+keep the history short.  The error is reflected by the value of |None|
+returned (at line~5) by the |dequeue| done by thread~|2|.  Each of threads~|0|
+and~|1| had completed an |enqueue| by this point, so the |dequeue| should have
+returned one of their values.  In fact, the |enqueue|s were concurrent, so
+could have been linearized in either order, and so either of their values
+would have been allowed.
 
 %%%%%  
 
@@ -274,12 +274,12 @@ to be able to identify when two sequential specification objects represent the
 same state.
 
 To illustrate the above point, we give another example, this time testing the
-total resource server from Section~\ref{sec:resource-server-1} for
-linearizability.  In Figures~\ref{fig:RATest-1} and~\ref{fig:RATest-2}, we
-used an ad hoc algorithm to traverse a log.  However, we can also consider
-this as an instance of linearization, where the sequential specification
-object can be considered as a set, namely the set of resources that are
-currently free.
+total resource server\index{resource allocation server} from
+Section~\ref{sec:resource-server-1} for linearizability.  In
+Figures~\ref{fig:RATest-1} and~\ref{fig:RATest-2}, we used an ad hoc algorithm
+to traverse a log.  However, we can also consider this as an instance of
+linearization, where the sequential specification object can be considered as
+a set, namely the set of resources that are currently free.
 
 \begin{figure}
 \begin{scala}

@@ -1,14 +1,15 @@
 \section{Finding the Largest Same-Colour Component in an Image}
 
-We now consider a problem from image processing.  We can represent an image by
-a two-dimensional array of |Int|s, where each entry represents the colour of a
-single pixel.  We consider two pixels to be neighbours if they are
-horizontally or vertically (but not diagonally) adjacent.  A set of pixels
-forms a \emph{connected component} if it is possible to move between any two
-pixels in the set only by moving neighbour-to-neighbour, with all those pixels
-having the same colour.  We want to find a largest connected component.  We
-can represent a connected component by the coordinates of one of its members,
-specifically the minimum such coordinates (under lexicographic ordering).
+We now consider a problem from image processing\index{image processing}.  We
+can represent an image by a two-dimensional array of |Int|s, where each entry
+represents the colour of a single pixel.  We consider two pixels to be
+neighbours if they are horizontally or vertically (but not diagonally)
+adjacent.  A set of pixels forms a \emph{connected component} if it is
+possible to move between any two pixels in the set only by moving
+neighbour-to-neighbour, with all those pixels having the same colour.  We want
+to find a largest connected component.  We can represent a connected component
+by the coordinates of one of its members, specifically the minimum such
+coordinates (under lexicographic ordering).
 
 % all of whose pixels are the same colour.  
 For example, in the image in Figure~\ref{fig:image} (left), the largest

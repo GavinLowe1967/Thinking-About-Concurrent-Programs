@@ -171,10 +171,11 @@ invariants hold.
 
 The semaphores we have seen so far have been binary: they have just two
 states, \emph{up} and \emph{down}.  By contrast, a \emph{counting
-  semaphore}\index{counting semaphore} has a non-negative integer as its
-state.  The \SCALA{down}\SCLIndex{down} operation waits until the value is
-strictly positive, and decrements it.  The \SCALA{up}\SCLIndex{up} operation
-increments the value, waking a thread if necessary.
+  semaphore}\index{counting semaphore}\index{semaphore!counting} has a
+non-negative integer as its state.  The \SCALA{down}\SCLIndex{down} operation
+waits until the value is strictly positive, and decrements it.  The
+\SCALA{up}\SCLIndex{up} operation increments the value, waking a thread if
+necessary.
 
 Figure~\ref{fig:CountingSemaphore}\SCLIndex{CountingSemaphore} gives an
 implementation of a counting semaphore, using a JVM monitor.  The constructor

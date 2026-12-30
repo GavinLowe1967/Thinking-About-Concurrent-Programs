@@ -9,13 +9,13 @@ Each \SCALA{Boolean}-valued entry indicates whether the corresponding pixel is
 set.
 
 \emph{Smoothing} is an operation that is sometimes applied as part of image
-processing, to remove small irregularities.  The operation proceeds in rounds.
-In each round, each pixel becomes set if at least half of it and its
-neighbours are set (where each pixel has up to eight neighbours); otherwise it
-becomes unset.  This is repeated until no more changes occur, or some limit on
-the number of rounds is reached (the latter condition is necessary, because
-there are some images that never converge).  Within each round, each pixel is
-treated independently.
+processing\index{image processing}, to remove small irregularities.  The
+operation proceeds in rounds.  In each round, each pixel becomes set if at
+least half of it and its neighbours are set (where each pixel has up to eight
+neighbours); otherwise it becomes unset.  This is repeated until no more
+changes occur, or some limit on the number of rounds is reached (the latter
+condition is necessary, because there are some images that never converge).
+Within each round, each pixel is treated independently.
 
 Give a concurrent implementation of smoothing that uses shared variables.
 Give your implementation the signature

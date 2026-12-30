@@ -5,9 +5,9 @@
 
 We now consider a different synchronous parallel computing problem.  Suppose
 we have an array~|a| holding |n| integers.  We want to calculate the
-\emph{prefix sums}, i.e., the sums of the first $j$ elements, for $j = 1,
-\ldots, \sm n$, and store them in an array~|sum|, also of size~|n|.  Thus our
-desired postcondition is:
+\emph{prefix sums}\index{prefix sums}, i.e., the sums of the first $j$
+elements, for $j = 1, \ldots, \sm n$, and store them in an array~|sum|, also
+of size~|n|.  Thus our desired postcondition is:
 \[\mstyle
 \forall k \in \interval{0}{\sm n} \spot 
   \sm{sum}(k) = \textstyle\sum \sm{a}[0 \upto k] 

@@ -18,7 +18,7 @@ Figure~\ref{fig:JVM-syncChan-seqDiagram}.
 
 \begin{figure}
 \begin{center}
-\def\height{5.2}
+\def\height{4.5}
 \begin{tikzpicture}[xscale = 2.8, yscale = 0.8]
 \draw (0,0) node[draw] (sender) {sender};
 \draw (sender) -- ++ (0,-\height);
@@ -27,13 +27,13 @@ Figure~\ref{fig:JVM-syncChan-seqDiagram}.
 \draw (2,0) node[draw] (sender2) {next sender};
 \draw (sender2) -- ++ (0,-\height);
 %
-\draw[<-] (sender) ++ (0,-1.5) --  ++ (-1,0); 
-\draw (sender) ++ (0,-2.0) node[left]{\scalashape\footnotesize stage = Filled};
-\draw[->] (sender) ++ (0,-2.5) --  ++ (1,0);
-\draw (receiver) ++ (0,-3) node[right]{\scalashape\footnotesize stage = Read};
-\draw[->] (receiver) ++ (0,-3.5) -- ++ (-1,0);
-\draw (sender) ++ (0,-4.0) node[left]{\scalashape\footnotesize stage = Empty};
-\draw[->] (sender) ++ (0,-4.5) -- ++ (2,0);
+\draw[<-] (sender) ++ (0,-1.0) --  ++ (-1,0); 
+\draw (sender) ++ (0,-1.5) node[left]{\scalashape\footnotesize stage = Filled};
+\draw[->] (sender) ++ (0,-2.0) --  ++ (1,0);
+\draw (receiver) ++ (0,-2.5) node[right]{\scalashape\footnotesize stage = Read};
+\draw[->] (receiver) ++ (0,-3.0) -- ++ (-1,0);
+\draw (sender) ++ (0,-3.5) node[left]{\scalashape\footnotesize stage = Empty};
+\draw[->] (sender) ++ (0,-4.0) -- ++ (2,0);
 \end{tikzpicture}
 \end{center}
 \caption{A sequence diagram illustrating the signals in the implementation of
@@ -42,12 +42,6 @@ Figure~\ref{fig:JVM-syncChan-seqDiagram}.
 \end{figure}
 
 %%%%%
-
-The implementation in Figure~\ref{fig:JVM-SyncChan} uses a variable |value| to
-store the sender's value.  It also uses a variable |stage| to record the
-current stage of the synchronisation: whether |value| is (logically) empty
-($\sm{stage} = \sm{Empty}$), has been filled ($\sm{stage} = \sm{Filled}$), or
-has been read by the receiver ($\sm{stage} = \sm{Read}$).
 
 %%%%%
 
@@ -84,6 +78,12 @@ class JVMMonitorSyncChan[A] extends tacp.monitors.SyncChanT[A]{
 \end{figure}
 
 %%%%%
+
+The implementation in Figure~\ref{fig:JVM-SyncChan} uses a variable |value| to
+store the sender's value.  It also uses a variable |stage| to record the
+current stage of the synchronisation: whether |value| is (logically) empty
+($\sm{stage} = \sm{Empty}$), has been filled ($\sm{stage} = \sm{Filled}$), or
+has been read by the receiver ($\sm{stage} = \sm{Read}$).
 
 Threads have to wait in three different places: the sender has to wait for the
 previous synchronisation to finish; the receiver has to wait for the sender to

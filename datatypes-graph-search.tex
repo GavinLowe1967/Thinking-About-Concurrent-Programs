@@ -1,8 +1,8 @@
 \section{Example: Graph Search}
 \label{sec:BFS}
 
-Many Computer Science applications involve searching in a graph (whether
-explicitly or implicitly).  Examples include:
+Many Computer Science applications involve searching in a graph\index{graph
+search} (whether explicitly or implicitly).  Examples include:
 %
 \begin{itemize}
 \item Route planning, where the nodes of the graph are places, and the edges
@@ -21,9 +21,10 @@ explicitly or implicitly).  Examples include:
 \end{itemize}
 %
 Searches might aim to minimise some cost, or might aim to find a node with a
-particular property.  Searches might use breadth-first search, depth-first
-search, or some more specialised search algorithm such as Dijkstra's Algorithm
-or the A$^*$ Algorithm.
+particular property.  Searches might use breadth-first
+search\index{breadth-first search}, depth-first
+search\index{depth-first search}, or some more specialised search algorithm
+such as Dijkstra's Algorithm or the A$^*$ Algorithm.
 
 In this section we will examine a concurrent algorithm to search a graph for a
 node with a particular property, using approximate breadth-first search.  We
@@ -115,12 +116,13 @@ class SeqGraphSearch[N](g: Graph[N]) extends GraphSearch[N](g){
 %%%%%
 
 Figure~\ref{fig:bfs-seq} gives a sequential implementation of breadth-first
-search.  To deal with a corner-case, if the start node is also a target, it
-immediately returns the singleton path.  Otherwise, it uses a queue |queue| to
-store nodes that still need to be expanded: this provides the breadth-first
-behaviour.  Each node in the queue is paired with the path that reached it, to
-allow a successful path to be reproduced.  In addition, the code keeps track
-of the set~|seen| of nodes seen previously, to avoid repeating work.
+search\index{breadth-first search}.  To deal with a corner-case, if the start
+node is also a target, it immediately returns the singleton path.  Otherwise,
+it uses a queue |queue| to store nodes that still need to be expanded: this
+provides the breadth-first behaviour.  Each node in the queue is paired with
+the path that reached it, to allow a successful path to be reproduced.  In
+addition, the code keeps track of the set~|seen| of nodes seen previously, to
+avoid repeating work.
 
 The code repeatedly removes a node~|n| and the corresponding path~|path| from
 the queue, and consider each of its successors.  If a successor node~|n1| is a
